@@ -224,6 +224,8 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .store-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.store-receipt-modal{z-index:110}
 @media(max-width:600px){.store-order-metadata{grid-template-columns:1fr}#physicalStorePanel .analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+#unifiedReportsPanel .actions,#storeProductSearchForm{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:12px 0}#unifiedReportsPanel label,#storeProductSearchForm label{display:grid;gap:6px;font-size:12px}#unifiedReportsPanel input,#unifiedReportsPanel select,#storeProductSearchForm input{padding:10px;border:1px solid var(--line);border-radius:8px;background:#090d13;color:var(--text);font:inherit;max-width:100%}#unifiedReportsKpis .analytic-card{display:grid;align-content:start;gap:10px;min-width:0;padding:14px;border:1px solid var(--line);border-radius:9px;background:#0d1219;overflow-wrap:anywhere}#unifiedReportsKpis .analytic-card span{display:block;font-size:12px;line-height:1.55;color:var(--muted)}#unifiedReportsKpis .analytic-card strong{display:block;font-size:20px;line-height:1.35}#unifiedReportsNotes{font-size:12px;line-height:1.7;overflow-wrap:anywhere}#unifiedReportsTable td,#unifiedReportsTable th{white-space:normal;overflow-wrap:anywhere;min-width:90px}.store-history-list{display:grid;gap:10px;padding:0;list-style:none}.store-history-list li{border-top:1px solid var(--line);padding-top:10px;overflow-wrap:anywhere}.store-history-list p{font-size:12px;line-height:1.6}.store-history-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){#unifiedReportsPanel .actions label{width:100%}#unifiedReportsPanel .actions button{min-height:44px}}
 </style>
 </head>
 
@@ -685,6 +687,24 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
     </div>
   </div>
 
+  <section id="unifiedReportsPanel" class="panel" aria-labelledby="unifiedReportsHeading">
+    <div class="section-title"><div><h2 id="unifiedReportsHeading">Laporan Kedai Online</h2><span>eBook dan barang fizikal · MYR · waktu Malaysia</span></div></div>
+    <p class="muted">Hasil diterima berdasarkan tarikh bayaran diluluskan. Pesanan yang belum dibayar kekal sebagai kiraan pesanan sahaja. Modul kewangan eBook sedia ada dikekalkan.</p>
+    <form id="unifiedReportsForm" class="actions">
+      <label for="unifiedReportsFrom">Dari<input id="unifiedReportsFrom" type="date" required></label>
+      <label for="unifiedReportsTo">Hingga<input id="unifiedReportsTo" type="date" required></label>
+      <label for="unifiedReportsType">Jenis produk<select id="unifiedReportsType"><option value="all">Semua produk</option><option value="ebook">eBook</option><option value="physical">Barang fizikal</option></select></label>
+      <label for="unifiedReportsKind">Laporan<select id="unifiedReportsKind"><option value="daily">Jualan harian</option><option value="monthly">Jualan bulanan</option><option value="products">Jualan produk</option><option value="transactions">Transaksi pembayaran</option><option value="ledger">Bayaran balik &amp; belanja</option></select></label>
+      <button id="unifiedReportsLoad" class="btn btn-small" type="submit">Muat laporan</button>
+    </form>
+    <div id="unifiedReportsStatus" class="status" role="status" aria-live="polite"></div>
+    <div id="unifiedReportsKpis" class="analytics-grid"></div>
+    <ul id="unifiedReportsNotes" class="muted"></ul>
+    <div class="actions"><button id="unifiedReportsCsv" type="button" class="btn btn-secondary btn-small" disabled>Eksport CSV</button><button id="unifiedReportsPdf" type="button" class="btn btn-secondary btn-small" disabled>Eksport PDF</button></div>
+    <div class="table-wrap"><table id="unifiedReportsTable"><thead></thead><tbody></tbody></table></div>
+    <div class="actions store-pager"><button id="unifiedReportsPrev" type="button" class="btn btn-secondary btn-small" disabled>Sebelum</button><span id="unifiedReportsPage">Halaman 1</span><button id="unifiedReportsNext" type="button" class="btn btn-secondary btn-small" disabled>Seterusnya</button></div>
+  </section>
+
   <!-- Physical goods remain separate from the existing eBook and finance workflows. -->
   <section id="physicalStorePanel" class="panel" aria-labelledby="physicalStoreHeading">
     <div class="section-title"><div><h2 id="physicalStoreHeading">Barang &amp; Penghantaran</h2><span>Katalog fizikal, stok, resit dan penghantaran</span></div><button id="storeRefresh" type="button" class="btn btn-secondary btn-small">Muat semula barang</button></div>
@@ -695,9 +715,10 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
     <div id="storeSummaryStatus" class="status" role="status"></div>
     <details class="store-section" open><summary><h3>Katalog &amp; inventori fizikal</h3></summary>
       <div class="section-title"><p class="muted">Stok keseluruhan termasuk unit yang ditempah. Stok tersedia = keseluruhan − ditempah. Arkibkan produk untuk menyimpan sejarahnya.</p><button id="storeNewProduct" type="button" class="btn btn-small" disabled>Tambah barang</button></div>
+      <form id="storeProductSearchForm" class="actions"><label for="storeProductSearch">Cari nama atau SKU<input id="storeProductSearch" type="search" maxlength="200" placeholder="Cari barang…"></label><button type="submit" class="btn btn-secondary btn-small">Cari barang</button></form>
       <div id="storeProductStatus" class="status" role="status"></div>
       <div class="table-wrap"><table><thead><tr><th>Barang / SKU</th><th>Harga</th><th>Status</th><th>Keseluruhan</th><th>Ditempah</th><th>Tersedia</th><th>Versi</th><th>Tindakan</th></tr></thead><tbody id="storeProducts"></tbody></table></div>
-      <p class="muted">Senarai awal memaparkan sehingga 200 produk.</p>
+      <div class="actions store-pager"><button id="storeProductPrev" class="btn btn-secondary btn-small" type="button" disabled>Sebelum</button><span id="storeProductPage">Halaman 1</span><button id="storeProductNext" class="btn btn-secondary btn-small" type="button" disabled>Seterusnya</button></div>
     </details>
     <details class="store-section"><summary><h3>Empat zon penghantaran Malaysia</h3></summary>
       <p class="muted">Tiada caj lalai. Masukkan caj dalam sen MYR (RM1.00 = 100 sen) bagi zon yang ingin diaktifkan. Biarkan caj kosong dan zon dilumpuhkan jika belum dikonfigurasi. Caj 0 hanya jika anda sengaja menawarkan penghantaran percuma. Pelanggan hanya boleh memesan ke zon yang diaktifkan dan dikonfigurasi.</p>
@@ -721,7 +742,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
         <div><label for="storeProductName">Nama</label><input id="storeProductName" type="text" maxlength="160" required></div><div><label for="storeProductSku">SKU</label><input id="storeProductSku" type="text" maxlength="64" required></div>
         <div class="full"><label for="storeProductDescription">Penerangan</label><textarea id="storeProductDescription" maxlength="8000"></textarea></div>
         <div><label for="storeProductPrice">Harga (sen MYR; RM1.00 = 100)</label><input id="storeProductPrice" type="number" min="0" max="999999999" step="1" required inputmode="numeric"></div><div><label for="storeProductStock">Stok keseluruhan (termasuk ditempah)</label><input id="storeProductStock" type="number" min="0" max="1000000000" step="1" required inputmode="numeric"></div>
-        <div><label for="storeProductState">Status katalog</label><select id="storeProductState"><option value="draft">Draf</option><option value="active">Aktif</option><option value="closed">Jualan ditutup</option><option value="archived">Arkib</option></select></div><div><label>Inventori / versi semasa</label><p id="storeProductInventory" class="muted"></p></div>
+        <div><label for="storeProductState">Status katalog</label><select id="storeProductState"><option value="draft">Draf</option><option value="coming_soon">Akan Datang</option><option value="active">Aktif</option><option value="closed">Jualan ditutup</option><option value="archived">Arkib</option></select></div><div><label>Inventori / versi semasa</label><p id="storeProductInventory" class="muted"></p></div>
       </div><button id="storeSaveProduct" type="submit" class="btn">Simpan barang</button></fieldset></form><div id="storeProductEditStatus" class="status" role="status"></div>
       <form id="storeImageForm" class="store-section"><fieldset id="storeImageFields" disabled><legend>Imej barang</legend><p id="storeImageInfo" class="muted">Simpan barang sebelum memuat naik imej.</p><label for="storeProductImage">JPEG atau PNG, maksimum 2 MiB</label><input id="storeProductImage" type="file" accept="image/jpeg,image/png" required><button id="storeSaveImage" class="btn btn-secondary" type="submit">Muat naik / ganti imej</button></fieldset></form><div id="storeImageStatus" class="status" role="status"></div>
     </div>
@@ -748,6 +769,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 
 <!-- MODUL AKTIF: SHORTCUT KE FUNGSI SEBENAR -->
 <section id="moduleGrid" class="grid hidden" aria-label="Modul pengurusan aktif">
+<button class="module module-link" type="button" data-target="unifiedReportsPanel"><div class="module-top"><div class="module-icon">▥</div><span class="tag">GABUNGAN</span></div><h3>Laporan Kedai Online</h3><p>Hasil eBook dan barang, penghantaran, bayaran balik serta belanja.</p><div class="module-footer">Buka laporan gabungan →</div></button>
   <button class="module module-link" type="button" data-target="physicalStorePanel"><div class="module-top"><div class="module-icon">▣</div><span class="tag">BARANG FIZIKAL</span></div><h3>Barang &amp; Penghantaran</h3><p>Katalog barang, stok, caj penghantaran, semakan resit dan pemenuhan pesanan fizikal.</p><div class="module-footer">Buka barang fizikal →</div></button>
   <button class="module module-link" type="button" data-target="notificationsPanel"><div class="module-top"><div class="module-icon">♢</div><span class="tag">AKTIF</span></div><h3>Pusat Notifikasi</h3><p>Makluman pendaftaran, resit baharu dan permohonan profil.</p><div class="module-footer">Buka notifikasi →</div></button>
   <button class="module module-link" type="button" data-target="uploadPanel"><div class="module-top"><div class="module-icon">▤</div><span class="tag">AKTIF</span></div><h3>Pengurusan Fail eBook</h3><p>Muat naik PDF dan urus fail di Cloudflare R2.</p><div class="module-footer">Buka pengurusan fail →</div></button>
@@ -959,6 +981,7 @@ async function verifyR2Worker() {
 
 function showAdmin() {
   if (typeof physicalAdminSessionReady === "function") physicalAdminSessionReady();
+  if (typeof window.unifiedReportsReady === "function") window.unifiedReportsReady();
   $("loginSection").classList.add("hidden");
   $("adminSection").classList.remove("hidden");
   $("moduleGrid").classList.remove("hidden");
@@ -982,6 +1005,7 @@ function startAdminNotificationPolling() {
 
 function logout() {
   if (typeof physicalAdminReset === "function") physicalAdminReset();
+  if (typeof window.unifiedReportsReset === "function") window.unifiedReportsReset();
   const tokenToRevoke = adminToken;
   adminSessionEpoch++;
   for (const xhr of adminUploadRequests) xhr.abort();
@@ -2021,6 +2045,7 @@ $("refreshProfileRequestsButton").addEventListener("click", loadProfileChangeReq
 // =====================================
 // ADMIN NOTIFICATIONS
 function notificationTarget(type) {
+  if (String(type).startsWith("store_")) return "physicalStorePanel";
   if (type === "customer_registered") return "accountsPanel";
   if (type === "profile_change_requested") return "profileRequestsPanel";
   return "paymentsPanel";
@@ -2038,17 +2063,20 @@ function renderNotifications(notifications) {
     const time = document.createElement("time"); time.textContent = formatDate(item.created_at);
     button.append(dot, content, time);
     button.addEventListener("click", async () => {
-      const actionContext = adminRequestContext();
-      try { await apiRequest("/api/admin/notifications/read", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ notification_id: item.id }) }); } catch (error) { if (ignoreStaleAdminError(error)) return;}
-      if (!adminRequestIsCurrent(actionContext)) return;
-      const target = notificationTarget(item.notification_type);
-      if (item.notification_type === "customer_registered") { $("accountFilter").value = "pending"; await loadAccounts(); }
-      else if (item.notification_type === "profile_change_requested") await loadProfileChangeRequests();
-      else { $("paymentFilter").value = "pending"; await loadPayments(); }
-      if (!adminRequestIsCurrent(actionContext)) return;
-      await loadNotifications({ silent: true });
-      if (!adminRequestIsCurrent(actionContext)) return;
-      $(target).scrollIntoView({ behavior: "smooth", block: "start" });
+      const actionContext=adminRequestContext();if(button.disabled)return;button.disabled=true;
+      try {
+        await apiRequest("/api/admin/notifications/read",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({notification_id:item.id})});
+        if(!adminRequestIsCurrent(actionContext))return;
+        const target=notificationTarget(item.notification_type);
+        if(String(item.notification_type).startsWith("store_")) {
+          if(item.entity_type==="store_order"&&item.entity_id&&typeof window.physicalAdminOpenOrder==="function")await window.physicalAdminOpenOrder(item.entity_id);
+        } else if(item.notification_type==="customer_registered") {$("accountFilter").value="pending";await loadAccounts();}
+        else if(item.notification_type==="profile_change_requested")await loadProfileChangeRequests();
+        else {$("paymentFilter").value="pending";await loadPayments();}
+        if(!adminRequestIsCurrent(actionContext))return;await loadNotifications({silent:true});
+        if(adminRequestIsCurrent(actionContext))$(target).scrollIntoView({behavior:"smooth",block:"start"});
+      }catch(error){if(adminRequestIsCurrent(actionContext)&&!ignoreStaleAdminError(error))showStatus($("notificationStatus"),error.message,"error");}
+      finally{if(adminRequestIsCurrent(actionContext))button.disabled=false;}
     });
     list.append(button);
   });
@@ -2381,6 +2409,8 @@ async function loadSystemHealth() {
     } else if (data.checks?.CATALOG_RULES === false && !data.catalog_integrity) {
       message += " Integriti peraturan katalog belum dapat disahkan. Semak skema database yang digunakan Worker.";
     }
+    if(data.checks?.STORE_SCHEMA===false)message+=" Struktur kedai fizikal belum lengkap; pasang migrasi naik taraf yang sepadan.";
+    if(data.checks?.STORE_SHIPPING===false)message+=" Tetapkan sekurang-kurangnya satu zon penghantaran sebelum menerima pesanan barang.";
     const storage = data.storage;
     const storageText = storage ? " eBook: " + storage.books.message + " Resit: " + storage.receipts.message : "";
     showStatus($("systemStatus"), message + storageText, data.status === "ready" ? "success" : "error");
@@ -2902,8 +2932,8 @@ if (adminToken) {
   const el = id => document.getElementById(id);
   const regions = ['peninsular','sabah','sarawak','labuan'];
   const statuses = {awaiting_payment:'Menunggu bayaran',payment_review:'Semakan resit',processing:'Sedang diproses',shipped:'Telah dihantar',completed:'Selesai',cancelled:'Dibatalkan',expired:'Tamat tempoh'};
-  const productStatuses = {draft:'Draf',active:'Aktif',closed:'Jualan ditutup',archived:'Arkib'};
-  const state = {ready:false,shippingReady:false,products:[],editor:null,editorSequence:0,productBusy:false,shippingBusy:false,order:null,selectedOrderId:'',detailSequence:0,orderBusy:false,page:1,more:false,channels:new Map(),previewSequence:0,receiptUrl:'',previewController:null,focusProduct:null,focusOrder:null,focusReceipt:null};
+  const productStatuses = {draft:'Draf',coming_soon:'Akan Datang',active:'Aktif',closed:'Jualan ditutup',archived:'Arkib'};
+  const state = {ready:false,shippingReady:false,products:[],productPage:1,productMore:false,productTotal:0,productQuery:'',history:{},editor:null,editorSequence:0,productBusy:false,shippingBusy:false,order:null,selectedOrderId:'',detailSequence:0,orderBusy:false,page:1,more:false,channels:new Map(),previewSequence:0,receiptUrl:'',previewController:null,focusProduct:null,focusOrder:null,focusReceipt:null};
   const money = value => Number.isSafeInteger(Number(value)) ? new Intl.NumberFormat('ms-MY',{style:'currency',currency:'MYR'}).format(Number(value)/100) : '—';
   const text = (tag,value,className) => { const node=document.createElement(tag);node.textContent=value == null ? '' : String(value);if(className)node.className=className;return node; };
   const button = (label,handler,kind='btn btn-secondary btn-small') => {const node=text('button',label,kind);node.type='button';node.addEventListener('click',handler);return node;};
@@ -2929,12 +2959,13 @@ if (adminToken) {
       const action=document.createElement('td');const edit=button('Edit / arkib',()=>openProduct(product,edit));edit.disabled=!state.ready;action.append(edit);row.append(action);tbody.append(row);
     }
   }
+  function syncProductPager(loading=false) {el('storeProductPrev').disabled=loading||state.productPage<=1;el('storeProductNext').disabled=loading||!state.productMore;el('storeProductPage').textContent='Halaman '+state.productPage+' · '+state.productTotal+' barang';}
   async function loadProducts() {
-    if(!adminToken)return;const entry=begin('products');hideStatus(el('storeProductStatus'));
-    try{const data=await apiRequest('/api/admin/store/products',{signal:entry.controller.signal});if(!entry.current())return;
-      state.ready=data.ready===true;state.products=state.ready&&Array.isArray(data.products)?data.products:[];renderProducts();syncProductControls();
+    if(!adminToken)return;const entry=begin('products'),page=state.productPage,q=state.productQuery;hideStatus(el('storeProductStatus'));syncProductPager(true);
+    try{const data=await apiRequest('/api/admin/store/products?'+new URLSearchParams({page:String(page),limit:'20',q}),{signal:entry.controller.signal});if(!entry.current()||page!==state.productPage||q!==state.productQuery)return;
+      state.ready=data.ready===true;state.products=state.ready&&Array.isArray(data.products)?data.products:[];state.productMore=!!data.more;state.productTotal=Number(data.total)||state.products.length;renderProducts();syncProductControls();
       if(state.ready)hideStatus(el('storeSetupStatus'));else unavailable();
-    }catch(error){if(entry.current()){state.ready=false;state.products=[];renderProducts();syncProductControls();}report('storeProductStatus',error,entry);}finally{finish('products',entry);}
+    }catch(error){if(entry.current()){state.ready=false;state.products=[];state.productMore=false;renderProducts();syncProductControls();}report('storeProductStatus',error,entry);}finally{if(entry.current())syncProductPager();finish('products',entry);}
   }
   function resetProductForm() {el('storeProductForm').reset();el('storeImageForm').reset();hideStatus(el('storeProductEditStatus'));hideStatus(el('storeImageStatus'));}
   function fillProduct(product) {
@@ -3005,12 +3036,50 @@ if (adminToken) {
   function closeReceipt(restore=true) {state.previewSequence++;if(state.previewController)state.previewController.abort();state.previewController=null;el('storeReceiptModal').classList.remove('show');el('storeReceiptViewer').replaceChildren();hideStatus(el('storeReceiptStatus'));if(state.receiptUrl)URL.revokeObjectURL(state.receiptUrl);state.receiptUrl='';if(restore&&state.focusReceipt?.isConnected)state.focusReceipt.focus();state.focusReceipt=null;}
   function closeOrder(restore=true) {state.detailSequence++;state.selectedOrderId='';state.order=null;state.orderBusy=false;const read=state.channels.get('detail');if(read){read.controller.abort();state.channels.delete('detail');}closeReceipt(false);el('storeOrderModal').classList.remove('show');el('storeOrderDetail').replaceChildren();el('storeOrderActions').replaceChildren();hideStatus(el('storeOrderDetailStatus'));if(restore&&state.focusOrder?.isConnected)state.focusOrder.focus();state.focusOrder=null;}
   async function loadOrder(id,trigger) {
-    if(!adminToken||!id)return;closeReceipt(false);state.detailSequence++;const sequence=state.detailSequence;state.selectedOrderId=id;state.order=null;state.orderBusy=false;if(trigger)state.focusOrder=trigger;
-    el('storeOrderModal').classList.add('show');el('storeOrderTitle').textContent='Butiran pesanan fizikal';el('storeOrderDetail').replaceChildren();el('storeOrderActions').replaceChildren();showStatus(el('storeOrderDetailStatus'),'Memuatkan butiran…','info');el('storeReloadOrder').disabled=true;if(trigger)el('storeCloseOrder').focus();
+    if(!adminToken||!id)return;closeReceipt(false);state.detailSequence++;const sequence=state.detailSequence;state.selectedOrderId=id;state.order=null;state.history={};state.orderBusy=false;if(trigger)state.focusOrder=trigger;
+    el('storeOrderModal').classList.add('show');el('storeOrderTitle').textContent='Butiran pesanan fizikal';el('storeOrderDetail').replaceChildren();el('storeOrderActions').replaceChildren();showStatus(el('storeOrderDetailStatus'),'Memuatkan butiran…','info');el('storeReloadOrder').disabled=true;el('storeCloseOrder').focus();
     const entry=begin('detail'),current=()=>entry.current()&&sequence===state.detailSequence&&state.selectedOrderId===id;
-    try{const data=await apiRequest('/api/admin/store/order?id='+encodeURIComponent(id),{signal:entry.controller.signal});if(!current())return;state.order=data.order;hideStatus(el('storeOrderDetailStatus'));renderOrder();}
+    try{const data=await apiRequest('/api/admin/store/order?id='+encodeURIComponent(id),{signal:entry.controller.signal});if(!current())return;state.order=data.order;state.history={};hideStatus(el('storeOrderDetailStatus'));renderOrder();}
     catch(error){if(current())report('storeOrderDetailStatus',error,entry);}finally{if(current())el('storeReloadOrder').disabled=false;finish('detail',entry);}
   }
+  function renderHistory(order) {
+    const labels={order_created:'Pesanan dicipta',order_sealed:'Pesanan direkod',receipt_submitted:'Resit dihantar',receipt_resubmitted:'Resit dihantar semula',payment_approved:'Bayaran diluluskan',payment_rejected:'Resit ditolak',order_shipped:'Diserahkan kepada kurier',order_completed:'Pesanan selesai',order_cancelled:'Pesanan dibatalkan',order_expired:'Tempahan tamat',status_changed:'Status berubah'};
+    for(const kind of ['receipts','events']) {
+      const initial=Array.isArray(order[kind])?order[kind]:[];
+      if(!state.history[kind])state.history[kind]={page:1,rows:initial.slice(0,20),more:initial.length>20||!!order[kind+'_more'],total:null,busy:false};
+      const history=state.history[kind],box=text('section','','store-action-box');box.id='storeHistory_'+kind;
+      const title=text('div','','store-history-title');title.append(text('h3',kind==='receipts'?'Sejarah resit':'Jejak audit pesanan'));box.append(title);
+      const list=text('ul','','store-history-list');
+      for(const item of history.rows) {
+        const row=text('li','');
+        if(kind==='receipts') {
+          row.append(text('strong',item.review_status==='approved'?'Diluluskan':item.review_status==='rejected'?'Ditolak':'Menunggu semakan'),text('p',formatDate(item.created_at)));
+          if(item.rejection_reason)row.append(text('p','Sebab ditolak: '+item.rejection_reason));
+          if(item.reviewed_at)row.append(text('p','Disemak: '+formatDate(item.reviewed_at)));
+          const preview=button('Lihat resit ini',()=>previewReceipt(order,preview,item));preview.disabled=state.orderBusy;row.append(preview);
+        } else {
+          row.append(text('strong',labels[item.event_type]||String(item.event_type||'Peristiwa pesanan')),text('p',formatDate(item.created_at)+' · '+({customer:'Pelanggan',admin:'Admin',system:'Sistem'}[item.actor_type]||item.actor_type||'Sistem')));
+          const details=item.details&&typeof item.details==='object'?item.details:{};
+          for(const [key,label]of [['reason','Sebab'],['courier','Kurier'],['tracking_number','Nombor penjejakan'],['from','Daripada'],['to','Kepada'],['status','Status']])if(details[key]!=null)row.append(text('p',label+': '+String(details[key])));
+        }
+        list.append(row);
+      }
+      if(!history.rows.length)list.append(text('li',kind==='receipts'?'Belum ada resit.':'Belum ada peristiwa.','muted'));
+      const pager=text('div','','actions store-pager'),prev=button('Sebelum',()=>loadHistory(kind,history.page-1,order)),next=button('Seterusnya',()=>loadHistory(kind,history.page+1,order));prev.disabled=history.busy||history.page<=1;next.disabled=history.busy||!history.more;
+      pager.append(prev,text('span','Halaman '+history.page+(history.total==null?'':' · '+history.total+' rekod')),next);box.append(list,pager);el('storeOrderDetail').append(box);
+    }
+  }
+  async function loadHistory(kind,page,order) {
+    if(state.order!==order||page<1||state.history[kind]?.busy)return;
+    const sequence=state.detailSequence,entry=begin('history_'+kind),current=()=>entry.current()&&sequence===state.detailSequence&&state.order===order;
+    state.history[kind].busy=true;for(const b of el('storeHistory_'+kind).querySelectorAll('button'))b.disabled=true;
+    try {
+      const data=await apiRequest('/api/admin/store/order/'+kind+'?'+new URLSearchParams({order_id:order.id,page:String(page),limit:'20'}),{signal:entry.controller.signal});if(!current())return;
+      state.history[kind]={page,rows:Array.isArray(data[kind])?data[kind]:[],more:!!data.more,total:Number(data.total)||0,busy:false};renderOrder();
+    }catch(error){if(current())report('storeOrderDetailStatus',error,entry);}
+    finally{if(current()){state.history[kind].busy=false;for(const name of ['receipts','events'])el('storeHistory_'+name)?.remove();renderHistory(order);}finish('history_'+kind,entry);}
+  }
+
   function infoLine(parent,label,value) {parent.append(text('p',label+': '+(value==null||value===''?'—':value)));}
   function actionBox(title) {const box=document.createElement('section');box.className='store-action-box';box.append(text('h3',title));el('storeOrderActions').append(box);return box;}
   function reasonInput(box,id,label) {const node=document.createElement('textarea');node.id=id;node.minLength=3;node.maxLength=500;node.required=true;const caption=text('label',label);caption.htmlFor=id;box.append(caption,node);return node;}
@@ -3020,6 +3089,7 @@ if (adminToken) {
     const address=document.createElement('div');address.append(text('h3','Alamat penghantaran (snapshot pesanan)'));const customer=order.customer_details||{};const lines=[customer.full_name,customer.phone,customer.address_line1,customer.address_line2,[customer.postcode,customer.city].filter(Boolean).join(' '),customer.state,customer.country].filter(Boolean);address.append(text('div',lines.join('\n'),'store-address'));grid.append(address);detail.append(grid);
     const wrap=document.createElement('div');wrap.className='table-wrap';const table=document.createElement('table'),head=document.createElement('thead'),header=document.createElement('tr');for(const label of ['Barang / SKU','Kuantiti','Harga seunit','Jumlah'])header.append(text('th',label));head.append(header);const body=document.createElement('tbody');for(const item of order.items||[]){const row=document.createElement('tr');row.append(text('td',item.name+' / '+(item.sku||'—')),text('td',item.quantity),text('td',money(item.unit_price_minor)),text('td',money(item.line_total_minor)));body.append(row);}table.append(head,body);wrap.append(table);detail.append(wrap);const totals=text('div','','store-action-box');infoLine(totals,'Subtotal',money(order.subtotal_minor));infoLine(totals,'Penghantaran',money(order.shipping_minor));infoLine(totals,'Jumlah pesanan fizikal',money(order.total_minor));detail.append(totals);
     if(order.courier||order.tracking_number){const tracking=text('div','','store-action-box');tracking.append(text('h3','Penghantaran'));infoLine(tracking,'Kurier',order.courier);infoLine(tracking,'Nombor penjejakan',order.tracking_number);detail.append(tracking);}
+    renderHistory(order);
     if(order.latest_receipt){const receipt=order.latest_receipt,box=actionBox('Resit terkini');infoLine(box,'Status semakan',receipt.review_status);infoLine(box,'Dihantar',formatDate(receipt.created_at));if(receipt.rejection_reason)infoLine(box,'Sebab ditolak',receipt.rejection_reason);const preview=button('Lihat resit terlindung',()=>previewReceipt(order,preview));preview.disabled=state.orderBusy;box.append(preview);}
     if(order.status==='payment_review'&&order.latest_receipt?.review_status==='pending'){
       const box=actionBox('Semak resit pembayaran'),reason=reasonInput(box,'storeRejectReason','Sebab penolakan (3–500 aksara; wajib untuk tolak)');const actions=document.createElement('div');actions.className='actions';actions.append(button('Luluskan pembayaran',()=>mutateOrder('review',{receipt_id:order.latest_receipt.id,decision:'approve'},order,'Luluskan resit semasa dan sahkan bayaran pesanan ini?'),'btn btn-small'),button('Tolak resit',()=>{const value=reason.value.trim();if(value.length<3||value.length>500){showStatus(el('storeOrderDetailStatus'),'Sebab penolakan mesti 3–500 aksara.','error');reason.focus();return;}mutateOrder('review',{receipt_id:order.latest_receipt.id,decision:'reject',reason:value},order,'Tolak resit semasa dengan sebab ini?');},'btn btn-danger btn-small'));box.append(actions);
@@ -3036,16 +3106,16 @@ if (adminToken) {
     if(state.orderBusy||state.order!==order||state.selectedOrderId!==order.id)return;if(!confirm(confirmation))return;
     const sequence=state.detailSequence,entry=begin('orderAction'),current=()=>entry.current()&&sequence===state.detailSequence&&state.order===order&&state.selectedOrderId===order.id;
     state.orderBusy=true;closeReceipt(false);for(const control of el('storeOrderActions').querySelectorAll('button,input,textarea'))control.disabled=true;hideStatus(el('storeOrderDetailStatus'));
-    try{const data=await post('/api/admin/store/orders/'+action,{order_id:order.id,version:order.version,...values},entry);if(!current())return;state.detailSequence++;state.orderBusy=false;state.order=data.order;renderOrder();showStatus(el('storeOrderDetailStatus'),'Pesanan dikemas kini.','success');loadOrders();loadProducts();loadSummary();}
+    try{const data=await post('/api/admin/store/orders/'+action,{order_id:order.id,version:order.version,...values},entry);if(!current())return;state.detailSequence++;state.orderBusy=false;state.order=data.order;state.history={};renderOrder();showStatus(el('storeOrderDetailStatus'),'Pesanan dikemas kini.','success');loadOrders();loadProducts();loadSummary();}
     catch(error){if(current()){report('storeOrderDetailStatus',error,entry);el('storeOrderDetailStatus').append(document.createTextNode(' Muat semula butiran untuk mendapatkan versi dan resit terkini sebelum mencuba semula.'));}}
     finally{if(entry.current()&&state.selectedOrderId===order.id&&sequence===state.detailSequence){state.orderBusy=false;for(const control of el('storeOrderActions').querySelectorAll('button,input,textarea'))control.disabled=false;}finish('orderAction',entry);}
   }
-  async function previewReceipt(order,trigger) {
-    if(state.order!==order||!order.latest_receipt)return;closeReceipt(false);state.focusReceipt=trigger;
+  async function previewReceipt(order,trigger,receipt=order.latest_receipt) {
+    if(state.order!==order||!receipt?.id)return;closeReceipt(false);state.focusReceipt=trigger;
     const context=adminRequestContext(),sequence=state.previewSequence,detailSequence=state.detailSequence,controller=new AbortController();state.previewController=controller;
     const current=()=>sequence===state.previewSequence&&detailSequence===state.detailSequence&&state.order===order&&adminRequestIsCurrent(context)&&!!context.token;
     el('storeReceiptModal').classList.add('show');el('storeReceiptTitle').textContent='Resit '+order.order_reference;showStatus(el('storeReceiptStatus'),'Memuatkan resit terlindung…','info');el('storeCloseReceipt').focus();
-    try{const query=new URLSearchParams({order_id:order.id,receipt_id:order.latest_receipt.id});const response=await fetch(apiUrl('/api/admin/store/receipt?'+query),{headers:{Authorization:'Bearer '+context.token},signal:controller.signal,cache:'no-store',redirect:'error'});if(!current())return;
+    try{const query=new URLSearchParams({order_id:order.id,receipt_id:receipt.id});const response=await fetch(apiUrl('/api/admin/store/receipt?'+query),{headers:{Authorization:'Bearer '+context.token},signal:controller.signal,cache:'no-store',redirect:'error'});if(!current())return;
       if(response.status===401){logout();showStatus(el('loginStatus'),'Sesi admin tamat. Sila login semula.','error');return;}
       if(!response.ok){const data=await response.json().catch(()=>({}));if(!current())return;throw new Error(data.message||data.error||'Resit tidak dapat dibuka.');}
       const blob=await response.blob();if(!current())return;const type=(blob.type||response.headers.get('Content-Type')||'').split(';')[0].trim().toLowerCase();if(!['image/jpeg','image/png','application/pdf'].includes(type))throw new Error('Format resit tidak disokong.');
@@ -3054,11 +3124,13 @@ if (adminToken) {
   }
   function reset() {
     for(const entry of state.channels.values())entry.controller.abort();state.channels.clear();closeReceipt(false);closeOrder(false);closeProduct(false);
-    state.ready=false;state.shippingReady=false;state.shippingBusy=false;state.products=[];state.page=1;state.more=false;el('storeOrderFilter').value='all';fillShipping([]);el('storeShippingFields').disabled=true;el('storeRefreshOrders').disabled=false;el('storeSummary').replaceChildren();el('storeProducts').replaceChildren();el('storeOrders').replaceChildren();syncPager();syncProductControls();for(const id of ['storeSetupStatus','storeSummaryStatus','storeProductStatus','storeShippingStatus','storeOrdersStatus'])hideStatus(el(id));
+    state.ready=false;state.shippingReady=false;state.shippingBusy=false;state.products=[];state.productPage=1;state.productMore=false;state.productTotal=0;state.productQuery='';state.history={};el('storeProductSearch').value='';syncProductPager();state.page=1;state.more=false;el('storeOrderFilter').value='all';fillShipping([]);el('storeShippingFields').disabled=true;el('storeRefreshOrders').disabled=false;el('storeSummary').replaceChildren();el('storeProducts').replaceChildren();el('storeOrders').replaceChildren();syncPager();syncProductControls();for(const id of ['storeSetupStatus','storeSummaryStatus','storeProductStatus','storeShippingStatus','storeOrdersStatus'])hideStatus(el(id));
   }
   function refresh() {if(!adminToken)return;loadProducts();loadShipping();loadOrders();loadSummary();}
   window.physicalAdminSessionReady=()=>{reset();refresh();};
   window.physicalAdminReset=reset;
+  window.physicalAdminOpenOrder=id=>loadOrder(String(id||''));
+  el('storeProductSearchForm').addEventListener('submit',event=>{event.preventDefault();state.productPage=1;state.productQuery=el('storeProductSearch').value.trim();loadProducts();});el('storeProductPrev').addEventListener('click',()=>{if(state.productPage>1){state.productPage--;loadProducts();}});el('storeProductNext').addEventListener('click',()=>{if(state.productMore){state.productPage++;loadProducts();}});
   el('storeRefresh').addEventListener('click',refresh);el('storeNewProduct').addEventListener('click',()=>openProduct(null,el('storeNewProduct')));el('storeProductForm').addEventListener('submit',saveProduct);el('storeImageForm').addEventListener('submit',uploadImage);el('storeShippingForm').addEventListener('submit',saveShipping);for(const region of regions)el('storeEnabled_'+region).addEventListener('change',()=>{el('storeRate_'+region).required=el('storeEnabled_'+region).checked;});
   el('storeCloseProduct').addEventListener('click',()=>closeProduct());el('storeCloseOrder').addEventListener('click',()=>closeOrder());el('storeCloseReceipt').addEventListener('click',()=>closeReceipt());
   el('storeReloadOrder').addEventListener('click',()=>{if(state.selectedOrderId)loadOrder(state.selectedOrderId);});el('storeRefreshOrders').addEventListener('click',loadOrders);el('storeOrderFilter').addEventListener('change',()=>{state.page=1;state.more=false;loadOrders();});
@@ -3072,5 +3144,113 @@ if (adminToken) {
 
 </script>
 
+<script data-mxu-unified-reports>
+/* Reports share existing admin authentication; no ledger or purchase data is changed here. */
+(() => {
+  'use strict';
+  const el=id=>document.getElementById(id),state={sequence:0,controller:null,context:null,page:1,data:null,filters:'',exporting:false,exportController:null,urls:new Set()};
+  const text=(tag,value,kind)=>{const n=document.createElement(tag);n.textContent=value==null?'':String(value);if(kind)n.className=kind;return n;};
+  const money=value=>value==null?'Tidak diagih':Number.isSafeInteger(Number(value))?new Intl.NumberFormat('ms-MY',{style:'currency',currency:'MYR'}).format(Number(value)/100):'—';
+  function filters(){const from=el('unifiedReportsFrom').value,to=el('unifiedReportsTo').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(from)||!/^\d{4}-\d{2}-\d{2}$/.test(to)||from>to)throw new Error('Pilih julat tarikh yang sah; tarikh Dari mesti sebelum atau sama dengan Hingga.');return new URLSearchParams({from,to,type:el('unifiedReportsType').value,report:el('unifiedReportsKind').value});}
+  function current(sequence,context){return sequence===state.sequence&&adminRequestIsCurrent(context)&&!!context.token;}
+  function controls(busy=false){el('unifiedReportsLoad').disabled=busy;el('unifiedReportsPrev').disabled=busy||state.exporting||state.page<=1;el('unifiedReportsNext').disabled=busy||state.exporting||!state.data?.more;const available=!!state.data&&!state.exporting&&!busy;el('unifiedReportsCsv').disabled=!available;el('unifiedReportsPdf').disabled=!available;}
+  function reset(){state.sequence++;state.controller?.abort();state.exportController?.abort();state.controller=null;state.exportController=null;state.context=null;state.page=1;state.data=null;state.filters='';state.exporting=false;for(const url of state.urls)URL.revokeObjectURL(url);state.urls.clear();el('unifiedReportsKpis').replaceChildren();el('unifiedReportsNotes').replaceChildren();el('unifiedReportsTable').querySelector('thead').replaceChildren();el('unifiedReportsTable').querySelector('tbody').replaceChildren();el('unifiedReportsPage').textContent='Halaman 1';hideStatus(el('unifiedReportsStatus'));controls();}
+  function ready(){reset();const date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());el('unifiedReportsFrom').value=date.slice(0,7)+'-01';el('unifiedReportsTo').value=date;}
+  const kpis=[['gross_minor','Hasil diluluskan termasuk penghantaran','money'],['goods_minor','Hasil barang & eBook tanpa penghantaran','money'],['ebook_minor','Hasil eBook','money'],['physical_minor','Hasil barang fizikal','money'],['shipping_minor','Hasil penghantaran','money'],['paid_orders','Pesanan dibayar','integer'],['orders_created','Pesanan dicipta dalam tempoh','integer'],['avg_order_minor','Purata pesanan dibayar','money'],['total_customers','Jumlah akaun pelanggan','integer'],['new_customers','Pelanggan baharu dalam tempoh','integer'],['pending_receipts','Resit menunggu semakan','integer'],['rejected_receipts','Resit ditolak','integer'],['refund_minor','Bayaran balik direkod','money'],['expense_minor','Belanja direkod','money'],['net_received_minor','Hasil selepas bayaran balik','money'],['estimated_net_minor','Baki selepas refund & belanja','money'],['unknown_discount_units','Unit tanpa rekod diskaun asal','integer']];
+  function cell(column,value){if(value==null)return '—';if(column.format==='money'||column.key.endsWith('_minor'))return money(value);if(column.format==='datetime')return value?formatDate(value):'—';return String(value);}
+  function render(data){
+    const root=el('unifiedReportsKpis');root.replaceChildren();for(const[key,label,format]of kpis){const card=text('div','','analytic-card');card.append(text('span',label),text('strong',format==='money'?money(data.summary?.[key]):Number.isSafeInteger(Number(data.summary?.[key]))?String(data.summary[key]):'—'));root.append(card);}
+    const notes=el('unifiedReportsNotes');notes.replaceChildren();const common=['Tarikh laporan menggunakan waktu Malaysia. Hasil mengikut tarikh bayaran diluluskan; jumlah pesanan dicipta mengikut tarikh pesanan.','Baki selepas refund dan belanja bukan keuntungan bersih muktamad; kos barang, cukai dan kos lain yang belum direkod tidak diambil kira.'];
+    for(const message of [...common,...(Array.isArray(data.notes)?data.notes:[])])notes.append(text('li',message));
+    const table=el('unifiedReportsTable'),head=table.querySelector('thead'),body=table.querySelector('tbody');head.replaceChildren();body.replaceChildren();const cols=Array.isArray(data.columns)?data.columns:[],row=text('tr','');for(const column of cols)row.append(text('th',column.label||column.key));head.append(row);
+    for(const item of Array.isArray(data.rows)?data.rows:[]){const r=text('tr','');for(const column of cols)r.append(text('td',cell(column,item[column.key])));body.append(r);}
+    if(!data.rows?.length){const r=text('tr',''),td=text('td','Tiada rekod untuk pilihan ini.','empty');td.colSpan=Math.max(1,cols.length);r.append(td);body.append(r);}
+    el('unifiedReportsPage').textContent='Halaman '+state.page+' · '+(Number(data.total)||0)+' rekod';
+  }
+  async function load(page=1){if(!adminToken)return;let query;try{query=filters();}catch(error){showStatus(el('unifiedReportsStatus'),error.message,'error');return;}
+    state.controller?.abort();state.exportController?.abort();state.exporting=false;const sequence=++state.sequence,context=adminRequestContext(),controller=new AbortController();state.controller=controller;state.context=context;state.page=page;state.data=null;state.filters=query.toString();controls(true);el('unifiedReportsKpis').replaceChildren();el('unifiedReportsTable').querySelector('tbody').replaceChildren();showStatus(el('unifiedReportsStatus'),'Memuatkan laporan daripada rekod D1…','info');
+    try{const data=await apiRequest('/api/admin/reports/overview?'+query+'&page='+page+'&limit=20',{signal:controller.signal});if(!current(sequence,context))return;state.data=data;render(data);showStatus(el('unifiedReportsStatus'),'Tempoh '+data.range.from+' hingga '+data.range.to+' · waktu Malaysia.','success');}
+    catch(error){if(current(sequence,context)&&error.name!=='AbortError'&&!ignoreStaleAdminError(error))showStatus(el('unifiedReportsStatus'),error.message,'error');}
+    finally{if(current(sequence,context)){state.controller=null;controls();}}
+  }
+  function invalidate(){state.sequence++;state.controller?.abort();state.exportController?.abort();state.controller=null;state.exportController=null;state.exporting=false;state.data=null;state.filters='';state.page=1;el('unifiedReportsKpis').replaceChildren();el('unifiedReportsNotes').replaceChildren();el('unifiedReportsTable').querySelector('thead').replaceChildren();el('unifiedReportsTable').querySelector('tbody').replaceChildren();el('unifiedReportsPage').textContent='Halaman 1';controls();showStatus(el('unifiedReportsStatus'),'Pilihan berubah. Tekan Muat laporan untuk mendapatkan angka baharu.','info');}
+  function save(blob,name){const url=URL.createObjectURL(blob);state.urls.add(url);const link=document.createElement('a');link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>{if(state.urls.delete(url))URL.revokeObjectURL(url);},60000);}
+  async function exportReport(kind){if(state.exporting||!state.data)return;let query;try{query=filters();}catch(error){showStatus(el('unifiedReportsStatus'),error.message,'error');return;}if(query.toString()!==state.filters){invalidate();return;}
+    const sequence=state.sequence,context=adminRequestContext(),controller=new AbortController();state.exportController=controller;state.exporting=true;controls();const filename='MastaXul-Kedai-'+query.get('type')+'-'+query.get('report')+'-'+query.get('from')+'-'+query.get('to')+'.'+kind;
+    try{
+      showStatus(el('unifiedReportsStatus'),'Menyediakan '+kind.toUpperCase()+' lengkap untuk penapis ini…','info');let blob;
+      if(kind==='csv'){
+        const response=await fetch(apiUrl('/api/admin/reports/export?'+query),{headers:{Authorization:'Bearer '+context.token},signal:controller.signal,cache:'no-store',redirect:'error'});if(!current(sequence,context))return;
+        if(response.status===401){logout();showStatus(el('loginStatus'),'Sesi admin tamat. Sila login semula.','error');return;}
+        if(!response.ok){const data=await response.json().catch(()=>({}));throw new Error(data.message||data.error||'Eksport CSV tidak berjaya.');}blob=await response.blob();
+      }else{
+        const data=await apiRequest('/api/admin/reports/overview?'+query+'&mode=all',{signal:controller.signal});if(!current(sequence,context))return;
+        if(data.more||(Number(data.total)||0)!==(data.rows||[]).length)throw new Error('Laporan terlalu besar atau belum lengkap. Kecilkan julat tarikh sebelum mengeksport PDF.');
+        const cols=data.columns||[],grid=[cols.map(column=>(column.label||column.key)+(column.format==='money'?' (RM)':'')),...(data.rows||[]).map(row=>cols.map(column=>cell(column,row[column.key])))];
+        blob=await makeUnifiedReportPdf('Laporan Kedai Online · '+el('unifiedReportsKind').selectedOptions[0].textContent,grid,data,'Jenis produk: '+el('unifiedReportsType').selectedOptions[0].textContent);
+      }
+      if(!current(sequence,context))return;save(blob,filename);showStatus(el('unifiedReportsStatus'),'Eksport '+kind.toUpperCase()+' siap.','success');
+    }catch(error){if(current(sequence,context)&&error.name!=='AbortError'&&!ignoreStaleAdminError(error))showStatus(el('unifiedReportsStatus'),error.message,'error');}
+    finally{if(current(sequence,context)){state.exporting=false;state.exportController=null;controls();}}
+  }
+  window.unifiedReportsReady=ready;window.unifiedReportsReset=reset;
+  el('unifiedReportsForm').addEventListener('submit',event=>{event.preventDefault();load();});for(const id of ['unifiedReportsFrom','unifiedReportsTo','unifiedReportsType','unifiedReportsKind'])el(id).addEventListener('change',invalidate);
+  el('unifiedReportsPrev').addEventListener('click',()=>load(state.page-1));el('unifiedReportsNext').addEventListener('click',()=>load(state.page+1));el('unifiedReportsCsv').addEventListener('click',()=>exportReport('csv'));el('unifiedReportsPdf').addEventListener('click',()=>exportReport('pdf'));
+  document.querySelector('[data-target="unifiedReportsPanel"]').addEventListener('click',()=>load());ready();
+})();
+
+async function makeUnifiedReportPdf(title,grid,data,filters){
+  const doc=await PDFLib.PDFDocument.create();doc.setTitle("Masta Xul · "+title);
+  const font=await doc.embedFont(PDFLib.StandardFonts.Helvetica),bold=await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+  const dark=PDFLib.rgb(.13,.16,.18),gold=PDFLib.rgb(.7,.49,.16),pale=PDFLib.rgb(.92,.94,.94);
+  const width=842,height=595,margin=24,inner=width-2*margin;let page,y,number=0;
+  const ctx=document.createElement("canvas").getContext("2d");
+  function plain(v){return String(v??"").replace(/[\r\n\t]+/g," ");}
+  function measure(s,f,size){try{return f.widthOfTextAtSize(s,size);}catch{ctx.font=size+"px sans-serif";return ctx.measureText(s).width;}}
+  async function draw(v,x,y,size,f=font,color=dark){
+    const s=plain(v);if(!s)return;
+    try{f.encodeText(s);page.drawText(s,{x,y,size,font:f,color});return;}catch{}
+    const canvas=document.createElement("canvas"),w=Math.ceil(measure(s,f,size))+4;
+    canvas.width=w*3;canvas.height=Math.ceil(size*1.7)*3;const c=canvas.getContext("2d");c.scale(3,3);c.font=size+"px sans-serif";c.fillStyle="#253039";c.fillText(s,0,size);
+    const img=await doc.embedPng(canvas.toDataURL("image/png"));page.drawImage(img,{x,y:y-size*.65,width:w,height:canvas.height/3});
+  }
+  function wrap(v,w,f,size){const result=[];let line="";
+    for(const ch of plain(v)){if(line&&measure(line+ch,f,size)>w){result.push(line);line="";}line+=ch;}result.push(line);return result;}
+  const weights=grid[0].map((_,j)=>Math.max(45,Math.min(150,Math.max(...grid.slice(0,65).map(r=>measure(plain(r[j]),font,7)+8)))));
+  const total=weights.reduce((n,x)=>n+x,0),cols=weights.map(x=>inner*x/total),fs=cols.length>9?7:8;
+  async function header(first){
+    page=doc.addPage([width,height]);y=height-margin;number++;
+    page.drawRectangle({x:margin,y:y-24,width:31,height:24,color:dark});await draw("MX",margin+5,y-17,12,bold,PDFLib.rgb(1,.82,.46));
+    await draw("MASTA XUL  /  "+title,margin+40,y-13,14,bold);await draw("Hal. "+number,width-65,13,8);
+    y-=35;await draw(data.range.from+" hingga "+data.range.to+" (MYT)   |   Dijana "+finDate(new Date().toISOString()),margin,y,8);y-=14;
+    if(first){
+      for(const line of wrap(filters,inner,font,8)){await draw(line,margin,y,8);y-=10;}
+      const summary=data.summary||{};
+      const amount=value=>value==null?'Tidak diagih':rm(value);
+      for(const line of ['Hasil diluluskan: '+amount(summary.gross_minor)+' | eBook: '+amount(summary.ebook_minor)+' | Barang: '+amount(summary.physical_minor),
+        'Penghantaran: '+amount(summary.shipping_minor)+' | Refund: '+amount(summary.refund_minor)+' | Belanja: '+amount(summary.expense_minor),
+        'Pesanan dibayar: '+(summary.paid_orders||0)+' | Purata: '+amount(summary.avg_order_minor)+' | Baki selepas refund dan belanja: '+amount(summary.estimated_net_minor),
+        'Hasil mengikut tarikh kelulusan. Baki bukan keuntungan bersih muktamad; kos barang dan cukai belum direkod dikecualikan.',
+        ...(Array.isArray(data.notes)?data.notes:[])]){for(const wrapped of wrap(line,inner,font,8)){await draw(wrapped,margin,y,8);y-=10;}y-=3;}
+    }
+    const labels=grid[0].map((v,j)=>wrap(v,cols[j]-5,bold,fs)),h=Math.max(...labels.map(x=>x.length))*(fs+2)+6;
+    page.drawRectangle({x:margin,y:y-h,width:inner,height:h,color:pale});let x=margin;
+    for(const [j,lines] of labels.entries()){for(const [k,line] of lines.entries())await draw(line,x+2,y-9-k*(fs+2),fs,bold);x+=cols[j];}y-=h+3;
+  }
+  await header(true);
+  for(const row of grid.slice(1)){
+    const lines=row.map((v,j)=>wrap(v,cols[j]-5,font,fs)),count=Math.max(...lines.map(x=>x.length));let start=0;
+    while(start<count){const room=Math.floor((y-margin-8)/(fs+2));if(room<1){await header(false);continue;}
+      const take=Math.min(room,count-start);let x=margin;
+      for(let j=0;j<cols.length;j++){for(let k=0;k<take;k++)await draw(lines[j][start+k]||"",x+2,y-fs-k*(fs+2),fs);x+=cols[j];}
+      start+=take;y-=take*(fs+2)+4;if(start<count)await header(false);
+    }
+    page.drawLine({start:{x:margin,y},end:{x:width-margin,y},thickness:.35,color:pale});y-=2;
+  }
+  if(y<margin+22)await header(false);await draw("Jumlah baris laporan: "+(grid.length-1),margin,y-10,9,bold);
+  return new Blob([await doc.save()],{type:"application/pdf"});
+}
+
+</script>
 </body>
 </html>
