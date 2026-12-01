@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#090b10">
-<title>Masta Xul Store | Admin 13.0-r3</title>
+<title>Masta Xul Store | Admin 13.0-r4</title>
 
 <style>
 :root {
@@ -228,6 +228,13 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 @media(max-width:600px){#unifiedReportsPanel .actions label{width:100%}#unifiedReportsPanel .actions button{min-height:44px}}
 </style>
 <style>#storeAuditFilter{max-width:100%;padding:10px;background:#11151b;color:#eee}#storeAuditFilter,#storeAuditRefresh,#storeAuditPrev,#storeAuditNext{min-height:44px}</style>
+<style>
+#productEditModal .management-card,#storeProductModal .management-card{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-sizing:border-box;min-width:0}
+#productEditModal .product-form-grid>* ,#storeProductModal .product-form-grid>*{min-width:0}
+#productEditModal input,#productEditModal select,#productEditModal textarea,#storeProductModal input,#storeProductModal select,#storeProductModal textarea{box-sizing:border-box;min-width:0;max-width:100%}
+#ebookCoverForm fieldset{border:0;min-width:0;padding:0}#ebookCoverForm label,#ebookCoverForm input{display:block;margin:10px 0}#ebookCoverForm button{min-height:44px;margin:10px 0}.admin-image-preview{display:block;max-width:100%;width:180px;max-height:240px;object-fit:contain;border:1px solid #a88745;border-radius:8px;background:#090d13}#ebookCoverName,#storeImageName{overflow-wrap:anywhere}
+</style>
+<style>.admin-product-image-preview img{display:block;max-width:100%;max-height:260px;object-fit:contain;border-radius:8px;margin:12px 0}#storeProductModal .management-card{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain}#storeProductModal input,#storeProductModal select,#storeProductModal textarea{min-width:0;max-width:100%;box-sizing:border-box}#storeSaveImage,#storeSaveProduct,#storeProductImage{min-height:44px}</style>
 </head>
 
 <body>
@@ -257,7 +264,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 </section>
 
 <div class="notice">
-  <strong>◆ Masta Xul Store — Admin 13.0-r3</strong><br>
+  <strong>◆ Masta Xul Store — Admin 13.0-r4</strong><br>
   Pusat operasi untuk pengurusan produk, pelanggan, pembayaran manual QR, perpustakaan digital, notifikasi dan analitik. Akses pentadbir memerlukan Admin Token yang sah.
 </div>
 
@@ -685,6 +692,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 <div id="productEditStatus" class="status"></div>
         <button id="saveProductEditButton" class="btn" type="submit">Simpan Perubahan</button>
       </form>
+      <form id="ebookCoverForm" class="store-section"><fieldset><legend>Cover eBook</legend><p class="muted">Tambah atau ganti cover tanpa memuat naik PDF semula. JPEG atau PNG, maksimum 2 MiB.</p><img id="ebookCoverPreview" class="admin-image-preview" alt="Pratonton cover eBook" hidden><p id="ebookCoverPlaceholder" class="muted">Tiada cover eBook.</p><p id="ebookCoverName" class="muted"></p><label for="ebookCoverFile">Pilih gambar cover</label><input id="ebookCoverFile" type="file" accept="image/jpeg,image/png" disabled><button id="ebookCoverUpload" class="btn btn-secondary" type="submit" disabled>Muat naik / ganti cover</button><button id="ebookCoverRefresh" class="btn btn-secondary" type="button" disabled>Muat semula cover semasa</button><div id="ebookCoverStatus" class="status" role="status" aria-live="polite"></div></fieldset></form>
     </div>
   </div>
 
@@ -746,7 +754,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
         <div><label for="storeProductPrice">Harga (sen MYR; RM1.00 = 100)</label><input id="storeProductPrice" type="number" min="0" max="999999999" step="1" required inputmode="numeric"></div><div><label for="storeProductStock">Stok keseluruhan (termasuk ditempah)</label><input id="storeProductStock" type="number" min="0" max="1000000000" step="1" required inputmode="numeric"></div>
         <div><label for="storeProductState">Status katalog</label><select id="storeProductState"><option value="draft">Draf</option><option value="coming_soon">Akan Datang</option><option value="active">Aktif</option><option value="closed">Jualan ditutup</option><option value="archived">Arkib</option></select></div><div><label>Inventori / versi semasa</label><p id="storeProductInventory" class="muted"></p></div>
       </div><button id="storeSaveProduct" type="submit" class="btn">Simpan barang</button></fieldset></form><div id="storeProductEditStatus" class="status" role="status"></div>
-      <form id="storeImageForm" class="store-section"><fieldset id="storeImageFields" disabled><legend>Imej barang</legend><p id="storeImageInfo" class="muted">Simpan barang sebelum memuat naik imej.</p><label for="storeProductImage">JPEG atau PNG, maksimum 2 MiB</label><input id="storeProductImage" type="file" accept="image/jpeg,image/png" required><button id="storeSaveImage" class="btn btn-secondary" type="submit">Muat naik / ganti imej</button></fieldset></form><div id="storeImageStatus" class="status" role="status"></div>
+      <form id="storeImageForm" class="store-section"><fieldset id="storeImageFields"><legend>Gambar barang</legend><p id="storeImageInfo" class="muted">Pilih gambar sebelum menyimpan barang.</p><label for="storeProductImage">JPEG atau PNG, maksimum 2 MiB</label><input id="storeProductImage" type="file" accept="image/jpeg,image/png"><p id="storeImageName" class="muted" aria-live="polite"></p><div id="storeImagePreview" class="admin-product-image-preview"></div><button id="storeSaveImage" class="btn btn-secondary" type="submit" disabled>Simpan barang &amp; muat naik gambar</button></fieldset></form><div id="storeImageStatus" class="status" role="status"></div>
     </div>
   </div>
   <div id="storeOrderModal" class="management-modal" role="dialog" aria-modal="true" aria-labelledby="storeOrderTitle"><div class="management-card">
@@ -1551,27 +1559,32 @@ function openProductEdit(product) {
   $("promoStart").value=local(product.promo_starts_at); $("promoEnd").value=local(product.promo_ends_at);
   hideStatus($("productEditStatus"));
   $("productEditModal").classList.add("show");
+  window.ebookCoverEditor?.open(product);
 }
-function closeProductEdit() { $("productEditModal").classList.remove("show"); }
+function closeProductEdit() { window.ebookCoverEditor?.reset(); $("productEditModal").classList.remove("show"); }
 $("closeProductEditButton").addEventListener("click", closeProductEdit);
 $("productEditModal").addEventListener("click", event => { if (event.target === $("productEditModal")) closeProductEdit(); });
 $("productEditForm").addEventListener("submit", async event => {
   event.preventDefault();
+  const coverContext=window.ebookCoverEditor?.beginMetadata();if(!coverContext)return;
   const button = $("saveProductEditButton"); button.disabled = true; button.textContent = "Menyimpan...";
   hideStatus($("productEditStatus"));
   try {
     const price = Number($("editProductPrice").value);
     if (!Number.isFinite(price) || price <= 0) throw new Error("Harga eBook mesti lebih daripada RM0.00.");
     await apiRequest("/api/admin/products/update", {
-      method: "POST", headers: { "Content-Type": "application/json" },
+      method: "POST", signal:coverContext.abort.signal, headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ product_id: $("editProductId").value, name: $("editProductName").value.trim(), description: $("editProductDescription").value.trim(), price_minor: Math.round(price * 100), catalog_status: $("editProductStatus").value, promo_enabled:$("promoEnabled").checked,
         promo_price_minor:Math.round(Number($("promoPrice").value)*100), promo_label:$("promoLabel").value,
         promo_starts_at:$("promoStart").value?new Date($("promoStart").value).toISOString():null,
         promo_ends_at:$("promoEnd").value?new Date($("promoEnd").value).toISOString():null })
     });
+    if(!window.ebookCoverEditor.current(coverContext))return;
+    await window.ebookCoverEditor.savePending(coverContext);
+    if(!window.ebookCoverEditor.current(coverContext))return;
     closeProductEdit(); showStatus($("productListStatus"), "Maklumat produk berjaya dikemas kini.", "success"); await loadAdminProducts();
-  } catch (error) { if (ignoreStaleAdminError(error)) return; showStatus($("productEditStatus"), error.message, "error"); }
-  finally { button.disabled = false; button.textContent = "Simpan Perubahan"; }
+  } catch (error) { if (ignoreStaleAdminError(error)||error.name==="AbortError"||!window.ebookCoverEditor.current(coverContext)) return; showStatus($("productEditStatus"), "Maklumat/cover belum selesai disimpan: "+error.message, "error"); }
+  finally { if(window.ebookCoverEditor.current(coverContext)){window.ebookCoverEditor.endMetadata(coverContext);button.textContent="Simpan Perubahan";} }
 });
 $("refreshProductsButton").addEventListener("click", () => Promise.all([loadAdminProducts(), loadEbooks()]));
 
@@ -2954,7 +2967,7 @@ if (adminToken) {
   function report(id,error,entry) {if(entry.current()&&error.name!=='AbortError'&&!ignoreStaleAdminError(error))showStatus(el(id),error.message,'error');}
   function post(path,payload,entry) {return apiRequest(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:entry.controller.signal});}
   function unavailable() {showStatus(el('storeSetupStatus'),'Modul barang fizikal belum sedia. Pentadbir perlu memasang migrasi D1 store_* yang disertakan bersama keluaran ini dan menyemak binding DB / storan sebelum mengaktifkan modul. eBook boleh terus diurus melalui panel sedia ada.','info');}
-  function syncProductControls() {el('storeNewProduct').disabled=!state.ready;el('storeProductFields').disabled=!state.ready||state.productBusy;el('storeImageFields').disabled=!state.ready||!state.editor||state.productBusy;}
+  // Product and image controls are synchronized by the image controller below.
   function renderEmpty(tbody,message,columns) {const cell=text('td',message,'empty');cell.colSpan=columns;const row=document.createElement('tr');row.append(cell);tbody.replaceChildren(row);}
   function renderProducts() {
     const tbody=el('storeProducts');tbody.replaceChildren();
@@ -2973,40 +2986,109 @@ if (adminToken) {
       if(state.ready)hideStatus(el('storeSetupStatus'));else unavailable();
     }catch(error){if(entry.current()){state.ready=false;state.products=[];state.productMore=false;renderProducts();syncProductControls();}report('storeProductStatus',error,entry);}finally{if(entry.current())syncProductPager();finish('products',entry);}
   }
-  function resetProductForm() {el('storeProductForm').reset();el('storeImageForm').reset();hideStatus(el('storeProductEditStatus'));hideStatus(el('storeImageStatus'));}
+  function stopProductImageRead() {const entry=state.channels.get('imagePreview');if(entry){entry.controller.abort();state.channels.delete('imagePreview');}}
+  function clearProductImagePreview() {
+    stopProductImageRead();state.imageSelectionSequence=(state.imageSelectionSequence||0)+1;
+    if(state.imageUrl){URL.revokeObjectURL(state.imageUrl);state.imageUrl='';}
+    el('storeImagePreview').replaceChildren();el('storeImageName').textContent='';
+  }
+  function syncProductControls() {
+    const busy=!state.ready||state.productBusy,selected=!!el('storeProductImage').files[0];
+    el('storeNewProduct').disabled=!state.ready;el('storeProductFields').disabled=busy;el('storeImageFields').disabled=busy;
+    el('storeSaveImage').disabled=busy||!selected;
+    el('storeSaveProduct').textContent=state.productBusy?'Menyimpan…':selected?'Simpan barang & gambar':'Simpan barang';
+    el('storeSaveImage').textContent=state.editor?'Muat naik / ganti imej':'Simpan barang & muat naik gambar';
+  }
+  function renderProductImage(blob,name,alt) {
+    if(state.imageUrl)URL.revokeObjectURL(state.imageUrl);
+    state.imageUrl=URL.createObjectURL(blob);const image=document.createElement('img');image.src=state.imageUrl;image.alt=alt||'Pratonton gambar barang';
+    el('storeImagePreview').replaceChildren(image);el('storeImageName').textContent=name;
+  }
+  async function validateProductImage(file) {
+    if(!file||file.size===0||file.size>2*1024*1024)throw new Error('Pilih satu gambar JPEG atau PNG yang tidak melebihi 2 MiB.');
+    const bytes=new Uint8Array(await file.slice(0,8).arrayBuffer());
+    const jpeg=bytes[0]===255&&bytes[1]===216&&bytes[2]===255,png=[137,80,78,71,13,10,26,10].every((byte,index)=>bytes[index]===byte);
+    const type=jpeg?'image/jpeg':png?'image/png':'';
+    if(!type||file.type&&!['application/octet-stream',type].includes(file.type.toLowerCase()))throw new Error('Gunakan gambar JPEG atau PNG yang sah. Tukarkan gambar HEIC kepada JPEG atau PNG terlebih dahulu.');
+    return type;
+  }
+  async function selectProductImage() {
+    clearProductImagePreview();hideStatus(el('storeImageStatus'));syncProductControls();
+    const file=el('storeProductImage').files[0],sequence=state.editorSequence,selection=state.imageSelectionSequence;
+    if(!file){if(state.editor)showCurrentProductImage(state.editor);return;}
+    const context=adminRequestContext(),current=()=>sequence===state.editorSequence&&selection===state.imageSelectionSequence&&adminRequestIsCurrent(context)&&el('storeProductImage').files[0]===file;
+    try{const type=await validateProductImage(file);if(!current())return;renderProductImage(new Blob([file],{type}),file.name+' · '+Math.ceil(file.size/1024)+' KiB','Gambar yang dipilih untuk barang');el('storeImageInfo').textContent=state.editor?'Gambar dipilih. Simpan barang & gambar, atau muat naik gambar sahaja.':'Gambar dipilih. Tekan Simpan barang & gambar untuk menghantar kedua-duanya.';}
+    catch(error){if(current())showStatus(el('storeImageStatus'),error.message,'error');}
+  }
+  async function showCurrentProductImage(product) {
+    if(!product?.has_image||el('storeProductImage').files.length)return;
+    const entry=begin('imagePreview'),sequence=state.editorSequence,current=()=>entry.current()&&sequence===state.editorSequence&&state.editor===product&&!el('storeProductImage').files.length;
+    try{
+      const response=await fetch(apiUrl('/api/admin/store/products/image?'+new URLSearchParams({product_id:product.id})),{headers:{Authorization:'Bearer '+entry.context.token},signal:entry.controller.signal,cache:'no-store',redirect:'error'});
+      if(!current())return;
+      if(response.status===401){logout();showStatus(el('loginStatus'),'Sesi admin tamat. Sila login semula.','error');return;}
+      if(!response.ok){const data=await response.json().catch(()=>({}));throw new Error(data.message||'Pratonton gambar tersimpan tidak dapat dimuatkan.');}
+      const blob=await response.blob();if(!current())return;
+      const type=(blob.type||response.headers.get('Content-Type')||'').split(';')[0].toLowerCase();
+      if(!['image/jpeg','image/png'].includes(type)||blob.size>2*1024*1024)throw new Error('Format pratonton gambar tidak disokong.');
+      renderProductImage(blob,'Gambar tersimpan · versi '+product.version,'Gambar tersimpan untuk '+product.name);
+    }catch(error){if(current()&&error.name!=='AbortError'&&!ignoreStaleAdminError(error))showStatus(el('storeImageStatus'),error.message+' Data barang yang telah disimpan kekal tersedia.','info');}
+    finally{finish('imagePreview',entry);}
+  }
+  function resetProductForm() {clearProductImagePreview();el('storeProductForm').reset();el('storeImageForm').reset();hideStatus(el('storeProductEditStatus'));hideStatus(el('storeImageStatus'));}
   function fillProduct(product) {
     state.editor=product;el('storeProductTitle').textContent=product?'Edit barang fizikal':'Tambah barang fizikal';
     el('storeProductName').value=product?.name||'';el('storeProductDescription').value=product?.description||'';el('storeProductSku').value=product?.sku||'';el('storeProductPrice').value=product?.price_minor??'';el('storeProductStock').value=product?.stock_quantity??'';el('storeProductState').value=product?.status||'draft';
     el('storeProductInventory').textContent=product?'Ditempah: '+product.stock_reserved+' · tersedia: '+(product.stock_available??(product.stock_quantity-product.stock_reserved))+' · versi: '+product.version:'Barang baharu; tiada nombor atau harga diisi secara automatik.';
-    el('storeImageInfo').textContent=product?(product.has_image?'Imej sedia ada boleh diganti. ':'Belum ada imej. ')+'Muat naik menggunakan versi '+product.version+'.':'Simpan barang sebelum memuat naik imej.';syncProductControls();
+    el('storeImageInfo').textContent=product?(product.has_image?'Gambar tersimpan boleh dilihat atau diganti. ':'Belum ada gambar. ')+'Pilih JPEG atau PNG untuk versi '+product.version+'.':'Pilih gambar sekarang. Satu tindakan simpan akan menyimpan barang dan menghantar gambar.';syncProductControls();
   }
-  function openProduct(product,trigger) {if(!state.ready)return;state.editorSequence++;state.focusProduct=trigger||el('storeNewProduct');state.productBusy=false;resetProductForm();fillProduct(product||null);el('storeProductModal').classList.add('show');el('storeProductName').focus();}
+  function openProduct(product,trigger) {if(!state.ready)return;state.editorSequence++;state.focusProduct=trigger||el('storeNewProduct');state.productBusy=false;resetProductForm();fillProduct(product||null);el('storeProductModal').classList.add('show');el('storeProductName').focus();if(product)showCurrentProductImage(product);}
   function closeProduct(restore=true) {state.editorSequence++;state.editor=null;state.productBusy=false;el('storeProductModal').classList.remove('show');resetProductForm();fillProduct(null);if(restore&&state.focusProduct?.isConnected)state.focusProduct.focus();state.focusProduct=null;}
+  async function sendProductImage(file,product,entry) {
+    const form=new FormData();form.append('product_id',product.id);form.append('version',String(product.version));form.append('image',file);
+    const data=await apiRequest('/api/admin/store/products/image',{method:'POST',body:form,signal:entry.controller.signal});
+    if(!data.product||String(data.product.id)!==String(product.id))throw new Error('Pengesahan gambar belum diterima. Muat semula barang sebelum mencuba lagi.');
+    return data.product;
+  }
+  function refreshAfterClosedProductMutation(entry) {if(adminRequestIsCurrent(entry.context)&&state.ready){loadProducts();loadSummary();}}
   async function saveProduct(event) {
-    event.preventDefault();if(!state.ready||state.productBusy)return;
-    const entry=begin('productAction'),sequence=state.editorSequence,original=state.editor;
-    const current=()=>entry.current()&&sequence===state.editorSequence&&state.editor===original;
+    event.preventDefault();if(!state.ready||state.productBusy||!el('storeProductForm').reportValidity())return;
+    const entry=begin('productAction'),sequence=state.editorSequence;let expected=state.editor,saved=false;
+    const current=()=>entry.current()&&sequence===state.editorSequence&&state.editor===expected;
     try{
+      state.productBusy=true;syncProductControls();hideStatus(el('storeProductEditStatus'));hideStatus(el('storeImageStatus'));
+      const file=el('storeProductImage').files[0];if(file){await validateProductImage(file);if(!current())return;}
       const payload={name:el('storeProductName').value.trim(),description:el('storeProductDescription').value.trim(),sku:el('storeProductSku').value.trim(),price_minor:integer(el('storeProductPrice'),'Harga'),stock_quantity:integer(el('storeProductStock'),'Stok'),status:el('storeProductState').value};
-      if(!payload.name||!payload.sku)throw new Error('Nama dan SKU diperlukan.');if(original){payload.id=original.id;payload.version=original.version;if(payload.stock_quantity<original.stock_reserved)throw new Error('Stok keseluruhan tidak boleh kurang daripada stok ditempah.');}
-      state.productBusy=true;syncProductControls();hideStatus(el('storeProductEditStatus'));
-      const data=await post('/api/admin/store/products',payload,entry);if(!current())return;
-      state.productBusy=false;fillProduct(data.product);showStatus(el('storeProductEditStatus'),'Barang disimpan. Versi semasa '+data.product.version+'.','success');loadProducts();loadSummary();
-    }catch(error){if(current())report('storeProductEditStatus',error,entry);}finally{if(entry.current()&&sequence===state.editorSequence){state.productBusy=false;syncProductControls();}finish('productAction',entry);}
+      if(!payload.name||!payload.sku)throw new Error('Nama dan SKU diperlukan.');
+      if(expected){payload.id=expected.id;payload.version=expected.version;if(payload.stock_quantity<expected.stock_reserved)throw new Error('Stok keseluruhan tidak boleh kurang daripada stok ditempah.');}
+      const data=await post('/api/admin/store/products',payload,entry);if(!current()){refreshAfterClosedProductMutation(entry);return;}
+      if(!data.product?.id)throw new Error('Pengesahan simpan belum diterima. Muat semula senarai barang.');
+      expected=data.product;fillProduct(expected);saved=true;if(!file&&expected.has_image&&!state.imageUrl)showCurrentProductImage(expected);
+      if(file){
+        showStatus(el('storeImageStatus'),'Barang disimpan. Sedang menghantar gambar…','info');
+        const product=await sendProductImage(file,expected,entry);if(!current()){refreshAfterClosedProductMutation(entry);return;}
+        expected=product;fillProduct(product);el('storeImageForm').reset();clearProductImagePreview();showCurrentProductImage(product);
+        showStatus(el('storeImageStatus'),'Gambar berjaya disimpan.','success');
+      }
+      showStatus(el('storeProductEditStatus'),file?'Barang dan gambar berjaya disimpan.':'Barang disimpan. Versi semasa '+expected.version+'.','success');loadProducts();loadSummary();
+    }catch(error){if(current()&&error.name!=='AbortError'&&!ignoreStaleAdminError(error)){
+      if(saved){showStatus(el('storeProductEditStatus'),'Barang telah disimpan. Gambar belum berjaya dihantar; gunakan butang Muat naik / ganti imej untuk cuba semula.','info');showStatus(el('storeImageStatus'),error.message,'error');loadProducts();loadSummary();}
+      else showStatus(el('storeProductEditStatus'),error.message,'error');
+    }}finally{if(entry.current()&&sequence===state.editorSequence){state.productBusy=false;syncProductControls();}finish('productAction',entry);}
   }
   async function uploadImage(event) {
-    event.preventDefault();if(!state.ready||!state.editor||state.productBusy)return;
-    const entry=begin('imageAction'),product=state.editor,sequence=state.editorSequence,current=()=>entry.current()&&state.editor===product&&sequence===state.editorSequence;
+    event.preventDefault();if(!state.ready||state.productBusy)return;
+    if(!state.editor){if(el('storeProductForm').reportValidity())await saveProduct(event);return;}
+    const entry=begin('imageAction'),sequence=state.editorSequence;let expected=state.editor;
+    const current=()=>entry.current()&&sequence===state.editorSequence&&state.editor===expected;
     try{
-      const file=el('storeProductImage').files[0];if(!file||!['image/jpeg','image/png'].includes(file.type)||file.size>2*1024*1024||file.size===0)throw new Error('Pilih JPEG atau PNG yang tidak melebihi 2 MiB.');
-      const bytes=new Uint8Array(await file.slice(0,8).arrayBuffer());if(!current())return;
-      const jpeg=bytes[0]===255&&bytes[1]===216&&bytes[2]===255,png=[137,80,78,71,13,10,26,10].every((byte,index)=>bytes[index]===byte);
-      if((file.type==='image/jpeg'&&!jpeg)||(file.type==='image/png'&&!png))throw new Error('Kandungan fail tidak sepadan dengan format JPEG / PNG.');
-      const form=new FormData();form.append('product_id',product.id);form.append('version',String(product.version));form.append('image',file);
       state.productBusy=true;syncProductControls();hideStatus(el('storeImageStatus'));
-      const data=await apiRequest('/api/admin/store/products/image',{method:'POST',body:form,signal:entry.controller.signal});if(!current())return;
-      state.productBusy=false;fillProduct(data.product);el('storeImageForm').reset();showStatus(el('storeImageStatus'),'Imej disimpan. Versi semasa '+data.product.version+'.','success');loadProducts();
-    }catch(error){if(current())report('storeImageStatus',error,entry);}finally{if(entry.current()&&sequence===state.editorSequence){state.productBusy=false;syncProductControls();}finish('imageAction',entry);}
+      const file=el('storeProductImage').files[0];await validateProductImage(file);if(!current())return;
+      const product=await sendProductImage(file,expected,entry);if(!current()){refreshAfterClosedProductMutation(entry);return;}
+      expected=product;fillProduct(product);el('storeImageForm').reset();clearProductImagePreview();showCurrentProductImage(product);
+      showStatus(el('storeImageStatus'),'Imej disimpan. Versi semasa '+product.version+'.','success');loadProducts();
+    }catch(error){if(current())report('storeImageStatus',error,entry);}
+    finally{if(entry.current()&&sequence===state.editorSequence){state.productBusy=false;syncProductControls();}finish('imageAction',entry);}
   }
   function fillShipping(rates) {for(const region of regions){const rate=rates.find(item=>item.region===region);el('storeRate_'+region).value=rate?.price_minor??'';el('storeEnabled_'+region).checked=rate?.enabled===true||rate?.enabled===1;el('storeRate_'+region).required=el('storeEnabled_'+region).checked;}}
   async function loadShipping() {
@@ -3137,7 +3219,7 @@ if (adminToken) {
   window.physicalAdminReset=reset;
   window.physicalAdminOpenOrder=id=>loadOrder(String(id||''));
   el('storeProductSearchForm').addEventListener('submit',event=>{event.preventDefault();state.productPage=1;state.productQuery=el('storeProductSearch').value.trim();loadProducts();});el('storeProductPrev').addEventListener('click',()=>{if(state.productPage>1){state.productPage--;loadProducts();}});el('storeProductNext').addEventListener('click',()=>{if(state.productMore){state.productPage++;loadProducts();}});
-  el('storeRefresh').addEventListener('click',refresh);el('storeNewProduct').addEventListener('click',()=>openProduct(null,el('storeNewProduct')));el('storeProductForm').addEventListener('submit',saveProduct);el('storeImageForm').addEventListener('submit',uploadImage);el('storeShippingForm').addEventListener('submit',saveShipping);for(const region of regions)el('storeEnabled_'+region).addEventListener('change',()=>{el('storeRate_'+region).required=el('storeEnabled_'+region).checked;});
+  el('storeRefresh').addEventListener('click',refresh);el('storeNewProduct').addEventListener('click',()=>openProduct(null,el('storeNewProduct')));el('storeProductForm').addEventListener('submit',saveProduct);el('storeImageForm').addEventListener('submit',uploadImage);el('storeProductImage').addEventListener('change',selectProductImage);el('storeShippingForm').addEventListener('submit',saveShipping);for(const region of regions)el('storeEnabled_'+region).addEventListener('change',()=>{el('storeRate_'+region).required=el('storeEnabled_'+region).checked;});
   el('storeCloseProduct').addEventListener('click',()=>closeProduct());el('storeCloseOrder').addEventListener('click',()=>closeOrder());el('storeCloseReceipt').addEventListener('click',()=>closeReceipt());
   el('storeReloadOrder').addEventListener('click',()=>{if(state.selectedOrderId)loadOrder(state.selectedOrderId);});el('storeRefreshOrders').addEventListener('click',loadOrders);el('storeOrderFilter').addEventListener('change',()=>{state.page=1;state.more=false;loadOrders();});
   el('storeOrderPrev').addEventListener('click',()=>{if(state.page>1){state.page--;loadOrders();}});el('storeOrderNext').addEventListener('click',()=>{if(state.more){state.page++;loadOrders();}});
@@ -3288,6 +3370,99 @@ async function makeUnifiedReportPdf(title,grid,data,filters){
   el('storeAuditRefresh').addEventListener('click',()=>load());el('storeAuditFilter').addEventListener('change',()=>load());
   el('storeAuditPrev').addEventListener('click',()=>load(state.page-1));el('storeAuditNext').addEventListener('click',()=>load(state.page+1));
   document.querySelector('[data-target="physicalStorePanel"]').addEventListener('click',()=>load());ready();
+})();
+
+</script>
+<script data-mxu-ebook-cover>
+(() => {
+  const el=id=>document.getElementById(id),state={epoch:0,selection:0,id:null,revision:null,file:null,type:null,url:null,previewKind:null,busy:false,metadataBusy:false,loading:false,selecting:false,controllers:new Set()};
+  function context(){return {epoch:state.epoch,id:state.id,auth:adminRequestContext()};}
+  function current(c){return !!c&&c.epoch===state.epoch&&c.id===state.id&&adminRequestIsCurrent(c.auth)&&el('productEditModal').classList.contains('show');}
+  function controller(){const c=new AbortController();state.controllers.add(c);return c;}
+  function controls(){
+    const blocked=!state.id||state.loading||state.busy||state.metadataBusy;
+    el('ebookCoverFile').disabled=blocked;
+    el('ebookCoverUpload').disabled=blocked||state.selecting||!state.file||state.revision==null;
+    el('saveProductEditButton').disabled=state.busy||state.metadataBusy||state.selecting||(!!state.file&&(state.loading||state.revision==null));
+    if(el('ebookCoverRefresh'))el('ebookCoverRefresh').disabled=blocked||state.selecting;
+  }
+  function revoke(){if(state.url){URL.revokeObjectURL(state.url);state.url=null;}state.previewKind=null;el('ebookCoverPreview').removeAttribute('src');el('ebookCoverPreview').hidden=true;}
+  function showImage(blob,kind='saved'){revoke();state.url=URL.createObjectURL(blob);state.previewKind=kind;el('ebookCoverPreview').src=state.url;el('ebookCoverPreview').hidden=false;el('ebookCoverPlaceholder').hidden=true;}
+  function reset(){state.epoch++;state.selection++;for(const c of state.controllers)c.abort();state.controllers.clear();revoke();state.id=null;state.revision=null;state.file=null;state.type=null;state.busy=false;state.metadataBusy=false;state.loading=false;state.selecting=false;el('ebookCoverForm').reset();el('ebookCoverPlaceholder').hidden=false;el('ebookCoverPlaceholder').textContent='Tiada cover eBook.';el('ebookCoverName').textContent='';hideStatus(el('ebookCoverStatus'));controls();el('saveProductEditButton').textContent='Simpan Perubahan';}
+  async function loadCurrent(c,refreshing=false){
+    const abort=controller();state.loading=true;state.revision=null;controls();
+    if(!state.file){el('ebookCoverPlaceholder').hidden=false;el('ebookCoverPlaceholder').textContent='Memuatkan cover semasa…';}
+    try{
+      const data=await apiRequest('/api/admin/products/cover?'+new URLSearchParams({product_id:c.id,format:'metadata'}),{signal:abort.signal});if(!current(c))return;
+      if(typeof data.has_cover!=='boolean'||typeof data.cover_revision!=='string'||!(/^(?:none|[A-Za-z0-9_-]{43})$/).test(data.cover_revision))throw new Error('Status cover tidak dapat disahkan. Cuba muat semula cover.');
+      state.revision=data.cover_revision;
+      if(!state.file){
+        if(data.has_cover){
+          const response=await fetch(apiUrl('/api/admin/products/cover?'+new URLSearchParams({product_id:c.id,v:state.revision})),{headers:{Authorization:'Bearer '+c.auth.token},cache:'no-store',redirect:'error',signal:abort.signal});if(!current(c))return;
+          if(response.status===401){logout();return;}if(!response.ok)throw new Error('Cover semasa belum dapat dimuatkan.');
+          const blob=await response.blob();if(!current(c))return;if(!['image/jpeg','image/png'].includes(blob.type.split(';')[0]))throw new Error('Format cover semasa tidak disokong.');
+          showImage(blob);el('ebookCoverName').textContent='Cover semasa';
+        }else{
+          revoke();el('ebookCoverName').textContent='';el('ebookCoverPlaceholder').hidden=false;el('ebookCoverPlaceholder').textContent='Tiada cover. Pilih gambar untuk menambah cover eBook ini.';
+        }
+      }
+      if(refreshing)showStatus(el('ebookCoverStatus'),state.file?'Status cover terkini disahkan. Gambar pilihan dikekalkan. Semak pilihan dan tekan Muat naik / ganti cover untuk menghantarnya.':'Status cover terkini telah dimuatkan.','info');
+    }catch(error){if(current(c)&&error.name!=='AbortError'&&!ignoreStaleAdminError(error)){
+      state.revision=null;
+      if(!state.file){el('ebookCoverPlaceholder').hidden=false;el('ebookCoverPlaceholder').textContent='Cover belum dapat dimuatkan. Tekan Muat semula cover untuk mencuba.';}
+      showStatus(el('ebookCoverStatus'),error.message+(state.file?' Gambar pilihan dikekalkan. Muat semula cover sebelum menghantar.':''),'error');
+    }}
+    finally{state.controllers.delete(abort);if(current(c)){state.loading=false;controls();}}
+  }
+  async function open(product){reset();state.id=String(product.id);return loadCurrent(context());}
+  async function refresh(){
+    const c=context();if(!current(c)||state.loading||state.busy||state.metadataBusy||state.selecting)return;
+    hideStatus(el('ebookCoverStatus'));return loadCurrent(c,true);
+  }
+  async function select(){
+    const c=context(),selection=++state.selection,file=el('ebookCoverFile').files[0];
+    state.file=null;state.type=null;state.selecting=!!file;
+    if(state.previewKind==='selection'){revoke();el('ebookCoverName').textContent='';el('ebookCoverPlaceholder').hidden=false;el('ebookCoverPlaceholder').textContent='Pilih gambar baharu atau muat semula cover semasa.';}
+    controls();hideStatus(el('ebookCoverStatus'));if(!file)return;
+    const selected=()=>current(c)&&selection===state.selection&&el('ebookCoverFile').files[0]===file;
+    try{
+      if(file.size<=0||file.size>2*1024*1024)throw new Error('Pilih satu gambar JPEG atau PNG, maksimum 2 MiB.');
+      const bytes=new Uint8Array(await file.slice(0,8).arrayBuffer());if(!selected())return;
+      const png=[137,80,78,71,13,10,26,10].every((b,i)=>bytes[i]===b),jpeg=bytes[0]===255&&bytes[1]===216&&bytes[2]===255;
+      const type=png?'image/png':jpeg?'image/jpeg':null;
+      if(!type||(file.type&&!['image/jpeg','image/png','application/octet-stream'].includes(file.type)))throw new Error('Gunakan JPEG atau PNG. Tukar gambar HEIC kepada JPEG/PNG dahulu.');
+      state.file=file;state.type=type;showImage(file,'selection');el('ebookCoverName').textContent='Dipilih: '+file.name+' · '+(file.size/1024).toFixed(1)+' KB';
+      showStatus(el('ebookCoverStatus'),state.revision==null?'Gambar dipilih. Tekan Muat semula cover untuk mengesahkan status, kemudian tekan Muat naik / ganti cover.':'Gambar dipilih. Tekan Muat naik / ganti cover atau Simpan Perubahan untuk menghantarnya.','info');
+    }catch(error){if(selected()){el('ebookCoverFile').value='';showStatus(el('ebookCoverStatus'),error.message,'error');}}
+    finally{if(current(c)&&selection===state.selection){state.selecting=false;controls();}}
+  }
+  async function upload(c=context(),fromMetadata=false){
+    if(!current(c))throw new Error('Suntingan eBook telah berubah.');
+    if(state.selecting)throw new Error('Tunggu pengesahan gambar selesai.');
+    if(!state.file)return;
+    if(state.busy||state.loading||(!fromMetadata&&state.metadataBusy))throw new Error('Tunggu muat naik semasa selesai.');
+    if(state.revision==null)throw new Error('Status cover belum disahkan. Tekan Muat semula cover, kemudian hantar semula gambar pilihan.');
+    const file=state.file,abort=controller(),form=new FormData();form.set('product_id',c.id);form.set('expected_cover_revision',state.revision);form.set('cover',new Blob([file],{type:state.type}),file.name);
+    state.busy=true;controls();showStatus(el('ebookCoverStatus'),'Memuat naik cover…','info');
+    try{
+      const data=await apiRequest('/api/admin/products/cover',{method:'POST',body:form,signal:abort.signal});if(!current(c))return;
+      state.revision=data.cover_revision;state.file=null;state.type=null;state.previewKind='saved';el('ebookCoverFile').value='';el('ebookCoverName').textContent='Cover disimpan';showStatus(el('ebookCoverStatus'),'Cover berjaya disimpan. PDF dan akses pelanggan dikekalkan.','success');
+    }catch(error){if(current(c)&&error.name!=='AbortError'&&!ignoreStaleAdminError(error)){
+      // A lost response may already have committed. Refresh before an explicit retry.
+      state.revision=null;
+      showStatus(el('ebookCoverStatus'),error.message+' Gambar pilihan dikekalkan. Tekan Muat semula cover untuk mengesahkan status, kemudian tekan Muat naik / ganti cover semula.','error');
+    }throw error;}
+    finally{state.controllers.delete(abort);if(current(c)){state.busy=false;controls();}}
+  }
+  window.ebookCoverEditor={open,refresh,reset,current,
+    beginMetadata(){if(state.busy||state.metadataBusy||state.selecting||(state.file&&(state.loading||state.revision==null)))return null;const c=context();if(!current(c))return null;state.metadataBusy=true;controls();const abort=controller();return {...c,abort};},
+    async savePending(c){return upload(c,true);},
+    endMetadata(c){state.controllers.delete(c.abort);if(current(c)){state.metadataBusy=false;controls();}}
+  };
+  el('ebookCoverFile').addEventListener('change',select);
+  el('ebookCoverRefresh')?.addEventListener('click',refresh);
+  el('ebookCoverForm').addEventListener('submit',async event=>{event.preventDefault();const c=context();try{await upload(c);}catch(error){if(current(c)&&error.name!=='AbortError'&&!ignoreStaleAdminError(error)&&state.revision!==null)showStatus(el('ebookCoverStatus'),error.message,'error');}});
+  reset();
 })();
 
 </script>
