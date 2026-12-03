@@ -368,6 +368,11 @@ button:disabled,.book-actions button:disabled{opacity:1;background:#353535;color
 @media(max-width:640px){.catalog-tools{align-items:stretch}.catalog-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.catalog-filters .btn{padding:9px 7px;white-space:normal}.catalog-tools>button{width:100%}.product-modal-image{max-height:260px}#storeProductDetailDialog .store-summary{display:block}}
 </style>
 <style>.store-receipt-history{padding:0;list-style:none;display:grid;gap:14px}.store-receipt-history li{padding:12px;border:1px solid #665431;border-radius:8px}.store-history-box{margin:20px 0;padding-top:14px;border-top:1px solid #665431}.store-receipt-history p{overflow-wrap:anywhere}#storeReceiptHistory .btn{min-height:44px}</style>
+<style>
+#cartModal .cart-card{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box}
+#mixedPhysicalPanel{margin-top:1.5rem;border-top:1px solid #695438;padding-top:1rem}
+#storeCheckoutItems{padding-inline-start:1.25rem;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
 <header>
@@ -380,8 +385,8 @@ button:disabled,.book-actions button:disabled{opacity:1;background:#353535;color
 <a href="#account">Akaun</a>
 </nav>
 <div class="nav-actions">
-<button class="btn btn-outline" id="headerCartButton" type="button" aria-label="Buka bakul eBook">
-Bakul eBook <span class="cart-count" id="cartCount">0</span>
+<button class="btn btn-outline" id="headerCartButton" type="button" aria-label="Buka bakul kedai">
+Bakul <span class="cart-count" id="cartCount">0</span>
 </button>
 <button class="btn btn-outline" id="headerAccountButton" type="button">
 Log Masuk
@@ -423,9 +428,9 @@ placeholder="Cari nama, penerangan atau SKU produk..." aria-label="Cari produk" 
 <button type="button" class="btn btn-outline btn-small" data-catalog-type="ebook" aria-pressed="false">eBook</button>
 <button type="button" class="btn btn-outline btn-small" data-catalog-type="physical" aria-pressed="false">Barangan Fizikal</button>
 </div>
-<button id="storeCartButton" class="btn btn-outline" type="button" hidden>Bakul Barang (<span id="storeCartCount">0</span>)</button>
+<button id="storeCartButton" class="btn btn-outline" type="button" hidden>Bakul barang (<span id="storeCartCount">0</span>)</button>
 </div>
-<p class="store-note">eBook dihantar melalui Perpustakaan Peribadi selepas bayaran disahkan. Barang fizikal memerlukan alamat dan caj penghantaran. Bakul serta checkout kedua-duanya berasingan.</p>
+<p class="store-note">eBook dihantar melalui Perpustakaan Peribadi selepas bayaran disahkan. Barang fizikal memerlukan alamat dan caj penghantaran. Dalam bakul, eBook dan barang fizikal mempunyai pesanan dan bayaran masing-masing.</p>
 <p id="storeAvailability" class="store-note" role="status" aria-live="polite">Memuatkan barangan fizikal…</p>
 <p id="catalogResultSummary" class="store-note" aria-live="polite"></p>
 <div class="status" id="catalogStatus" role="status"></div>
@@ -675,12 +680,22 @@ aria-modal="true" aria-labelledby="checkoutTitle">
   <div class="modal-card cart-card">
     <button class="close" id="closeCartButton" type="button" aria-label="Tutup">×</button>
     <div class="eyebrow">MASTA XUL STORE</div>
-    <h2 id="cartModalTitle">Bakul eBook</h2>
-    <p>Simpan beberapa eBook dahulu dan buat pembayaran dalam satu pesanan.</p>
+    <h2 id="cartModalTitle">Bakul saya</h2>
+    <section aria-labelledby="ebookBasketHeading">
+    <h3 id="ebookBasketHeading">eBook</h3>
     <div id="cartItems" class="cart-items"></div>
     <p id="cartLimitStatus" class="status" role="status"></p>
-    <div class="cart-total-row"><span>Jumlah keseluruhan</span><strong id="cartTotal">RM0.00</strong></div>
-    <button class="btn modal-submit" id="cartCheckoutButton" type="button">Teruskan ke Checkout</button>
+    <div class="cart-total-row"><span>Jumlah eBook</span><strong id="cartTotal">RM0.00</strong></div>
+    <button class="btn modal-submit" id="cartCheckoutButton" type="button">Checkout eBook</button>
+    </section>
+    <section id="mixedPhysicalPanel" aria-labelledby="physicalBasketHeading" hidden>
+      <h3 id="physicalBasketHeading">Barang fizikal</h3>
+      <div id="storeCartLines" class="store-cart-list"></div>
+      <p id="storeBasketStatus" class="store-status" role="status" aria-live="polite"></p>
+      <div class="cart-total-row"><span>Subtotal barang fizikal</span><strong id="mixedPhysicalSubtotal">—</strong></div>
+      <p class="store-note">Admin akan mengesahkan caj penghantaran untuk barang fizikal sebelum anda membayar.</p>
+      <button id="mixedPhysicalCheckout" class="btn modal-submit" type="button" disabled>Checkout barang fizikal</button>
+    </section>
     <div class="hint">Bakul disimpan pada peranti ini. Pembelian hanya diproses selepas anda log masuk.</div>
   </div>
 </div>
@@ -719,7 +734,7 @@ aria-modal="true" aria-labelledby="checkoutTitle">
 </dialog>
 
 <dialog id="storeProductDetailDialog" class="store-dialog" aria-labelledby="storeProductDetailTitle"><button id="storeProductDetailClose" class="btn btn-outline btn-small store-close" type="button" aria-label="Tutup butiran barang">×</button><span class="product-kind product-kind-physical">BARANG FIZIKAL</span><h2 id="storeProductDetailTitle">Butiran Barang</h2><div id="storeProductDetailContent"></div></dialog>
-<dialog id="storeCartDialog" class="store-dialog" aria-labelledby="storeCartTitle"><button id="storeCartClose" class="btn btn-outline btn-small store-close" type="button" aria-label="Tutup bakul barang">×</button><h2 id="storeCartTitle">Bakul Barang Fizikal</h2><p class="store-note">Pembayaran ini untuk barang fizikal sahaja. Pesanan eBook dibuat melalui Bakul eBook.</p><div id="storeCartLines" class="store-cart-list"></div><p id="storeCartStatus" class="store-status" role="status" aria-live="polite"></p><form id="storeCheckoutForm"><h3>Alamat penghantaran</h3><div class="store-fields">
+<dialog id="storeCartDialog" class="store-dialog" aria-labelledby="storeCartTitle"><button id="storeCartClose" class="btn btn-outline btn-small store-close" type="button" aria-label="Tutup bakul barang">×</button><h2 id="storeCartTitle">Checkout barang fizikal</h2><ul id="storeCheckoutItems"></ul><div class="cart-total-row"><span>Subtotal barang</span><strong id="storeCheckoutSubtotal">—</strong></div><p id="storeCartStatus" class="store-status" role="status" aria-live="polite"></p><form id="storeCheckoutForm"><h3>Alamat penghantaran</h3><div class="store-fields">
   <div class="store-wide"><label class="field-label" for="storeName">Nama penuh penerima</label><input id="storeName" class="field" name="full_name" autocomplete="shipping name" minlength="2" maxlength="160" required></div>
   <div><label class="field-label" for="storePhone">Nombor telefon</label><input id="storePhone" class="field" name="phone" type="tel" autocomplete="shipping tel" minlength="7" maxlength="30" pattern="\+?[0-9 \(\)\-]+" required></div>
   <div><label class="field-label" for="storeState">Negeri / Wilayah</label><select id="storeState" class="field" name="state" autocomplete="shipping address-level1" required><option value="">Pilih negeri</option><option>Johor</option><option>Kedah</option><option>Kelantan</option><option>Melaka</option><option>Negeri Sembilan</option><option>Pahang</option><option>Perak</option><option>Perlis</option><option>Pulau Pinang</option><option>Sabah</option><option>Sarawak</option><option>Selangor</option><option>Terengganu</option><option>W.P. Kuala Lumpur</option><option>W.P. Labuan</option><option>W.P. Putrajaya</option></select></div>
@@ -728,7 +743,8 @@ aria-modal="true" aria-labelledby="checkoutTitle">
   <div><label class="field-label" for="storePostcode">Poskod</label><input id="storePostcode" class="field" name="postcode" autocomplete="shipping postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required></div>
   <div><label class="field-label" for="storeCity">Bandar</label><input id="storeCity" class="field" name="city" autocomplete="shipping address-level2" minlength="2" maxlength="100" required></div>
   <div><label class="field-label" for="storeCountry">Negara</label><input id="storeCountry" class="field" name="country" value="Malaysia" readonly autocomplete="shipping country-name"></div>
-  </div><div id="storeQuoteSummary" class="store-totals" hidden></div><div class="store-actions" style="margin-top:20px"><button id="storeQuoteButton" class="btn btn-outline" type="button">Semak jumlah &amp; penghantaran</button><button id="storeCreateOrder" class="btn" type="submit" disabled>Cipta pesanan barang</button></div><p class="store-note">Semak jumlah yang disahkan sebelum mencipta pesanan. Bayar menggunakan QR dan muat naik resit selepas pesanan dicipta. Stok ditempah selama 30 minit sebelum resit pertama dihantar.</p></form></dialog>
+  </div><div class="store-actions" style="margin-top:20px"><button id="storeCreateOrder" class="btn" type="submit" disabled>Hantar pesanan untuk pengesahan caj</button></div>
+    <p class="store-note">Stok ditempah selama 30 minit dari masa pesanan dibuat. Semak caj dan jumlah yang disahkan dalam Pesanan Barang Saya sebelum membayar.</p></form></dialog>
 <dialog id="storeOrderDialog" class="store-dialog" aria-labelledby="storeOrderTitle"><button id="storeOrderClose" class="btn btn-outline btn-small store-close" type="button" aria-label="Tutup pesanan barang">×</button><h2 id="storeOrderTitle">Pesanan Barang</h2><p id="storeOrderStatus" class="store-status" role="status" aria-live="polite"></p><div id="storeOrderContent"></div></dialog>
 
 <script>
@@ -1758,7 +1774,7 @@ showStatus($("catalogStatus"), "eBook telah dibuang daripada bakul.", "info");
 }
 function renderCart() {
 const items = getCartProducts();
-$("cartCount").textContent = String(items.length);
+$("cartCount").textContent = String(items.length + (window.mxuPhysicalCartQuantity?.() || 0));
 const overLimit = items.length > CART_MAX_ITEMS;
 if (overLimit) {
 showStatus($("cartLimitStatus"), "Bakul tersimpan mengandungi " + items.length + " eBook. Satu pesanan terhad kepada 20; pilih item untuk dibuang sebelum checkout.", "info");
@@ -1771,7 +1787,7 @@ container.replaceChildren();
 if (!items.length) {
 const empty = document.createElement("div");
 empty.className = "cart-empty";
-empty.textContent = "Bakul anda masih kosong. Tambah eBook yang anda minati dahulu.";
+empty.textContent = "Belum ada eBook dalam bakul.";
 container.append(empty);
 $("cartTotal").textContent = formatPrice(0, "MYR");
 $("cartCheckoutButton").disabled = true;
@@ -1801,6 +1817,7 @@ $("cartCheckoutButton").disabled = overLimit;
 }
 function openCartModal() {
 renderCart();
+window.mxuRenderPhysicalBasket?.();
 $("cartModal").classList.add("show");
 }
 function closeCartModal() {
@@ -2590,9 +2607,10 @@ initialisePage();
   "use strict";
   const byId = id => document.getElementById(id);
   const CART_KEY = "mxu_store_cart_v1";
-  const labels = {awaiting_payment:"Menunggu bayaran",payment_review:"Resit sedang disemak",processing:"Sedang diproses",shipped:"Telah dihantar",completed:"Selesai",cancelled:"Dibatalkan",expired:"Tempahan tamat"};
+  const ATTEMPT_KEY = "mxu_store_shipping_attempt_v1";
+  const labels = {pending_shipping_confirmation:"Menunggu pengesahan penghantaran",awaiting_payment:"Menunggu bayaran",payment_review:"Resit sedang disemak",processing:"Sedang diproses",shipped:"Telah dihantar",completed:"Selesai",cancelled:"Dibatalkan",expired:"Tempahan tamat"};
   const regionLabels = {peninsular:"Semenanjung Malaysia",sabah:"Sabah",sarawak:"Sarawak",labuan:"Labuan"};
-  const model = {token:getToken(),epoch:0,catalogLoad:0,detailId:null,detailOpener:null,seq:{},controllers:new Map(),ready:false,products:[],cart:readCart(),quote:null,quoteKey:"",createKey:"",createFingerprint:"",page:1,more:false,order:null,orderId:null,privateUrls:new Set(),busy:false,historyLoaded:false,pendingCheckout:false,opener:null,sharedProductHandled:false};
+  const model = {token:getToken(),epoch:0,catalogLoad:0,detailId:null,detailOpener:null,seq:{},controllers:new Map(),ready:false,manualReady:false,products:[],cart:readCart(),createKey:"",createFingerprint:"",page:1,more:false,order:null,orderId:null,privateUrls:new Set(),busy:false,historyLoaded:false,pendingCheckout:false,opener:null,sharedProductHandled:false};
   function readCart() {
     try {
       const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
@@ -2665,6 +2683,8 @@ initialisePage();
   }
   function errorText(error) {
     const messages = {
+      MANUAL_SHIPPING_UNAVAILABLE:"Checkout barang sedang dikemas kini. Cuba sebentar lagi.",
+      CHECKOUT_REFRESH_REQUIRED:"Muat semula halaman kedai untuk menghantar pesanan.",
       STORE_NOT_READY:"Barang fizikal belum tersedia buat sementara waktu. Sila cuba lagi kemudian.",
       STORE_UNAVAILABLE:"Barang fizikal belum tersedia buat sementara waktu. Sila cuba lagi kemudian.",
       STORE_SCHEMA_NOT_READY:"Barang fizikal belum tersedia buat sementara waktu. Sila cuba lagi kemudian.",
@@ -2676,9 +2696,9 @@ initialisePage();
       OUT_OF_STOCK:"Stok tidak mencukupi. Muat semula katalog dan semak bakul anda.",
       PRODUCT_UNAVAILABLE:"Barang ini tidak lagi tersedia. Semak semula bakul anda.",
       PRODUCT_NOT_AVAILABLE:"Barang ini tidak lagi tersedia. Semak semula bakul anda.",
-      TOTAL_CHANGED:"Jumlah telah berubah. Semak jumlah dan penghantaran semula sebelum mencipta pesanan.",
-      PRICE_CHANGED:"Harga telah berubah. Semak jumlah dan penghantaran semula.",
-      TOTAL_MISMATCH:"Jumlah telah berubah. Semak jumlah dan penghantaran semula.",
+      TOTAL_CHANGED:"Jumlah telah berubah. Semak semula harga dan kuantiti dalam bakul sebelum mencipta pesanan.",
+      PRICE_CHANGED:"Harga telah berubah. Semak semula harga dan kuantiti dalam bakul.",
+      TOTAL_MISMATCH:"Jumlah telah berubah. Semak semula harga dan kuantiti dalam bakul.",
       INVALID_CUSTOMER_DETAILS:"Sila semak maklumat penerima dan alamat penghantaran.",
       INVALID_STATE:"Sila pilih negeri penghantaran dalam Malaysia.",
       INVALID_ITEMS:"Sila semak barang dan kuantiti dalam bakul anda.",
@@ -2688,7 +2708,7 @@ initialisePage();
       ORDER_STATE_CONFLICT:"Status pesanan telah berubah. Muat semula pesanan sebelum mencuba lagi.",
       ORDER_CONFLICT:"Status pesanan telah berubah. Muat semula pesanan sebelum mencuba lagi.",
       ORDER_NOT_PAYABLE:"Pesanan ini tidak lagi menerima bayaran. Muat semula untuk status terkini.",
-      CHECKOUT_CHANGED:"Harga atau stok telah berubah. Semak jumlah dan penghantaran semula.",
+      CHECKOUT_CHANGED:"Harga atau stok telah berubah. Semak semula harga dan kuantiti dalam bakul.",
       VERSION_CONFLICT:"Pesanan telah dikemas kini. Muat semula pesanan sebelum mencuba lagi.",
       CONFLICT:"Pesanan telah berubah. Muat semula dan semak status terkini.",
       RECEIPT_DUPLICATE:"Resit ini telah digunakan. Sila muat naik resit pembayaran yang betul.",
@@ -2713,19 +2733,28 @@ initialisePage();
   function productById(id) { return model.products.find(product => String(product.id) === id); }
   function maxQuantity(product) { return Math.min(99,Math.max(0,Number.isSafeInteger(product?.stock_available) ? product.stock_available : 0)); }
   function sellable(product) { return product && product.status === "active" && maxQuantity(product) > 0; }
-  function quoteIdentity() { return JSON.stringify({items:model.cart,state:byId("storeState").value}); }
   function cartValid() { return model.cart.length > 0 && model.cart.every(item => { const product=productById(item.product_id); return sellable(product) && item.quantity <= maxQuantity(product); }); }
-  function resetQuote() {
-    invalidate("quote"); model.quote=null; model.quoteKey="";
-    byId("storeQuoteSummary").hidden=true; byId("storeQuoteSummary").replaceChildren(); syncCheckoutButtons();
+  function physicalQuantity() {
+    return model.cart.reduce((sum, item) => sum + item.quantity, 0);
+  }
+  function merchandiseSubtotal() {
+    let subtotal = 0;
+    for (const item of model.cart) {
+      const price = productById(item.product_id)?.price_minor;
+      if (!Number.isSafeInteger(price) || price < 1) return null;
+      subtotal += price * item.quantity;
+    }
+    return subtotal;
   }
   function saveCart() {
     try { localStorage.setItem(CART_KEY,JSON.stringify(model.cart)); } catch {}
-    byId("storeCartCount").textContent=String(model.cart.reduce((sum,item)=>sum+item.quantity,0));
+    byId("storeCartCount").textContent = String(physicalQuantity());
+    byId("cartCount").textContent = String(physicalQuantity() + getCartProducts().length);
   }
   function syncCheckoutButtons() {
-    byId("storeQuoteButton").disabled=model.busy || !cartValid();
-    byId("storeCreateOrder").disabled=model.busy || !model.quote || model.quoteKey !== quoteIdentity() || !cartValid();
+    const disabled = model.busy || !model.manualReady || !cartValid();
+    byId("mixedPhysicalCheckout").disabled = disabled;
+    byId("storeCreateOrder").disabled = disabled;
     byId("storeCheckoutForm").setAttribute("aria-busy",String(model.busy));
     for (const input of byId("storeCheckoutForm").querySelectorAll("input,select")) input.disabled=model.busy;
     for (const input of byId("storeCartLines").querySelectorAll("input,button")) input.disabled=model.busy;
@@ -2734,9 +2763,9 @@ initialisePage();
   function changeCart(id,quantity) {
     if (model.busy) return;
     const item=model.cart.find(row=>row.product_id===id);
-    if (!Number.isInteger(quantity) || quantity<1 || quantity>99 || quantity>maxQuantity(productById(id))) { status("storeCartStatus",errorText(new Error("LOCAL_QUANTITY")),"error");renderCart();return; }
+    if (!Number.isInteger(quantity) || quantity<1 || quantity>99 || quantity>maxQuantity(productById(id))) { renderCart();status("storeBasketStatus",errorText(new Error("LOCAL_QUANTITY")),"error");return; }
     if (item) item.quantity=quantity;
-    resetQuote();saveCart();renderCart();status("storeCartStatus");
+    saveCart();renderCart();status("storeCartStatus");
   }
   function addItem(product,quantity) {
     if (model.busy) return;
@@ -2747,7 +2776,7 @@ initialisePage();
       const total=(previous?.quantity || 0)+quantity;
       if (!sellable(product) || total>maxQuantity(product)) throw new Error("LOCAL_QUANTITY");
       if (previous) previous.quantity=total; else model.cart.push({product_id:id,quantity});
-      resetQuote();saveCart();renderCart();status("storeCatalogStatus","Barang ditambah ke Bakul Barang.","success");
+      saveCart();renderCart();status("storeCatalogStatus","Barang ditambah ke Bakul Barang.","success");
     } catch (error) { status("storeCatalogStatus",errorText(error),"error"); }
   }
   function physicalState(product) { return product.status==="coming_soon"?"Akan Datang":product.status==="closed"?"Jualan Ditutup":maxQuantity(product)>0?"Stok tersedia: "+product.stock_available:"Stok Habis"; }
@@ -2777,13 +2806,13 @@ initialisePage();
     byId("storeProductDetailTitle").textContent=product.name || "Barang fizikal";
     content.append(el("p",product.description || "Barangan fizikal rasmi Masta Xul.","store-detail-description"));
     const facts=el("dl",undefined,"store-summary");
-    for(const [label,value]of [["SKU",product.sku || "—"],["Harga seunit",money(product.price_minor)],["Ketersediaan",physicalState(product)],["Penghantaran","Dalam Malaysia. Caj disahkan mengikut negeri semasa checkout."]])facts.append(el("dt",label),el("dd",value));
+    for(const [label,value]of [["SKU",product.sku || "—"],["Harga seunit",money(product.price_minor)],["Ketersediaan",physicalState(product)],["Penghantaran","Dalam Malaysia. Admin mengesahkan caj selepas menerima alamat dan pesanan."]])facts.append(el("dt",label),el("dd",value));
     content.append(facts);
     if(product.status==="coming_soon")content.append(el("p","Produk ini akan datang. Pembelian belum dibuka.","store-note"));
     else if(product.status==="closed")content.append(el("p","Jualan produk ini telah ditutup.","store-note"));
     const actions=el("div",undefined,"store-actions"),label=el("label","Kuantiti "),qty=el("input");qty.type="number";qty.className="store-qty";qty.min="1";qty.max=String(maxQuantity(product)||1);qty.value="1";qty.step="1";qty.setAttribute("aria-label","Kuantiti barang dalam butiran");qty.disabled=!sellable(product);label.append(qty);
     const add=button("Tambah ke Bakul Barang",()=>{if(qty.reportValidity())addItem(productById(String(product.id)) || product,Number(qty.value));},"btn");add.disabled=!sellable(product);
-    actions.append(label,add,button("Kongsi barang",()=>shareProduct(product,content)));content.append(actions,el("p","Bayaran QR dan resit dibuat melalui Bakul Barang. Pembelian eBook menggunakan bakul berasingan.","store-note"));
+    actions.append(label,add,button("Kongsi barang",()=>shareProduct(product,content)));content.append(actions,el("p","Lihat jumlah yang disahkan dan hantar resit melalui Pesanan Barang Saya.","store-note"));
   }
   function openProductDetails(product,opener) {
     model.detailId=String(product.id);model.detailOpener=opener || document.activeElement;renderDetail(product);
@@ -2791,7 +2820,7 @@ initialisePage();
   }
   function closeProductDetails() { model.detailId=null;invalidate("product-detail");if(byId("storeProductDetailDialog").open)byId("storeProductDetailDialog").close(); }
   function catalogUnavailable(message) {
-    model.ready=false;model.products=[];byId("storeHistorySection").hidden=true;byId("storeNavLink").hidden=true;byId("storeCartButton").hidden=true;byId("storeAvailability").textContent=message;renderProducts();
+    model.ready=false;model.manualReady=false;model.products=[];byId("storeHistorySection").hidden=true;byId("storeNavLink").hidden=true;byId("storeCartButton").hidden=true;byId("storeAvailability").textContent=message;renderProducts();
   }
   async function loadProducts(options = {}) {
     const load=++model.catalogLoad;
@@ -2808,7 +2837,7 @@ initialisePage();
       for(const product of saved)if(product?.unavailable)map.delete(product.id);else if(product?.id)map.set(String(product.id),product);
       const products=[...map.values()];
       if(load!==model.catalogLoad)throw stale();
-      model.ready=true;model.products=products;
+      model.ready=true;model.manualReady=data.manual_shipping_ready===true;model.products=products;
       byId("storeHistorySection").hidden=false;byId("storeNavLink").hidden=false;byId("storeCartButton").hidden=false;byId("storeAvailability").textContent="";
       renderProducts();renderCart();renderAccount();handleSharedProduct();
       if(model.detailId)renderDetail(productById(model.detailId));
@@ -2856,13 +2885,24 @@ initialisePage();
       info.append(el("p",product?money(product.price_minor)+" / unit":"Keluarkan barang ini untuk meneruskan.","store-note"));
       if(product && (!sellable(product) || item.quantity>maxQuantity(product))) info.append(el("p","Kuantiti atau stok berubah. Sila kemas kini bakul.","store-reason"));
       const controls=el("div",undefined,"store-actions"),label=el("label","Kuantiti "),qty=el("input");qty.type="number";qty.className="store-qty";qty.min="1";qty.max=String(maxQuantity(product) || 99);qty.step="1";qty.value=String(item.quantity);qty.setAttribute("aria-label","Kuantiti "+(product?.name || "barang"));qty.addEventListener("change",()=>changeCart(item.product_id,Number(qty.value)));label.append(qty);
-      controls.append(label,button("Keluarkan",()=>{if(model.busy)return;model.cart=model.cart.filter(value=>value.product_id!==item.product_id);resetQuote();saveCart();renderCart();status("storeCartStatus");}));row.append(info,controls);root.append(row);
+      controls.append(label,button("Keluarkan",()=>{if(model.busy)return;model.cart=model.cart.filter(value=>value.product_id!==item.product_id);saveCart();renderCart();status("storeCartStatus");}));row.append(info,controls);root.append(row);
     }
+    const subtotal = merchandiseSubtotal();
+    byId("mixedPhysicalPanel").hidden = !model.ready && !model.cart.length;
+    byId("mixedPhysicalSubtotal").textContent = money(subtotal);
+    byId("storeCheckoutSubtotal").textContent = money(subtotal);
+    const lines = model.cart.map(item => {
+      const product = productById(item.product_id);
+      return el("li", (product?.name || "Barang tidak tersedia") + " × " + item.quantity);
+    });
+    byId("storeCheckoutItems").replaceChildren(...lines);
+    status("storeBasketStatus", model.cart.length && !model.manualReady ? "Checkout barang belum tersedia. Pesanan terdahulu boleh dilihat dalam Pesanan Barang Saya." : "");
     syncCheckoutButtons();
   }
   function showDialog(dialog,opener) { model.opener=opener || document.activeElement; if(!dialog.open)dialog.showModal(); }
   function openCart() {
-    if(!model.ready)return;
+    if (!model.manualReady || !cartValid()) return;
+    closeCartModal();
     model.pendingCheckout=false;status("storeCartStatus");renderCart();
     const customer=state.currentCustomer;
     if(getToken() && customer && !byId("storeName").value) {
@@ -2872,52 +2912,65 @@ initialisePage();
     showDialog(byId("storeCartDialog"),byId("storeCartButton"));
   }
   function closeCart() {
-    invalidate("quote");invalidate("create");model.busy=false;syncCheckoutButtons();model.pendingCheckout=false;
+    invalidate("create");model.busy=false;syncCheckoutButtons();model.pendingCheckout=false;
     if(byId("storeCartDialog").open)byId("storeCartDialog").close();
   }
   function requireLogin() {
     if(getToken())return true;
     model.pendingCheckout=true;closeCart();model.pendingCheckout=true;openModal("login");return false;
   }
-  function renderTotals(root,quote) {
+  function renderTotals(root, order) {
     root.replaceChildren();
-    for(const [label,value]of [["Jumlah barang",quote.subtotal_minor],["Penghantaran",quote.shipping_minor],["Jumlah bayaran",quote.total_minor]]) {const row=el("p");row.append(el("span",label),el("strong",money(value)));root.append(row);}
-    root.append(el("small","Zon penghantaran: "+(regionLabels[quote.shipping_region] || "Malaysia"),"store-note"));root.hidden=false;
-  }
-  async function quoteCart() {
-    if(model.busy || !requireLogin())return;
-    if(!cartValid()){status("storeCartStatus",errorText(new Error(model.cart.length?"LOCAL_QUANTITY":"LOCAL_CART_EMPTY")),"error");return;}
-    if(!byId("storeState").reportValidity())return;
-    resetQuote();const key=quoteIdentity(),epoch=model.epoch,token=getToken();setBusy(true);status("storeCartStatus","Menyemak harga, stok dan penghantaran…");
-    let sequence;
-    try {
-      const pending=request("quote","/api/customer/store/quote",{method:"POST",body:{items:model.cart.map(item=>({...item})),state:byId("storeState").value}});sequence=model.seq.quote;const result=await pending;
-      if(key!==quoteIdentity() || !byId("storeCartDialog").open)return;
-      const quote=result.data.quote;
-      if(!quote || quote.currency!=="MYR" || ![quote.subtotal_minor,quote.shipping_minor,quote.total_minor].every(value=>Number.isSafeInteger(value)&&value>=0))throw new Error("REQUEST_FAILED");
-      model.quote=quote;model.quoteKey=key;renderTotals(byId("storeQuoteSummary"),quote);status("storeCartStatus","Jumlah disahkan. Semak alamat dan cipta pesanan untuk membayar.","success");
-    } catch(error) { if(!ignored(error))status("storeCartStatus",errorText(error),"error"); }
-    finally { if(epoch===model.epoch && token===getToken() && sequence===model.seq.quote)setBusy(false); }
+    const totals = [["Jumlah barang", order.subtotal_minor], ["Penghantaran", order.shipping_minor], ["Jumlah bayaran", order.total_minor]];
+    for (const [label, value] of totals) {
+      const row = el("p");
+      row.append(el("span", label), el("strong", value == null ? "Belum disahkan" : money(value)));
+      root.append(row);
+    }
+    root.append(el("small", "Zon penghantaran: " + (regionLabels[order.shipping_region] || "Malaysia"), "store-note"));
+    root.hidden = false;
   }
   function customerDetails() {
     const ids={full_name:"storeName",phone:"storePhone",address_line1:"storeAddress1",address_line2:"storeAddress2",postcode:"storePostcode",city:"storeCity",state:"storeState"};
     const details={country:"Malaysia"};for(const[key,id]of Object.entries(ids))details[key]=byId(id).value.trim();return details;
   }
+  function clearCheckoutAttempt() {
+    model.createFingerprint = "";
+    model.createKey = "";
+    try { sessionStorage.removeItem(ATTEMPT_KEY); } catch {}
+  }
+  function checkoutKey(digest) {
+    if (model.createFingerprint === digest) return model.createKey;
+    let saved;
+    try { saved = JSON.parse(sessionStorage.getItem(ATTEMPT_KEY)); } catch {}
+    model.createKey = saved?.digest === digest && /^[0-9a-f-]{36}$/.test(saved.key) ? saved.key : crypto.randomUUID();
+    model.createFingerprint = digest;
+    try { sessionStorage.setItem(ATTEMPT_KEY, JSON.stringify({digest, key:model.createKey})); } catch {}
+    return model.createKey;
+  }
   async function createOrder(event) {
     event.preventDefault();if(model.busy || !requireLogin())return;
     if(!byId("storeCheckoutForm").reportValidity())return;
-    if(!model.quote || model.quoteKey!==quoteIdentity() || !cartValid()){resetQuote();status("storeCartStatus","Sila semak jumlah dan penghantaran dahulu.","error");return;}
-    const body={items:model.cart.map(item=>({...item})),customer_details:customerDetails(),expected_total_minor:model.quote.total_minor},fingerprint=JSON.stringify(body);
-    if(model.createFingerprint!==fingerprint){model.createFingerprint=fingerprint;model.createKey=crypto.randomUUID();}
-    body.idempotency_key=model.createKey;
-    const epoch=model.epoch,token=getToken();let sequence;setBusy(true);status("storeCartStatus","Mencipta pesanan barang…");
+    if (!model.manualReady || !cartValid()) {
+      status("storeCartStatus", "Semak ketersediaan barang dan kuantiti sebelum menghantar pesanan.", "error");
+      return;
+    }
+    const body = {items:model.cart.map(item=>({...item})), customer_details:customerDetails(), expected_subtotal_minor:merchandiseSubtotal()};
+    const epoch = model.epoch, token = getToken();
+    let sequence = model.seq.create;
+    setBusy(true);
+    status("storeCartStatus", "Mencipta pesanan barang…");
     try {
+      // Recover a lost response on reload without storing a customer address or token.
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify([token, body])));
+      if (epoch !== model.epoch || token !== getToken() || sequence !== model.seq.create) return;
+      body.idempotency_key = checkoutKey(Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join(""));
       const pending=request("create","/api/customer/store/orders",{method:"POST",body});sequence=model.seq.create;const {data}=await pending;
       if(!data.order?.id)throw new Error("REQUEST_FAILED");
-      model.cart=[];saveCart();resetQuote();model.createKey="";model.createFingerprint="";setBusy(false);closeCart();loadOrders();displayOrder(data.order);loadProducts({silent:true});
+      model.cart=[];saveCart();clearCheckoutAttempt();setBusy(false);closeCart();loadOrders();displayOrder(data.order);loadProducts({silent:true});
     } catch(error) {
       if(ignored(error))return;
-      if(["TOTAL_CHANGED","PRICE_CHANGED","TOTAL_MISMATCH","CHECKOUT_CHANGED","INSUFFICIENT_STOCK","OUT_OF_STOCK","PRODUCT_UNAVAILABLE"].includes(error.message)){resetQuote();loadProducts();}
+      if(["TOTAL_CHANGED","PRICE_CHANGED","TOTAL_MISMATCH","CHECKOUT_CHANGED","INSUFFICIENT_STOCK","OUT_OF_STOCK","PRODUCT_UNAVAILABLE"].includes(error.message)){loadProducts();}
       status("storeCartStatus",errorText(error)+" Jika sambungan terputus, semak Pesanan Barang Saya atau cuba semula dengan maklumat yang sama.","error");
     } finally { if(model.epoch===epoch && getToken()===token && sequence===model.seq.create)setBusy(false); }
   }
@@ -2936,7 +2989,7 @@ initialisePage();
       const root=byId("storeOrders");root.replaceChildren();const orders=Array.isArray(data.orders)?data.orders:[];
       if(!orders.length)root.append(el("p","Tiada pesanan barang pada halaman ini.","store-note"));
       for(const order of orders){
-        const row=el("article",undefined,"store-order-row");row.append(el("h4",order.order_reference || "Pesanan barang"),el("p",(labels[order.status] || "Status sedang dikemas kini")+" · "+money(order.total_minor)));
+        const row=el("article",undefined,"store-order-row");row.append(el("h4",order.order_reference || "Pesanan barang"),el("p",(labels[order.status] || "Status sedang dikemas kini")+" · "+(order.total_minor == null ? "Jumlah belum disahkan" : money(order.total_minor))));
         const time=el("time",date(order.created_at));row.append(time);
         if(order.latest_receipt?.review_status==="rejected")row.append(el("p","Resit ditolak: "+(order.latest_receipt.rejection_reason || "Sila semak resit dan hantar semula."),"store-reason"));
         const actions=el("div",undefined,"store-actions");actions.append(button("Lihat pesanan",()=>openOrder(order.id)));row.append(actions);root.append(row);
@@ -3000,7 +3053,7 @@ initialisePage();
     showDialog(byId("storeOrderDialog"));byId("storeOrderTitle").textContent=order.order_reference || "Pesanan Barang";status("storeOrderStatus");
     const root=byId("storeOrderContent");root.replaceChildren();root.append(el("p",labels[order.status] || "Status sedang dikemas kini","store-price"));
     const summary=el("dl",undefined,"store-summary");detail(summary,"Dicipta",date(order.created_at));
-    if(order.reserved_until && order.status==="awaiting_payment")detail(summary,"Tempahan stok sehingga",date(order.reserved_until));
+    if(order.reserved_until && ["awaiting_payment","pending_shipping_confirmation"].includes(order.status))detail(summary,"Tempahan stok sehingga",date(order.reserved_until));
     if(order.paid_at)detail(summary,"Bayaran diluluskan",date(order.paid_at));
     const address=order.customer_details || {};detail(summary,"Penerima",[address.full_name,address.phone].filter(Boolean).join("\n"));detail(summary,"Alamat penghantaran",[address.address_line1,address.address_line2,[address.postcode,address.city].filter(Boolean).join(" "),address.state,address.country].filter(Boolean).join("\n"));
     if(order.courier)detail(summary,"Kurier",order.courier);
@@ -3016,7 +3069,10 @@ initialisePage();
       root.append(button("Lihat resit saya",()=>previewReceipt(order.id,receipt.id)),previewStatus,preview);
     }
     startReceiptHistory(order,root);
-    if(order.status==="awaiting_payment"){
+    if (order.status === "pending_shipping_confirmation") {
+      root.append(el("p", "Admin sedang menyemak caj penghantaran. Muat semula pesanan ini untuk melihat jumlah akhir.", "store-note"));
+    }
+    if (order.can_pay === true && order.status === "awaiting_payment"){
       root.append(el("h3",receipt?.review_status==="rejected"?"Hantar semula resit":"Bayaran QR & resit"));
       if(PAYMENT_QR_IMAGE_URL){const qr=el("img");qr.src=PAYMENT_QR_IMAGE_URL;qr.alt="QR pembayaran Masta Xul";qr.className="store-qr";root.append(qr);}else root.append(el("p","QR pembayaran belum tersedia. Sila cuba semula kemudian.","store-note"));
       root.append(el("p","Penerima: "+PAYMENT_QR_RECIPIENT),el("p","Jumlah pesanan barang ini: "+money(order.total_minor),"store-price"),el("p","Pastikan nama penerima dan jumlah betul sebelum membayar. Muat naik resit pembayaran pesanan barang ini sebelum tempahan tamat.","store-note"));
@@ -3026,7 +3082,7 @@ initialisePage();
     if(order.status==="processing")root.append(el("p","Bayaran diluluskan. Pesanan sedang disediakan untuk penghantaran.","store-note"));
     if(["cancelled","expired"].includes(order.status))root.append(el("p","Pesanan ini telah ditutup. Jangan buat pembayaran untuk pesanan ini.","store-note"));
     const actions=el("div",undefined,"store-actions");actions.style.marginTop="20px";actions.append(button("Muat semula pesanan",()=>openOrder(order.id)));
-    if(order.status==="awaiting_payment" && receipt?.review_status!=="pending")actions.append(button("Batalkan pesanan belum bayar",()=>mutateOrder("cancel",order)));
+    if(["awaiting_payment","pending_shipping_confirmation"].includes(order.status) && receipt?.review_status!=="pending")actions.append(button("Batalkan pesanan belum bayar",()=>mutateOrder("cancel",order)));
     if(order.status==="shipped")actions.append(button("Saya sudah terima barang",()=>mutateOrder("complete",order),"btn btn-small"));
     root.append(actions);
   }
@@ -3063,7 +3119,7 @@ initialisePage();
   function clearPrivateState() {
     model.epoch+=1;for(const controller of model.controllers.values())controller.abort();model.controllers.clear();model.seq={};
     closeOrder();closeProductDetails();if(byId("storeCartDialog").open)byId("storeCartDialog").close();model.busy=false;model.order=null;model.orderId=null;model.page=1;model.more=false;model.historyLoaded=false;model.pendingCheckout=false;
-    byId("storeOrders").replaceChildren();status("storeHistoryStatus");status("storeCartStatus");byId("storeCheckoutForm").reset();model.createKey="";model.createFingerprint="";resetQuote();renderAccount();
+    byId("storeOrders").replaceChildren();status("storeHistoryStatus");status("storeCartStatus");byId("storeCheckoutForm").reset();clearCheckoutAttempt();renderAccount();
   }
   window.mxuStoreSessionChanged = () => {
     const token=getToken();if(token===model.token)return;
@@ -3084,19 +3140,20 @@ initialisePage();
     model.products=[...map.values()];renderCart();
   };
   window.mxuStoreMakeCard = makeProductCard;
+  window.mxuPhysicalCartQuantity = physicalQuantity;
+  window.mxuRenderPhysicalBasket = renderCart;
   byId("storeProductDetailClose").addEventListener("click",closeProductDetails);
   byId("storeProductDetailDialog").addEventListener("cancel",event=>{event.preventDefault();closeProductDetails();});
   byId("storeProductDetailDialog").addEventListener("close",()=>{if(model.detailOpener?.isConnected)model.detailOpener.focus();});
-  byId("storeCartButton").addEventListener("click",openCart);
+  byId("storeCartButton").addEventListener("click", openCartModal);
+  byId("mixedPhysicalCheckout").addEventListener("click", openCart);
   byId("storeCartClose").addEventListener("click",closeCart);
   byId("storeOrderClose").addEventListener("click",closeOrder);
   byId("storeCartDialog").addEventListener("cancel",event=>{event.preventDefault();closeCart();});
   byId("storeOrderDialog").addEventListener("cancel",event=>{event.preventDefault();closeOrder();});
   for(const dialog of [byId("storeCartDialog"),byId("storeOrderDialog")])dialog.addEventListener("close",()=>{if(model.opener?.isConnected)model.opener.focus();});
   byId("storeLogin").addEventListener("click",()=>openModal("login"));
-  byId("storeQuoteButton").addEventListener("click",quoteCart);
   byId("storeCheckoutForm").addEventListener("submit",createOrder);
-  byId("storeState").addEventListener("change",()=>{resetQuote();status("storeCartStatus","Negeri berubah. Semak jumlah dan penghantaran semula.");});
   byId("storeRefreshOrders").addEventListener("click",loadOrders);
   byId("storePrev").addEventListener("click",()=>{if(model.page>1){model.page-=1;loadOrders();}});
   byId("storeNext").addEventListener("click",()=>{if(model.more){model.page+=1;loadOrders();}});
