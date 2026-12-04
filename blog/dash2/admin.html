@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#090b10">
-<title>Masta Xul Store | Admin 13.0-r5</title>
+<title>Masta Xul Store | Admin 13.0-r6</title>
 
 <style>
 :root {
@@ -264,7 +264,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 </section>
 
 <div class="notice">
-  <strong>◆ Masta Xul Store — Admin 13.0-r5</strong><br>
+  <strong>◆ Masta Xul Store — Admin 13.0-r6</strong><br>
   Pusat operasi untuk pengurusan produk, pelanggan, pembayaran manual QR, perpustakaan digital, notifikasi dan analitik. Akses pentadbir memerlukan Admin Token yang sah.
 </div>
 
@@ -378,11 +378,12 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
         </tbody>
       </table>
     </div>
+      <div class="actions"><button id="accountQueuePrev" type="button" class="btn btn-small" disabled>Sebelum</button><span id="accountQueuePage" aria-live="polite"></span><button id="accountQueueNext" type="button" class="btn btn-small" disabled>Seterusnya</button></div>
   </div>
 
   <div class="panel" id="customersPanel">
     <div class="section-title">
-      <div><h2>Senarai Pelanggan & Pembeli</h2><span>Maklumat akaun, jumlah pesanan dan jumlah pembayaran yang diluluskan</span></div>
+      <div><h2>Senarai Pelanggan & Pembeli</h2><span>Maklumat akaun dan pembelian eBook. Jualan barang fizikal termasuk dalam Laporan Gabungan.</span></div>
       <div class="actions">
         <input id="customerSearch" type="search" maxlength="150" placeholder="Cari nama atau e-mel" aria-label="Cari pelanggan">
         <button id="customerPrev" class="btn btn-small" type="button">Sebelum</button><span id="customerPage"></span><button id="customerNext" class="btn btn-small" type="button">Seterusnya</button>
@@ -396,13 +397,14 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
       <div class="stat"><small>Akaun disekat</small><strong id="customerBannedCount">0</strong></div>
     </div>
     <div id="customerStatus" class="status"></div>
-    <div class="table-wrap account-table"><table><thead><tr><th>Pelanggan</th><th>Telefon</th><th>Pesanan</th><th>Jumlah dibayar</th><th>Status</th><th>Tindakan</th></tr></thead><tbody id="customerList"><tr><td colspan="6" class="empty">Memuatkan senarai pelanggan...</td></tr></tbody></table></div>
+    <div class="table-wrap account-table"><table><thead><tr><th>Pelanggan</th><th>Telefon</th><th>Pesanan eBook</th><th>Bayaran eBook</th><th>Status</th><th>Tindakan</th></tr></thead><tbody id="customerList"><tr><td colspan="6" class="empty">Memuatkan senarai pelanggan...</td></tr></tbody></table></div>
   </div>
 
   <div class="panel" id="profileRequestsPanel">
     <div class="section-title"><div><h2>Kelulusan Perubahan Profil</h2><span>Perubahan maklumat pelanggan tidak aktif sehingga admin meluluskannya</span></div><button id="refreshProfileRequestsButton" class="btn btn-secondary btn-small" type="button">↻ Refresh</button></div>
     <div id="profileRequestStatus" class="status"></div>
     <div class="table-wrap account-table"><table><thead><tr><th>Pelanggan</th><th>Maklumat baharu</th><th>Tarikh permohonan</th><th>Tindakan</th></tr></thead><tbody id="profileRequestList"><tr><td colspan="4" class="empty">Memuatkan permohonan profil...</td></tr></tbody></table></div>
+      <div class="actions"><button id="profileQueuePrev" type="button" class="btn btn-small" disabled>Sebelum</button><span id="profileQueuePage" aria-live="polite"></span><button id="profileQueueNext" type="button" class="btn btn-small" disabled>Seterusnya</button></div>
   </div>
 
   <div class="panel" id="publishPanel">
@@ -584,10 +586,10 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
   </div>
 
   <div class="panel" id="analyticsPanel">
-    <div class="section-title"><div><h2>Analitik Jualan</h2><span>Ringkasan berdasarkan transaksi yang telah diluluskan</span></div><button id="refreshAnalyticsButton" class="btn btn-secondary btn-small" type="button">↻ Refresh</button></div>
+    <div class="section-title"><div><h2>Analitik Jualan eBook</h2><span>Transaksi eBook yang diluluskan. Jumlah seluruh kedai tersedia dalam Laporan Gabungan.</span></div><button id="refreshAnalyticsButton" class="btn btn-secondary btn-small" type="button">↻ Refresh</button></div>
     <div id="analyticsStatus" class="status"></div>
     <div class="analytics-grid">
-      <div class="stat"><small>Jumlah jualan</small><strong id="analyticsRevenue">RM0.00</strong></div>
+      <div class="stat"><small>Jumlah jualan eBook</small><strong id="analyticsRevenue">RM0.00</strong></div>
       <div class="stat"><small>Pesanan dibayar</small><strong id="analyticsOrders">0</strong></div>
       <div class="stat"><small>Pelanggan berdaftar</small><strong id="analyticsCustomers">0</strong></div>
       <div class="stat"><small>Resit menunggu</small><strong id="analyticsPendingReceipts">0</strong></div>
@@ -669,6 +671,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
       <div class="section-title"><div><h2 id="customerOrdersTitle">Sejarah Pembelian</h2><span id="customerOrdersEmail"></span></div><button id="closeCustomerOrdersButton" class="btn btn-secondary btn-small" type="button">Tutup ✕</button></div>
       <div id="customerOrdersStatus" class="status"></div>
       <div id="customerOrdersList" class="management-orders"></div>
+      <div class="actions"><button id="customerOrdersPagerPrev" type="button" class="btn btn-small" disabled>Sebelum</button><span id="customerOrdersPagerPage" aria-live="polite"></span><button id="customerOrdersPagerNext" type="button" class="btn btn-small" disabled>Seterusnya</button></div>
     </div>
   </div>
 
@@ -783,7 +786,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
   <button class="module module-link" type="button" data-target="accountsPanel"><div class="module-top"><div class="module-icon">♙</div><span class="tag">AKTIF</span></div><h3>Kelulusan Akaun</h3><p>Semak dan luluskan pendaftaran pelanggan baharu.</p><div class="module-footer">Buka kelulusan akaun →</div></button>
   <button class="module module-link" type="button" data-target="profileRequestsPanel"><div class="module-top"><div class="module-icon">✎</div><span class="tag">AKTIF</span></div><h3>Permohonan Profil</h3><p>Semak perubahan nama, telefon dan alamat pelanggan.</p><div class="module-footer">Buka permohonan →</div></button>
   <button class="module module-link" type="button" data-target="financePanel"><h3>Pengurusan Kewangan</h3><p>Carta, transaksi, belanja dan laporan.</p></button>
-  <button class="module module-link" type="button" data-target="analyticsPanel"><div class="module-top"><div class="module-icon">▥</div><span class="tag">AKTIF</span></div><h3>Analitik Jualan</h3><p>Lihat hasil jualan, pesanan dibayar dan produk paling laris.</p><div class="module-footer">Buka analitik →</div></button>
+  <button class="module module-link" type="button" data-target="analyticsPanel"><div class="module-top"><div class="module-icon">▥</div><span class="tag">AKTIF</span></div><h3>Analitik Jualan eBook</h3><p>Lihat hasil jualan, pesanan dibayar dan produk paling laris.</p><div class="module-footer">Buka analitik →</div></button>
   <button class="module module-link" type="button" data-target="systemPanel"><div class="module-top"><div class="module-icon">⚙</div><span class="tag">READ ONLY</span></div><h3>Status Sistem</h3><p>Periksa konfigurasi asas API, D1 dan storan.</p><div class="module-footer">Buka diagnostik →</div></button>
 </section>
 
@@ -963,7 +966,8 @@ async function apiRequest(path, options = {}) {
     throw new Error(message);
   }
   if (!response.ok || data.status === "error" || data.success === false) {
-    throw new Error(data.message || data.errorMessage || data.error || "Permintaan gagal.");
+    const error=new Error(data.message || data.errorMessage || data.error || "Permintaan gagal.");
+    error.code=data.error;throw error;
   }
   return data;
 }
@@ -977,12 +981,14 @@ async function verifyR2Worker() {
     throw new Error("Worker tidak dapat dicapai. Semak URL Visit, sambungan internet dan ALLOWED_ORIGINS jika admin di GitHub.");
   }
   const info = await response.json().catch(() => ({}));
-  if (!response.ok || info.storage !== "r2") {
+  if (!response.ok) throw new Error("Semakan sambungan Worker gagal (HTTP " + response.status + "). Cuba semula sebentar lagi.");
+  if (info.storage !== "r2") {
     throw new Error("Alamat API ini belum menjalankan Worker R2. Semak Deploy dan mxu-config.js.");
   }
 }
 
 function showAdmin() {
+  retrySessionButton.hidden=true;
   if (typeof physicalAdminSessionReady === "function") physicalAdminSessionReady();
   if (typeof window.unifiedReportsReady === "function") window.unifiedReportsReady();
   if (typeof window.storeGlobalAuditReady === "function") window.storeGlobalAuditReady();
@@ -1029,6 +1035,7 @@ function logout() {
   }
   financeState.sequence++;financeState.overview=null;financeState.filters=null;
   $("financeTable").replaceChildren();$("financeKpis").replaceChildren();$("financeCharts").replaceChildren();resetFinanceEntry();
+  accountQueue.page=1;profileQueue.page=1;profileQueueRequest++;retrySessionButton.hidden=true;
   closeReceiptPreview();customerLoadId++;customerPage=1;paymentLoadId++;paymentPage=1;paymentMore=false;
   $("paymentPrev").disabled=true;$("paymentNext").disabled=true;$("paymentPage").textContent="Halaman 1";
   adminToken = "";
@@ -1541,6 +1548,7 @@ $("productCreateForm").addEventListener("submit", async event => {
 
 function openProductEdit(product) {
   $("editProductId").value = product.id;
+  $("editProductId").dataset.revision = product.edit_revision;
   $("editProductName").value = product.name || "";
   $("editProductDescription").value = product.description || "";
   $("editProductPrice").value = (Number(product.price_minor || 0) / 100).toFixed(2);
@@ -1565,18 +1573,19 @@ $("productEditForm").addEventListener("submit", async event => {
   try {
     const price = Number($("editProductPrice").value);
     if (!Number.isFinite(price) || price <= 0) throw new Error("Harga eBook mesti lebih daripada RM0.00.");
-    await apiRequest("/api/admin/products/update", {
+    const saved = await apiRequest("/api/admin/products/update", {
       method: "POST", signal:coverContext.abort.signal, headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ product_id: $("editProductId").value, name: $("editProductName").value.trim(), description: $("editProductDescription").value.trim(), price_minor: Math.round(price * 100), catalog_status: $("editProductStatus").value, promo_enabled:$("promoEnabled").checked,
+      body: JSON.stringify({ product_id: $("editProductId").value, edit_revision:$("editProductId").dataset.revision, name: $("editProductName").value.trim(), description: $("editProductDescription").value.trim(), price_minor: Math.round(price * 100), catalog_status: $("editProductStatus").value, promo_enabled:$("promoEnabled").checked,
         promo_price_minor:Math.round(Number($("promoPrice").value)*100), promo_label:$("promoLabel").value,
         promo_starts_at:$("promoStart").value?new Date($("promoStart").value).toISOString():null,
         promo_ends_at:$("promoEnd").value?new Date($("promoEnd").value).toISOString():null })
     });
     if(!window.ebookCoverEditor.current(coverContext))return;
+    $("editProductId").dataset.revision = saved.edit_revision;
     await window.ebookCoverEditor.savePending(coverContext);
     if(!window.ebookCoverEditor.current(coverContext))return;
     closeProductEdit(); showStatus($("productListStatus"), "Maklumat produk berjaya dikemas kini.", "success"); await loadAdminProducts();
-  } catch (error) { if (ignoreStaleAdminError(error)||error.name==="AbortError"||!window.ebookCoverEditor.current(coverContext)) return; showStatus($("productEditStatus"), "Maklumat/cover belum selesai disimpan: "+error.message, "error"); }
+  } catch (error) { if (ignoreStaleAdminError(error)||error.name==="AbortError"||!window.ebookCoverEditor.current(coverContext)) return; if(error.code==="PRODUCT_EDIT_CONFLICT")loadAdminProducts(); showStatus($("productEditStatus"), "Maklumat/cover belum selesai disimpan: "+error.message, "error"); }
   finally { if(window.ebookCoverEditor.current(coverContext)){window.ebookCoverEditor.endMetadata(coverContext);button.textContent="Simpan Perubahan";} }
 });
 $("refreshProductsButton").addEventListener("click", () => Promise.all([loadAdminProducts(), loadEbooks()]));
@@ -1650,7 +1659,24 @@ function renderAccounts(accounts) {
   });
 }
 
+function makeAdminPager(id, load) {
+  const pager={page:1,more:false};
+  pager.draw = (more,loading=false) => {
+    pager.more=more;
+    $(id+"Page").textContent="Halaman "+pager.page;
+    $(id+"Prev").disabled=loading || pager.page<=1;
+    $(id+"Next").disabled=loading || !more;
+  };
+  $(id+"Prev").onclick=()=>{if(pager.page>1){pager.page--;load();}};
+  $(id+"Next").onclick=()=>{if(pager.more){pager.page++;load();}};
+  return pager;
+}
+const accountQueue=makeAdminPager("accountQueue",loadAccounts);
+const profileQueue=makeAdminPager("profileQueue",loadProfileChangeRequests);
+const customerHistoryPager=makeAdminPager("customerOrdersPager",()=>{if(activeCustomerOrders)viewCustomerOrders(activeCustomerOrders,null,true);});
+let profileQueueRequest=0;
 async function loadAccounts() {
+  accountQueue.draw(false,true);
   const context=adminRequestContext(),requestId=++accountLoadId;
   const button = $("refreshAccountsButton");
   const filter = $("accountFilter").value || "pending";
@@ -1659,15 +1685,17 @@ async function loadAccounts() {
   hideStatus($("accountStatus"));
   $("accountList").innerHTML = '<tr><td colspan="5" class="empty">Sedang memuatkan pendaftaran...</td></tr>';
   try {
-    const data = await apiRequest("/api/admin/accounts?status=" + encodeURIComponent(filter));
+    const data = await apiRequest("/api/admin/accounts?status=" + encodeURIComponent(filter)+"&page="+accountQueue.page);
     if (!current()) return;
     const summary = data.summary || {};
     $("pendingAccountCount").textContent = Number(summary.pending_count || 0);
     $("activeAccountCount").textContent = Number(summary.active_count || 0);
     $("totalAccountCount").textContent = Number(summary.total_count || 0);
+    accountQueue.draw(Boolean(data.more));
     renderAccounts(Array.isArray(data.accounts) ? data.accounts : []);
   } catch (error) { if (ignoreStaleAdminError(error)) return;
     if (!current()) return;
+    accountQueue.draw(false);
     $("accountList").innerHTML = '<tr><td colspan="5" class="empty">Gagal memuatkan pendaftaran akaun.</td></tr>';
     showStatus($("accountStatus"), error.message, "error");
   } finally {
@@ -1711,7 +1739,7 @@ async function approveAccount(account, button) {
   }
 }
 
-$("accountFilter").addEventListener("change", loadAccounts);
+$("accountFilter").addEventListener("change", ()=>{accountQueue.page=1;loadAccounts();});
 $("refreshAccountsButton").addEventListener("click", loadAccounts);
 
 // =====================================
@@ -1891,25 +1919,29 @@ async function setCustomerStatus(customer, nextStatus, button) {
   }
 }
 
-async function viewCustomerOrders(customer, button) {
+async function viewCustomerOrders(customer, button, paging=false) {
+  if (!paging) customerHistoryPager.page=1;
+  customerHistoryPager.draw(false,true);
   const context=adminRequestContext(),requestId=++customerOrdersRequestId;
   activeCustomerOrders = customer;
   const current=()=>requestId===customerOrdersRequestId && activeCustomerOrders===customer && adminRequestIsCurrent(context);
-  $("customerOrdersTitle").textContent = "Pesanan: " + (customer.billing_name || customer.name || "Pelanggan");
+  $("customerOrdersTitle").textContent = "Pesanan eBook: " + (customer.billing_name || customer.name || "Pelanggan");
   $("customerOrdersEmail").textContent = customer.email || "";
   $("customerOrdersList").innerHTML = '<div class="empty">Memuatkan pesanan...</div>';
   hideStatus($("customerOrdersStatus"));
   $("customerOrdersModal").classList.add("show");
-  button.disabled = true;
+  if(button) button.disabled = true;
   try {
-    const data = await apiRequest("/api/admin/customers/purchases?account_id=" + encodeURIComponent(customer.id));
+    const data = await apiRequest("/api/admin/customers/purchases?account_id=" + encodeURIComponent(customer.id)+"&page="+customerHistoryPager.page);
     if (!current()) return;
+    customerHistoryPager.draw(Boolean(data.more));
     renderCustomerOrders(Array.isArray(data.purchases) ? data.purchases : []);
   } catch (error) { if (ignoreStaleAdminError(error)) return;
     if (!current()) return;
+    customerHistoryPager.draw(false);
     showStatus($("customerOrdersStatus"), error.message, "error");
   } finally {
-    button.disabled = false;
+    if(button) button.disabled = false;
   }
 }
 
@@ -2011,12 +2043,19 @@ function renderProfileRequests(requests) {
 }
 
 async function loadProfileChangeRequests() {
+  const seq=++profileQueueRequest, context=adminRequestContext();
+  const current=()=>seq===profileQueueRequest && adminRequestIsCurrent(context);
+  profileQueue.draw(false,true);
   hideStatus($("profileRequestStatus"));
   $("profileRequestList").innerHTML = '<tr><td colspan="4" class="empty">Memuatkan permohonan profil...</td></tr>';
   try {
-    const data = await apiRequest("/api/admin/profile-change-requests?status=pending");
+    const data = await apiRequest("/api/admin/profile-change-requests?status=pending&page="+profileQueue.page);
+    if(!current())return;
+    profileQueue.draw(Boolean(data.more));
     renderProfileRequests(Array.isArray(data.requests) ? data.requests : []);
   } catch (error) { if (ignoreStaleAdminError(error)) return;
+    if(!current())return;
+    profileQueue.draw(false);
     $("profileRequestList").innerHTML = '<tr><td colspan="4" class="empty">Gagal memuatkan permohonan profil.</td></tr>';
     showStatus($("profileRequestStatus"), error.message, "error");
   }
@@ -2917,24 +2956,28 @@ $("date").textContent = new Intl.DateTimeFormat("ms-MY", {
 $("year").textContent = now.getFullYear();
 
 // RESTORE SESSION FOR CURRENT TAB
-if (adminToken) {
-  const restoredSession = adminRequestContext();
-  verifyR2Worker().then(() => {
+const retrySessionButton = document.createElement("button");
+retrySessionButton.type="button";retrySessionButton.className="btn btn-secondary btn-small";
+retrySessionButton.textContent="Cuba semula sambungan";retrySessionButton.hidden=true;
+$("loginStatus").after(retrySessionButton);
+retrySessionButton.addEventListener("click",restoreAdminSession);
+async function restoreAdminSession() {
+  retrySessionButton.hidden=true;
+  const restoredSession=adminRequestContext();
+  try {
+    await verifyR2Worker();
     if (!adminRequestIsCurrent(restoredSession)) return;
     showAdmin();
     loadEbooks(); loadAdminProducts(); loadAccounts(); loadPayments(); loadCustomers();
     loadProfileChangeRequests(); loadNotifications(); loadAnalytics(); loadSystemHealth();
-  }).catch(error => {
+  } catch(error) {
     if (!adminRequestIsCurrent(restoredSession)) return;
-    adminSessionEpoch++;
-    adminToken = "";
-    sessionStorage.removeItem(TOKEN_KEY);
     showLogin();
-    showStatus($("loginStatus"), error.message, "error");
-  });
-} else {
-  showLogin();
+    retrySessionButton.hidden=false;
+    showStatus($("loginStatus"),error.message,"error");
+  }
 }
+if (adminToken) restoreAdminSession(); else showLogin();
 </script>
 
 <script data-mxu-physical-admin>
