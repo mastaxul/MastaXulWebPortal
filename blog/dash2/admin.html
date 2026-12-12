@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#090b10">
-<title>Masta Xul Store | Admin 13.0-r6.1</title>
+<title>Masta Xul Store | Admin 13.0-r6.2</title>
 
 <style>
 :root {
@@ -31,6 +31,13 @@ body {
   min-height:100vh;
 }
 button,input {font:inherit}
+.action-queue {margin:0 0 22px}
+.action-queue h2 {font-size:18px;margin-bottom:10px}
+.action-queue-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:8px}
+.action-queue-list button {display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);min-height:48px}
+.action-queue-list button:is(:hover,:focus-visible) {border-color:var(--gold)}
+.action-queue-list strong {color:var(--gold2);font-variant-numeric:tabular-nums}
+.action-queue-list strong[data-unavailable] {font-size:12px;color:var(--muted)}
 button {cursor:pointer}
 .container {max-width:1150px;margin:auto;padding:22px 18px 50px}
 header {
@@ -235,6 +242,32 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 #ebookCoverForm fieldset{border:0;min-width:0;padding:0}#ebookCoverForm label,#ebookCoverForm input{display:block;margin:10px 0}#ebookCoverForm button{min-height:44px;margin:10px 0}.admin-image-preview{display:block;max-width:100%;width:180px;max-height:240px;object-fit:contain;border:1px solid #a88745;border-radius:8px;background:#090d13}#ebookCoverName,#storeImageName{overflow-wrap:anywhere}
 </style>
 <style>.admin-product-image-preview img{display:block;max-width:100%;max-height:260px;object-fit:contain;border-radius:8px;margin:12px 0}#storeProductModal .management-card{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain}#storeProductModal input,#storeProductModal select,#storeProductModal textarea{min-width:0;max-width:100%;box-sizing:border-box}#storeSaveImage,#storeSaveProduct,#storeProductImage{min-height:44px}</style>
+<style>
+#adminSection > .section-title {margin:22px 0 18px}
+.dashboard-title {font-size:clamp(23px,4vw,33px);margin:0}
+.overview-title {font-size:20px;margin-bottom:12px}
+#loginSection {margin-top:26px}
+.admin-workspace {display:grid;grid-template-columns:210px minmax(0,1fr);gap:20px;align-items:start}
+#adminModuleContent {min-width:0}
+#adminModuleContent > [hidden] {display:none!important}
+#adminModuleContent > [tabindex="-1"]:focus {outline:none}
+.admin-menu {position:sticky;top:12px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.admin-menu-group + .admin-menu-group {border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.admin-menu-group h2,.mobile-module-menu {color:var(--muted);font-size:12px;font-weight:650;margin:0 0 5px}
+.admin-menu-group h2 {padding:0 8px}
+.admin-menu button {width:100%;text-align:left;color:var(--text);background:transparent;border:0;border-radius:5px;font:inherit;font-size:14px;padding:8px}
+.admin-menu button:hover {background:#262b32}
+.admin-menu button[aria-current="page"] {color:var(--gold2);background:#352e21;font-weight:700}
+.admin-menu button:focus-visible,.admin-menu select:focus-visible {outline:2px solid var(--gold2);outline-offset:1px}
+.mobile-module-menu {display:none}
+@media(max-width:850px) {
+  .admin-workspace {grid-template-columns:minmax(0,1fr);gap:12px}
+  .admin-menu {position:static;max-height:none;padding:10px 12px}
+  .admin-menu-groups {display:none}
+  .mobile-module-menu {display:grid;gap:5px;margin:0}
+  .mobile-module-menu select {width:100%;min-height:44px;font-size:16px}
+}
+</style>
 </head>
 
 <body>
@@ -245,28 +278,14 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
     <div class="logo">MX</div>
     <div>
       <div class="brand-name">MASTA XUL</div>
-      <div class="brand-sub">UNIVERSE CONTROL CENTRE</div>
+      <div class="brand-sub">PENTADBIRAN KEDAI</div>
     </div>
   </div>
   <div class="header-right">
     <div id="date"></div>
-    <div class="online">● Ebook API Workspace</div>
+
   </div>
 </header>
-
-<section class="intro">
-  <div class="eyebrow">Management Workspace</div>
-  <h1>Admin Dashboard</h1>
-  <p>
-    Selamat datang ke pusat operasi Masta Xul Universe.
-    Urus katalog, pelanggan, pesanan, pembayaran, notifikasi dan prestasi jualan melalui satu ruang kawalan.
-  </p>
-</section>
-
-<div class="notice">
-  <strong>◆ Masta Xul Store — Admin 13.0-r6.1</strong><br>
-  Pusat operasi untuk pengurusan produk, pelanggan, pembayaran manual QR, perpustakaan digital, notifikasi dan analitik. Akses pentadbir memerlukan Admin Token yang sah.
-</div>
 
 <!-- LOGIN -->
 <section id="loginSection" class="panel login-box">
@@ -288,13 +307,50 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 <section id="adminSection" class="hidden">
 
   <div class="section-title">
-    <h2>Pengurusan eBook</h2>
+    <h1 class="dashboard-title">Dashboard kedai</h1>
     <div class="actions">
-      <button id="refreshButton" class="btn btn-secondary btn-small" type="button">↻ Refresh</button>
-      <button id="logoutButton" class="btn btn-danger btn-small" type="button">Logout</button>
+      <button id="refreshButton" class="btn btn-secondary btn-small" type="button">Muat semula</button>
+      <button id="logoutButton" class="btn btn-danger btn-small" type="button">Log keluar</button>
     </div>
   </div>
 
+  <div class="admin-workspace">
+<nav id="moduleGrid" class="admin-menu hidden" aria-label="Menu pentadbiran">
+  <label for="adminModuleSelect" class="mobile-module-menu">Bahagian dashboard<select id="adminModuleSelect"></select></label>
+  <div class="admin-menu-groups">
+    <div class="admin-menu-group"><h2>Operasi</h2>
+      <button type="button" data-target="adminOverviewPanel" aria-controls="adminOverviewPanel">Ringkasan</button>
+      <button type="button" data-target="notificationsPanel" aria-controls="notificationsPanel">Notifikasi</button>
+      <button type="button" data-target="physicalStorePanel" aria-controls="physicalStorePanel">Barang &amp; penghantaran</button>
+      <button type="button" data-target="paymentsPanel" aria-controls="paymentsPanel">Resit eBook</button>
+    </div>
+    <div class="admin-menu-group"><h2>eBook</h2>
+      <button type="button" data-target="publishPanel" aria-controls="publishPanel">Terbitkan eBook</button>
+      <button type="button" data-target="productManagementPanel" aria-controls="productManagementPanel">Katalog eBook</button>
+      <button type="button" data-target="uploadPanel" aria-controls="uploadPanel">Simpan PDF</button>
+      <button type="button" data-target="ebookListPanel" aria-controls="ebookListPanel">Senarai fail PDF</button>
+    </div>
+    <div class="admin-menu-group"><h2>Pelanggan</h2>
+      <button type="button" data-target="customersPanel" aria-controls="customersPanel">Senarai pelanggan</button>
+      <button type="button" data-target="accountsPanel" aria-controls="accountsPanel">Kelulusan akaun</button>
+      <button type="button" data-target="profileRequestsPanel" aria-controls="profileRequestsPanel">Permohonan profil</button>
+      <button type="button" data-target="testAccountCleanupPanel" aria-controls="testAccountCleanupPanel">Bersihkan akaun ujian</button>
+    </div>
+    <div class="admin-menu-group"><h2>Laporan</h2>
+      <button type="button" data-target="unifiedReportsPanel" aria-controls="unifiedReportsPanel">Laporan kedai</button>
+      <button type="button" data-target="financePanel" aria-controls="financePanel">Kewangan</button>
+      <button type="button" data-target="analyticsPanel" aria-controls="analyticsPanel">Analitik eBook</button>
+    </div>
+    <div class="admin-menu-group"><h2>Sistem</h2>
+      <button type="button" data-target="systemPanel" aria-controls="systemPanel">Sambungan &amp; status</button>
+      <button type="button" data-target="legacyR2Panel" aria-controls="legacyR2Panel">Pautan fail lama</button>
+      <button type="button" data-target="orphanPanel" aria-controls="orphanPanel">Fail tanpa pautan</button>
+    </div>
+  </div>
+</nav>
+<div id="adminModuleContent">
+  <section id="adminOverviewPanel" aria-labelledby="adminOverviewTitle">
+    <h2 id="adminOverviewTitle" class="overview-title">Ringkasan kedai</h2>
   <div class="stats">
     <div class="stat">
       <small>Jumlah eBook</small>
@@ -309,6 +365,18 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
       <strong id="apiStatus" style="font-size:15px">Checking</strong>
     </div>
   </div>
+
+  <section class="action-queue" id="adminActionSummary" aria-labelledby="adminActionHeading">
+    <h2 id="adminActionHeading">Perlu tindakan</h2>
+    <div class="action-queue-list">
+      <button type="button" data-panel="accountsPanel" data-filter="accountFilter" data-value="pending">Kelulusan akaun <strong id="todoAccounts">…</strong></button>
+      <button type="button" data-panel="paymentsPanel" data-filter="paymentFilter" data-value="pending">Semak resit eBook <strong id="todoEbookReceipts">…</strong></button>
+      <button type="button" data-panel="physicalStorePanel" data-filter="storeOrderFilter" data-value="pending_shipping_confirmation">Sahkan caj penghantaran <strong id="todoShipping">…</strong></button>
+      <button type="button" data-panel="physicalStorePanel" data-filter="storeOrderFilter" data-value="payment_review">Semak resit barang <strong id="todoStoreReceipts">…</strong></button>
+    </div>
+  </section>
+
+  </section>
 
   <div class="panel" id="notificationsPanel">
     <div class="section-title">
@@ -387,7 +455,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
       <div class="actions">
         <input id="customerSearch" type="search" maxlength="150" placeholder="Cari nama atau e-mel" aria-label="Cari pelanggan">
         <button id="customerPrev" class="btn btn-small" type="button">Sebelum</button><span id="customerPage"></span><button id="customerNext" class="btn btn-small" type="button">Seterusnya</button>
-        <select id="customerFilter" class="payment-filter" aria-label="Tapis pelanggan"><option value="all">Semua pelanggan</option><option value="active">Aktif</option><option value="pending">Menunggu kelulusan</option><option value="banned">Disekat</option></select>
+        <select id="customerFilter" class="payment-filter" aria-label="Tapis pelanggan"><option value="all">Semua pelanggan</option><option value="active">Aktif</option><option value="pending">Menunggu kelulusan</option><option value="banned">Disekat</option><option value="archived">Arkib akaun ujian</option></select>
         <button id="refreshCustomersButton" class="btn btn-secondary btn-small" type="button">↻ Refresh</button>
       </div>
     </div>
@@ -398,6 +466,33 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
     </div>
     <div id="customerStatus" class="status"></div>
     <div class="table-wrap account-table"><table><thead><tr><th>Pelanggan</th><th>Telefon</th><th>Pesanan eBook</th><th>Bayaran eBook</th><th>Status</th><th>Tindakan</th></tr></thead><tbody id="customerList"><tr><td colspan="6" class="empty">Memuatkan senarai pelanggan...</td></tr></tbody></table></div>
+  </div>
+
+  <div class="panel" id="testAccountCleanupPanel" aria-labelledby="testAccountTitle">
+    <div class="section-title"><div><h2 id="testAccountTitle">Bersihkan akaun ujian</h2><span>Semak satu akaun menggunakan alamat e-mel penuhnya.</span></div></div>
+    <form id="testAccountSearchForm">
+      <div class="product-form-grid"><div>
+        <label for="testAccountEmail">E-mel pelanggan</label>
+        <input id="testAccountEmail" type="email" maxlength="254" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+      </div></div>
+      <button id="testAccountSearch" class="btn btn-secondary" type="submit">Semak akaun</button>
+    </form>
+    <div id="testAccountStatus" class="status" role="status"></div>
+    <section id="testAccountResult" class="store-section" hidden>
+      <h3 id="testAccountIdentity"></h3>
+      <p id="testAccountSummary" class="muted"></p>
+      <div id="testAccountCounts" class="product-form-grid"></div>
+      <a id="testAccountCustomerLink" href="#customersPanel" class="btn btn-secondary btn-small" hidden>Buka dalam Senarai Pelanggan</a>
+      <div id="testAccountAction" hidden>
+        <p id="testAccountImpact"></p>
+        <label id="testAccountMarkLabel"><input type="checkbox" id="testAccountMarkCheck"> Saya sahkan akaun ini digunakan untuk ujian.</label>
+        <div class="product-form-grid"><div>
+          <label for="testAccountConfirmEmail">Taip semula e-mel akaun untuk mengesahkan</label>
+          <input id="testAccountConfirmEmail" type="email" maxlength="254" autocomplete="off" autocapitalize="none" spellcheck="false">
+        </div></div>
+        <button id="testAccountApply" class="btn" type="button" disabled></button>
+      </div>
+    </section>
   </div>
 
   <div class="panel" id="profileRequestsPanel">
@@ -643,6 +738,19 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
     <div class="section-title"><div><h2>Status Sistem & Diagnostik</h2><span>Pemeriksaan konfigurasi asas sahaja. Nilai rahsia tidak dipaparkan.</span></div><button id="refreshSystemButton" class="btn btn-secondary btn-small" type="button">↻ Periksa</button></div>
     <div id="systemStatus" class="status"></div>
     <div id="systemHealthList" class="health-list"><div class="empty">Menunggu pemeriksaan sistem...</div></div>
+    <details class="store-section" id="backblazePanel" open>
+      <summary><strong>Sambungan Backblaze B2</strong></summary>
+      <p class="muted">Semak akses baca ke bucket B2. Muat naik kedai menggunakan Cloudflare R2.</p>
+      <div class="actions">
+        <button id="b2BooksButton" class="btn btn-secondary btn-small" type="button">Uji bucket eBook</button>
+        <button id="b2ReceiptsButton" class="btn btn-secondary btn-small" type="button">Uji bucket resit</button>
+      </div>
+      <div id="b2BooksStatus" class="status" role="status"></div>
+      <div id="b2ReceiptsStatus" class="status" role="status"></div>
+      <details><summary>Tetapan sambungan</summary>
+        <p class="muted">Dalam Cloudflare Workers &amp; Pages, buka Worker kedai → Settings → Variables and Secrets. Simpan <code>B2_KEY_ID</code> dan <code>B2_APPLICATION_KEY</code> sebagai Secret. Tetapkan <code>B2_BUCKET_ID</code> untuk eBook. Jika resit juga menggunakan B2, tetapkan <code>B2_RECEIPTS_BUCKET_ID</code>. Gunakan ID bucket daripada Backblaze dan beri kunci akses <code>listFiles</code> pada bucket yang dipilih. Selepas menerbitkan tetapan Worker, tekan butang ujian.</p>
+      </details>
+    </details>
   </div>
 
   <div id="customerEditModal" class="management-modal" role="dialog" aria-modal="true" aria-label="Edit pelanggan">
@@ -772,23 +880,8 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
     </div>
   </div>
 
-</section>
-
-<!-- MODUL AKTIF: SHORTCUT KE FUNGSI SEBENAR -->
-<section id="moduleGrid" class="grid hidden" aria-label="Modul pengurusan aktif">
-<button class="module module-link" type="button" data-target="unifiedReportsPanel"><div class="module-top"><div class="module-icon">▥</div><span class="tag">GABUNGAN</span></div><h3>Laporan Kedai Online</h3><p>Hasil eBook dan barang, penghantaran, bayaran balik serta belanja.</p><div class="module-footer">Buka laporan gabungan →</div></button>
-  <button class="module module-link" type="button" data-target="physicalStorePanel"><div class="module-top"><div class="module-icon">▣</div><span class="tag">BARANG FIZIKAL</span></div><h3>Barang &amp; Penghantaran</h3><p>Katalog barang, stok, caj penghantaran, semakan resit dan pemenuhan pesanan fizikal.</p><div class="module-footer">Buka barang fizikal →</div></button>
-  <button class="module module-link" type="button" data-target="notificationsPanel"><div class="module-top"><div class="module-icon">♢</div><span class="tag">AKTIF</span></div><h3>Pusat Notifikasi</h3><p>Makluman pendaftaran, resit baharu dan permohonan profil.</p><div class="module-footer">Buka notifikasi →</div></button>
-  <button class="module module-link" type="button" data-target="uploadPanel"><div class="module-top"><div class="module-icon">▤</div><span class="tag">AKTIF</span></div><h3>Pengurusan Fail eBook</h3><p>Muat naik PDF dan urus fail di Cloudflare R2.</p><div class="module-footer">Buka pengurusan fail →</div></button>
-  <button class="module module-link" type="button" data-target="legacyR2Panel"><h3>Pautan D1 Lama</h3><p>Sahkan objek R2 untuk PDF, cover dan resit sedia ada.</p></button>
-  <button class="module module-link" type="button" data-target="productManagementPanel"><div class="module-top"><div class="module-icon">◇</div><span class="tag">AKTIF</span></div><h3>Pengurusan Produk</h3><p>Terbitkan eBook ke katalog, ubah harga, penerangan dan status.</p><div class="module-footer">Buka produk →</div></button>
-  <button class="module module-link" type="button" data-target="paymentsPanel"><div class="module-top"><div class="module-icon">▧</div><span class="tag">AKTIF</span></div><h3>Semakan Pembayaran</h3><p>Semak resit yang benar-benar dihantar dan luluskan transaksi.</p><div class="module-footer">Buka pembayaran →</div></button>
-  <button class="module module-link" type="button" data-target="customersPanel"><div class="module-top"><div class="module-icon">◎</div><span class="tag">AKTIF</span></div><h3>Pengurusan Pelanggan</h3><p>Lihat pelanggan, sejarah pembelian, edit profil dan sekat akaun.</p><div class="module-footer">Buka pelanggan →</div></button>
-  <button class="module module-link" type="button" data-target="accountsPanel"><div class="module-top"><div class="module-icon">♙</div><span class="tag">AKTIF</span></div><h3>Kelulusan Akaun</h3><p>Semak dan luluskan pendaftaran pelanggan baharu.</p><div class="module-footer">Buka kelulusan akaun →</div></button>
-  <button class="module module-link" type="button" data-target="profileRequestsPanel"><div class="module-top"><div class="module-icon">✎</div><span class="tag">AKTIF</span></div><h3>Permohonan Profil</h3><p>Semak perubahan nama, telefon dan alamat pelanggan.</p><div class="module-footer">Buka permohonan →</div></button>
-  <button class="module module-link" type="button" data-target="financePanel"><h3>Pengurusan Kewangan</h3><p>Carta, transaksi, belanja dan laporan.</p></button>
-  <button class="module module-link" type="button" data-target="analyticsPanel"><div class="module-top"><div class="module-icon">▥</div><span class="tag">AKTIF</span></div><h3>Analitik Jualan eBook</h3><p>Lihat hasil jualan, pesanan dibayar dan produk paling laris.</p><div class="module-footer">Buka analitik →</div></button>
-  <button class="module module-link" type="button" data-target="systemPanel"><div class="module-top"><div class="module-icon">⚙</div><span class="tag">READ ONLY</span></div><h3>Status Sistem</h3><p>Periksa konfigurasi asas API, D1 dan storan.</p><div class="module-footer">Buka diagnostik →</div></button>
+</div>
+</div>
 </section>
 
 <footer>
@@ -988,6 +1081,23 @@ async function verifyR2Worker() {
   }
 }
 
+function setQueueCount(id, count, fallback = "Belum tersedia") {
+  const node = $(id);
+  const valid = Number.isSafeInteger(count) && count >= 0;
+  node.textContent = valid ? String(count) : fallback;
+  node.toggleAttribute("data-unavailable", !valid);
+}
+
+$("adminActionSummary").addEventListener("click", event => {
+  const link = event.target.closest("button[data-filter]");
+  if (!link || !adminToken) return;
+  window.openAdminModule(link.dataset.panel);
+  const filter = $(link.dataset.filter);
+  filter.value = link.dataset.value;
+  filter.dispatchEvent(new Event("change"));
+  filter.focus();
+});
+
 function showAdmin() {
   retrySessionButton.hidden=true;
   if (typeof physicalAdminSessionReady === "function") physicalAdminSessionReady();
@@ -996,10 +1106,12 @@ function showAdmin() {
   $("loginSection").classList.add("hidden");
   $("adminSection").classList.remove("hidden");
   $("moduleGrid").classList.remove("hidden");
+  displayAdminModule(location.hash.slice(1), false);
   startAdminNotificationPolling();
 }
 
 function showLogin() {
+  for (const count of $("adminActionSummary").querySelectorAll("strong")) setQueueCount(count.id, null, "…");
   $("loginSection").classList.remove("hidden");
   $("adminSection").classList.add("hidden");
   $("moduleGrid").classList.add("hidden");
@@ -1015,6 +1127,11 @@ function startAdminNotificationPolling() {
 }
 
 function logout() {
+  for (const kind of ["Books", "Receipts"]) {
+    $("b2" + kind + "Button").disabled = false;
+    hideStatus($("b2" + kind + "Status"));
+  }
+  window.resetTestAccountCleanup?.();
   resetPublishForm();
   hideStatus($("publishStatus"));
   $("publishMeter").hidden = true;
@@ -1711,6 +1828,7 @@ const profileQueue=makeAdminPager("profileQueue",loadProfileChangeRequests);
 const customerHistoryPager=makeAdminPager("customerOrdersPager",()=>{if(activeCustomerOrders)viewCustomerOrders(activeCustomerOrders,null,true);});
 let profileQueueRequest=0;
 async function loadAccounts() {
+  setQueueCount("todoAccounts", null, "…");
   accountQueue.draw(false,true);
   const context=adminRequestContext(),requestId=++accountLoadId;
   const button = $("refreshAccountsButton");
@@ -1724,6 +1842,7 @@ async function loadAccounts() {
     if (!current()) return;
     const summary = data.summary || {};
     $("pendingAccountCount").textContent = Number(summary.pending_count || 0);
+    setQueueCount("todoAccounts", summary.pending_count);
     $("activeAccountCount").textContent = Number(summary.active_count || 0);
     $("totalAccountCount").textContent = Number(summary.total_count || 0);
     accountQueue.draw(Boolean(data.more));
@@ -1731,6 +1850,7 @@ async function loadAccounts() {
   } catch (error) { if (ignoreStaleAdminError(error)) return;
     if (!current()) return;
     accountQueue.draw(false);
+    setQueueCount("todoAccounts", null);
     $("accountList").innerHTML = '<tr><td colspan="5" class="empty">Gagal memuatkan pendaftaran akaun.</td></tr>';
     showStatus($("accountStatus"), error.message, "error");
   } finally {
@@ -1811,7 +1931,7 @@ function renderCustomers(customers) {
     const paidCell = makePaymentCell(formatMoney(customer.total_paid_minor || 0, "MYR"));
     const statusCell = document.createElement("td");
     const statusMap = { active: ["Aktif", "approved"], pending: ["Menunggu", "pending"], banned: ["Disekat", "rejected"] };
-    const statusInfo = statusMap[customer.account_status] || [customer.account_status || "-", "none"];
+    const statusInfo = customer.archived ? ["Ujian diarkibkan", "none"] : statusMap[customer.account_status] || [customer.account_status || "-", "none"];
     statusCell.appendChild(makePaymentBadge(statusInfo[0], statusInfo[1]));
     const actionCell = document.createElement("td");
     const actions = document.createElement("div");
@@ -1834,6 +1954,17 @@ function renderCustomers(customers) {
       banButton.textContent = "Ban";
       banButton.addEventListener("click", () => setCustomerStatus(customer, "banned", banButton));
       actions.appendChild(banButton);
+    } else if (customer.archived) {
+      const archiveLink = document.createElement("button");
+      archiveLink.type = "button";
+      archiveLink.className = "btn btn-secondary btn-small";
+      archiveLink.textContent = "Urus arkib";
+      archiveLink.addEventListener("click", () => {
+        openAdminModule("testAccountCleanupPanel");
+        $("testAccountEmail").value = customer.email;
+        $("testAccountSearchForm").requestSubmit();
+      });
+      actions.appendChild(archiveLink);
     } else if (customer.account_status === "banned") {
       const unbanButton = document.createElement("button");
       unbanButton.className = "btn btn-small";
@@ -2158,7 +2289,7 @@ function renderNotifications(notifications) {
         else if(item.notification_type==="profile_change_requested")await loadProfileChangeRequests();
         else {$("paymentFilter").value="pending";await loadPayments();}
         if(!adminRequestIsCurrent(actionContext))return;await loadNotifications({silent:true});
-        if(adminRequestIsCurrent(actionContext))$(target).scrollIntoView({behavior:"smooth",block:"start"});
+        if(adminRequestIsCurrent(actionContext))openAdminModule(target, !document.querySelector(".management-modal.show, .receipt-modal.show"));
       }catch(error){if(adminRequestIsCurrent(actionContext)&&!ignoreStaleAdminError(error))showStatus($("notificationStatus"),error.message,"error");}
       finally{if(adminRequestIsCurrent(actionContext))button.disabled=false;}
     });
@@ -2374,7 +2505,7 @@ $("financeType").onchange=()=>{$("financePaymentFilters").hidden=$("financeType"
 $("trendScale").onchange=()=>{if(financeState.overview)renderFinanceOverview(financeState.overview);};
 $("financePrev").onclick=()=>loadFinance(financeState.page-1);$("financeNext").onclick=()=>loadFinance(financeState.page+1);
 applyFinPreset();resetFinanceEntry();
-document.querySelector('[data-target="financePanel"]').addEventListener("click",()=>loadFinance());
+document.getElementById("financePanel").addEventListener("adminmoduleopen",()=>loadFinance());
 
 function saveFinanceFile(blob,name){
   const url=URL.createObjectURL(blob),a=document.createElement("a");
@@ -2471,6 +2602,28 @@ async function exportFinance(kind){
   }catch(e){if(token===adminToken&&seq===financeState.sequence)financeMessage(e.message);}finally{financeState.exporting=false;buttons.forEach(b=>b.disabled=false);}
 }
 $("financeCsv").onclick=()=>exportFinance("csv");$("financePdf").onclick=()=>exportFinance("pdf");$("financeXlsx").onclick=()=>exportFinance("xlsx");
+
+for (const [kind, endpoint] of [["Books", "/b2-test"], ["Receipts", "/api/admin/receipts/b2-test"]]) {
+  const button = $("b2" + kind + "Button");
+  const status = $("b2" + kind + "Status");
+  button.addEventListener("click", async () => {
+    const context = adminRequestContext();
+    button.disabled = true;
+    showStatus(status, "Sedang menghubungi Backblaze B2…", "info");
+    try {
+      const result = await apiRequest(endpoint, { cache: "no-store" });
+      if (!adminRequestIsCurrent(context)) return;
+      if (result.provider !== "backblaze_b2" || result.success !== true || result.bucketAccess !== "success") {
+        throw new Error("Worker belum mengesahkan akses ke Backblaze B2. Semak versi Worker yang dipasang.");
+      }
+      showStatus(status, result.message, "success");
+    } catch (error) {
+      if (adminRequestIsCurrent(context)) showStatus(status, error.message || "Semakan Backblaze B2 gagal.", "error");
+    } finally {
+      if (adminRequestIsCurrent(context)) button.disabled = false;
+    }
+  });
+}
 
 async function loadSystemHealth() {
   const list = $("systemHealthList");
@@ -2687,6 +2840,7 @@ function renderPayments(payments) {
 let paymentPage=1, paymentMore=false, paymentLoadId=0;
 async function loadPayments(page=1) {
   if (!adminToken) return;
+  setQueueCount("todoEbookReceipts", null, "…");
   if (!Number.isInteger(page) || page<1) page=1;
   const requestId=++paymentLoadId,session=adminToken;
   const button = $("refreshPaymentsButton");
@@ -2707,12 +2861,14 @@ async function loadPayments(page=1) {
     $("paymentPage").textContent="Halaman "+paymentPage;
     const summary = data.summary || {};
     $("pendingPaymentCount").textContent = Number(summary.pending_count || 0);
+    setQueueCount("todoEbookReceipts", summary.pending_count);
     $("approvedPaymentCount").textContent = Number(summary.approved_count || 0);
     $("rejectedPaymentCount").textContent = Number(summary.rejected_count || 0);
     renderPayments(payments);
   } catch (error) { if (ignoreStaleAdminError(error)) return;
     if (requestId!==paymentLoadId || adminToken!==session) return;
     tbody.innerHTML = '<tr><td colspan="7" class="empty">Gagal memuatkan pembayaran.</td></tr>';
+    setQueueCount("todoEbookReceipts", null);
     showStatus($("paymentStatus"), error.message, "error");
   } finally {
     if (requestId===paymentLoadId && adminToken===session) {
@@ -2971,12 +3127,42 @@ $("logoutButton").addEventListener("click", () => {
   if (confirm("Log keluar daripada dashboard?")) logout();
 });
 
-// MODULE SHORTCUTS
-$("moduleGrid").querySelectorAll("[data-target]").forEach(button => {
-  button.addEventListener("click", () => {
-    const target = $(button.dataset.target);
-    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
+// Admin navigation. The same panel IDs work in desktop links, mobile and saved URLs.
+const moduleButtons = [...$("moduleGrid").querySelectorAll("button[data-target]")];
+const moduleSelect = $("adminModuleSelect");
+for (const group of $("moduleGrid").querySelectorAll(".admin-menu-group")) {
+  const options = document.createElement("optgroup");
+  options.label = group.querySelector("h2").textContent;
+  for (const button of group.querySelectorAll("[data-target]")) {
+    options.append(new Option(button.textContent, button.dataset.target));
+    button.addEventListener("click", () => openAdminModule(button.dataset.target));
+  }
+  moduleSelect.append(options);
+}
+moduleSelect.addEventListener("change", () => openAdminModule(moduleSelect.value));
+
+function displayAdminModule(id, focus) {
+  const selected = moduleButtons.find(button => button.dataset.target === id) || moduleButtons[0];
+  const panel = $(selected.dataset.target);
+  for (const button of moduleButtons) {
+    const active = button === selected;
+    $(button.dataset.target).hidden = !active;
+    if (active) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  }
+  moduleSelect.value = panel.id;
+  panel.tabIndex = -1;
+  if (focus) panel.focus();
+  panel.dispatchEvent(new Event("adminmoduleopen"));
+}
+
+function openAdminModule(id, focus = true) {
+  if (!moduleButtons.some(button => button.dataset.target === id)) return;
+  if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+  displayAdminModule(id, focus);
+}
+window.addEventListener("hashchange", () => {
+  if (!$("adminSection").classList.contains("hidden")) displayAdminModule(location.hash.slice(1), true);
 });
 
 // DATE
@@ -3177,10 +3363,21 @@ if (adminToken) restoreAdminSession(); else showLogin();
   }
   async function loadSummary() {
     if(!adminToken)return;const entry=begin('summary');hideStatus(el('storeSummaryStatus'));
+    setQueueCount("todoShipping", null, "…");
+    setQueueCount("todoStoreReceipts", null, "…");
     try{const data=await apiRequest('/api/admin/store/summary',{signal:entry.controller.signal});if(!entry.current())return;const summary=data.summary;if(!summary)throw new Error('Ringkasan fizikal belum tersedia.');
+      setQueueCount("todoShipping", summary.shipping_pending_orders);
+      setQueueCount("todoStoreReceipts", summary.review_orders);
       const values=[['Menunggu pengesahan penghantaran',summary.shipping_pending_orders],['Menunggu bayaran',summary.pending_orders],['Perlu semakan resit',summary.review_orders],['Sedang diproses',summary.processing_orders],['Telah dihantar',summary.shipped_orders],['Pesanan dibayar',summary.paid_orders],['Jumlah dibayar fizikal',money(summary.paid_minor)],['Caj penghantaran dibayar',money(summary.shipping_minor)],['Produk stok rendah',summary.low_stock_products]];
       el('storeSummary').replaceChildren(...values.map(([label,value])=>{const node=document.createElement('div');node.className='stat';node.append(text('small',label),text('strong',value??'—'));return node;}));
-    }catch(error){if(entry.current())el('storeSummary').replaceChildren();report('storeSummaryStatus',error,entry);}finally{finish('summary',entry);}
+    }catch(error){
+      if (entry.current()) {
+        el('storeSummary').replaceChildren();
+        setQueueCount("todoShipping", null);
+        setQueueCount("todoStoreReceipts", null);
+      }
+      report('storeSummaryStatus',error,entry);
+    }finally{finish('summary',entry);}
   }
   function renderOrders(orders) {
     const tbody=el('storeOrders');tbody.replaceChildren();if(!orders.length){renderEmpty(tbody,'Tiada pesanan untuk status ini.',5);return;}
@@ -3328,6 +3525,7 @@ if (adminToken) restoreAdminSession(); else showLogin();
   }
   function refresh() {if(!adminToken)return;loadProducts();loadOrders();loadSummary();}
   window.physicalAdminSessionReady=()=>{reset();refresh();};
+  el('refreshButton').addEventListener('click', loadSummary);
   window.physicalAdminReset=reset;
   window.physicalAdminOpenOrder=id=>loadOrder(String(id||''));
   el('storeProductSearchForm').addEventListener('submit',event=>{event.preventDefault();state.productPage=1;state.productQuery=el('storeProductSearch').value.trim();loadProducts();});el('storeProductPrev').addEventListener('click',()=>{if(state.productPage>1){state.productPage--;loadProducts();}});el('storeProductNext').addEventListener('click',()=>{if(state.productMore){state.productPage++;loadProducts();}});
@@ -3396,7 +3594,7 @@ if (adminToken) restoreAdminSession(); else showLogin();
   window.unifiedReportsReady=ready;window.unifiedReportsReset=reset;
   el('unifiedReportsForm').addEventListener('submit',event=>{event.preventDefault();load();});for(const id of ['unifiedReportsFrom','unifiedReportsTo','unifiedReportsType','unifiedReportsKind'])el(id).addEventListener('change',invalidate);
   el('unifiedReportsPrev').addEventListener('click',()=>load(state.page-1));el('unifiedReportsNext').addEventListener('click',()=>load(state.page+1));el('unifiedReportsCsv').addEventListener('click',()=>exportReport('csv'));el('unifiedReportsPdf').addEventListener('click',()=>exportReport('pdf'));
-  document.querySelector('[data-target="unifiedReportsPanel"]').addEventListener('click',()=>load());ready();
+  document.getElementById("unifiedReportsPanel").addEventListener("adminmoduleopen",()=>load());ready();
 })();
 
 async function makeUnifiedReportPdf(title,grid,data,filters){
@@ -3481,7 +3679,7 @@ async function makeUnifiedReportPdf(title,grid,data,filters){
   window.storeGlobalAuditReady=ready;window.storeGlobalAuditReset=reset;
   el('storeAuditRefresh').addEventListener('click',()=>load());el('storeAuditFilter').addEventListener('change',()=>load());
   el('storeAuditPrev').addEventListener('click',()=>load(state.page-1));el('storeAuditNext').addEventListener('click',()=>load(state.page+1));
-  document.querySelector('[data-target="physicalStorePanel"]').addEventListener('click',()=>load());ready();
+  document.getElementById("physicalStorePanel").addEventListener("adminmoduleopen",()=>load());ready();
 })();
 
 </script>
@@ -3577,6 +3775,194 @@ async function makeUnifiedReportPdf(title,grid,data,filters){
   reset();
 })();
 
+</script>
+<script>
+(() => {
+  const email = $("testAccountEmail"), confirmation = $("testAccountConfirmEmail");
+  const acknowledgement = $("testAccountMarkCheck"), apply = $("testAccountApply");
+  const status = $("testAccountStatus");
+  const accountRows = [
+    ["sessions", "Sesi log masuk"], ["profiles", "Profil"], ["profile_requests", "Permohonan profil"],
+    ["account_events", "Peristiwa akaun"], ["notifications", "Notifikasi"]
+  ];
+  const protectedRows = [
+    ["ebook_purchases", "Pembelian eBook"], ["checkout_groups", "Kumpulan checkout"],
+    ["purchase_details", "Butiran pembelian"], ["entitlements", "Akses eBook"],
+    ["payment_submissions", "Penghantaran resit"], ["physical_orders", "Pesanan barang"]
+  ];
+  const errors = {
+    INVALID_EMAIL: "Masukkan alamat e-mel penuh.",
+    CUSTOMER_NOT_FOUND: "Tiada akaun dengan e-mel ini.",
+    TEST_ACCOUNT_ARCHIVE_UNAVAILABLE: "Semak semula akaun dan selesaikan urusan terbuka dahulu.",
+    TEST_ACCOUNT_CHANGED: "Rekod akaun telah berubah. Semak semula akaun ini.",
+    TEST_ACCOUNT_HAS_RECORDS: "Akaun mempunyai rekod yang dilindungi. Semak semula butirannya.",
+    TEST_ACCOUNT_NOT_APPROVED: "Akaun perlu ditandakan sebagai akaun ujian. Semak semula akaun ini.",
+    TEST_ACCOUNT_SCHEMA_UNAVAILABLE: "Struktur D1 untuk semakan akaun belum lengkap. Semak Status Sistem sebelum mencuba lagi.",
+    TEST_ACCOUNT_CONFIRMATION_REQUIRED: "Pengesahan e-mel diperlukan. Semak semula akaun ini."
+  };
+  let preview = null, sequence = 0, writing = false;
+
+  function clearPreview() {
+    preview = null;
+    $("testAccountResult").hidden = true;
+    $("testAccountAction").hidden = true;
+    $("testAccountCustomerLink").hidden = true;
+    $("testAccountImpact").textContent = "";
+    apply.textContent = "";
+    $("testAccountCounts").replaceChildren();
+    $("testAccountIdentity").textContent = "";
+    $("testAccountSummary").textContent = "";
+    confirmation.value = "";
+    acknowledgement.checked = false;
+    apply.disabled = true;
+  }
+  function reset(clearEmail) {
+    sequence++;
+    writing = false;
+    email.disabled = false;
+    confirmation.disabled = acknowledgement.disabled = false;
+    $("testAccountSearch").disabled = false;
+    if (clearEmail) email.value = "";
+    clearPreview();
+    hideStatus(status);
+  }
+  function nextAction(data) {
+    if (!data.approved_test) return "mark";
+    if (data.archived) return "restore";
+    if (data.can_delete) return "delete";
+    if (data.can_archive) return "archive";
+    return null;
+  }
+  function updateAction() {
+    const matches = preview && confirmation.value.trim().toLowerCase() === preview.account.email.toLowerCase();
+    apply.disabled = writing || !matches || (!nextAction(preview) || (!preview.approved_test && !acknowledgement.checked));
+  }
+  function addCounts(title, rows, counts) {
+    const group = document.createElement("div"), heading = document.createElement("strong");
+    heading.textContent = title;
+    const list = document.createElement("p");
+    list.className = "muted";
+    list.textContent = rows.filter(([key]) => counts[key] > 0)
+      .map(([key, label]) => label + " (" + counts[key] + ")").join(" · ") || "Tiada rekod";
+    group.append(heading, list);
+    $("testAccountCounts").append(group);
+  }
+  function display(data) {
+    clearPreview();
+    if (!data.account?.id || data.account.email?.toLowerCase() !== email.value.trim().toLowerCase() || !data.revision || !data.counts ||
+        ![...accountRows, ...protectedRows].every(([key]) => Number.isSafeInteger(data.counts[key]) && data.counts[key] >= 0) ||
+        typeof data.approved_test !== "boolean" || typeof data.can_delete !== "boolean" || typeof data.can_archive !== "boolean" || typeof data.archived !== "boolean") {
+      throw new Error("Butiran akaun tidak lengkap. Semak sambungan ke Worker.");
+    }
+    preview = data;
+    const account = data.account, marked = data.approved_test;
+    const stateLabel = { active: "Aktif", pending: "Menunggu", banned: "Disekat", suspended: "Digantung" };
+    $("testAccountIdentity").textContent = [account.name, account.email].filter(Boolean).join(" · ");
+    $("testAccountSummary").textContent = (stateLabel[account.account_status] || account.account_status) +
+      " · " + (data.archived ? "Akaun ujian diarkibkan" : marked ? "Akaun ujian" : "Belum ditandakan sebagai akaun ujian") + " · Didaftar " + formatDate(account.created_at);
+    addCounts("Rekod akaun", accountRows, data.counts);
+    addCounts("Rekod yang menghalang pemadaman", protectedRows, data.counts);
+    $("testAccountResult").hidden = false;
+    const protectedHistory = protectedRows.some(([key]) => data.counts[key] > 0);
+    const action = nextAction(data);
+    if (protectedHistory) {
+      const labels = { receipts: "resit sedang disemak",
+        orders: "pesanan fizikal belum selesai", profiles: "permohonan profil belum selesai" };
+      const pending = Object.entries(labels).filter(([key]) => data.open[key] > 0)
+        .map(([key, label]) => data.open[key] + " " + label).join(", ");
+      const retained = data.open.ebooks > 0
+        ? "Pesanan eBook yang belum dibayar (" + data.open.ebooks + ") akan disimpan bersama sejarah akaun."
+        : "Sejarah pembelian atau akses eBook disimpan bersama akaun ini.";
+      showStatus(status, pending ? "Urus rekod berikut sebelum mengarkibkan akaun: " + pending + "." : retained, "info");
+      $("testAccountCustomerLink").hidden = false;
+    } else {
+      showStatus(status, "Semakan akaun selesai.", "info");
+    }
+    if (!action) return;
+    const actions = {
+      mark: ["Tandakan sebagai akaun ujian", "Tandakan akaun ini selepas anda mengesahkan identiti pelanggan ujian."],
+      delete: ["Padam akaun ujian secara kekal", "Akaun dan rekod akaun yang disenaraikan akan dipadam secara kekal. Pelanggan akan kehilangan akses log masuk."],
+      archive: ["Arkibkan akaun ujian", "Akaun dialihkan ke Arkib akaun ujian. Semua sesi ditamatkan dan log masuk disekat. Sejarah transaksi disimpan."],
+      restore: ["Keluarkan daripada arkib", "Akaun dikembalikan ke Senarai Pelanggan dengan log masuk masih disekat. Anda boleh membuka sekatan secara berasingan."]
+    };
+    $("testAccountImpact").textContent = actions[action][1];
+    $("testAccountMarkLabel").hidden = marked;
+    apply.textContent = actions[action][0];
+    apply.className = action === "delete" ? "btn btn-danger" : "btn btn-secondary";
+    $("testAccountAction").hidden = false;
+    updateAction();
+  }
+  function post(step, body) {
+    return apiRequest("/api/admin/test-accounts/" + step, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
+    });
+  }
+  window.resetTestAccountCleanup = () => reset(true);
+  $("testAccountCustomerLink").addEventListener("click", () => {
+    if (!preview || !adminToken) return;
+    $("customerSearch").value = preview.account.email;
+    $("customerFilter").value = preview.archived ? "archived" : "all";
+    $("customerSearch").dispatchEvent(new Event("input"));
+  });
+  email.addEventListener("input", () => reset(false));
+  confirmation.addEventListener("input", updateAction);
+  acknowledgement.addEventListener("change", updateAction);
+  $("testAccountSearchForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    if (writing || !adminToken) return;
+    reset(false);
+    const id = sequence, context = adminRequestContext();
+    $("testAccountSearch").disabled = true;
+    showStatus(status, "Sedang menyemak akaun…", "info");
+    try {
+      const data = await post("preview", { email: email.value.trim() });
+      if (id === sequence && adminRequestIsCurrent(context)) display(data);
+    } catch (error) {
+      if (id === sequence && adminRequestIsCurrent(context)) showStatus(status, errors[error.code] || "Semakan gagal. Cuba semula.", "error");
+    } finally {
+      if (id === sequence) $("testAccountSearch").disabled = false;
+    }
+  });
+  apply.addEventListener("click", async () => {
+    updateAction();
+    if (apply.disabled || !adminToken || !preview) return;
+    const data = preview, action = nextAction(data);
+    const id = ++sequence, context = adminRequestContext();
+    writing = true;
+    email.disabled = confirmation.disabled = acknowledgement.disabled = apply.disabled = $("testAccountSearch").disabled = true;
+    showStatus(status, "Sedang mengemas kini akaun ujian…", "info");
+    try {
+      const body = { account_id: data.account.id, email: data.account.email, confirm_email: confirmation.value.trim(), revision: data.revision };
+      if (action === "mark") body.acknowledge_test = acknowledgement.checked;
+      const result = await post(action, body);
+      if (id !== sequence || !adminRequestIsCurrent(context)) return;
+      if (action === "delete") {
+        if (result.deleted !== true || result.account_id !== data.account.id) throw new Error();
+        clearPreview();
+        showStatus(status, "Akaun ujian " + data.account.email + " telah dipadam.", "success");
+        void Promise.allSettled([loadCustomers(), loadAccounts(), loadProfileChangeRequests(), loadNotifications()]);
+      } else {
+        if (result.account?.id !== data.account.id || result.approved_test !== true) throw new Error();
+        display(result);
+        if (action === "archive" || action === "restore") {
+          showStatus(status, action === "archive" ? "Akaun ujian telah diarkibkan." : "Akaun ujian dikeluarkan daripada arkib. Log masuk masih disekat.", "success");
+          void Promise.allSettled([loadCustomers(), loadAccounts()]);
+        } else if (result.can_delete) showStatus(status, "Akaun telah ditandakan sebagai akaun ujian. Taip semula e-mel jika anda mahu memadamnya.", "success");
+      }
+    } catch (error) {
+      if (id !== sequence || !adminRequestIsCurrent(context)) return;
+      clearPreview();
+      showStatus(status, errors[error.code] || "Keputusan tindakan belum dapat disahkan. Semak akaun ini semula.", "error");
+    } finally {
+      if (id === sequence) {
+        writing = false;
+        email.disabled = $("testAccountSearch").disabled = false;
+        confirmation.disabled = acknowledgement.disabled = false;
+        updateAction();
+      }
+    }
+  });
+})();
 </script>
 </body>
 </html>
