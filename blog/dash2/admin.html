@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#090b10">
-<title>Masta Xul Store | Admin 13.0-r6.2</title>
+<title>Masta Xul Store | Admin 14.0-r1</title>
 
 <style>
 :root {
@@ -268,6 +268,36 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
   .mobile-module-menu select {width:100%;min-height:44px;font-size:16px}
 }
 </style>
+<style>.mxDaily,.mxWork{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.mxDaily button,.mxWork section{color:var(--text);font:inherit;text-align:left;padding:16px;min-width:0;overflow-wrap:anywhere;border-radius:14px;background:#141922;border:1px solid var(--line)}
+.mxDaily button{cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.mxDaily button:first-child{background:linear-gradient(117deg,#32291c,#201f1d);border-color:#574a32}
+.mxDaily button:hover,.mxDaily button:focus-visible{border-color:var(--gold2)}
+.mxDaily strong{font-size:clamp(22px,2vw,29px);line-height:1.1;color:var(--gold2);font-variant-numeric:tabular-nums}
+.mxDaily small{color:#d1d6de;font-size:13px}
+.mxScope{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:0 0 14px;font-size:13px;color:#d1d6de}
+.mxScope select{width:auto;max-width:100%;border-radius:8px;min-height:40px;font-size:13px;padding:6px 10px;border:1px solid var(--line);background:#141922;color:var(--text)}
+.mxScope small{font-size:12px}
+@media(max-width:620px){.mxScope select{width:100%;min-height:44px;font-size:16px}}
+#mxDailyMessage:not(:empty){color:#ffcd85;font-size:14px;margin-top:12px}
+.mxWork{grid-template-columns:1.3fr 1fr;margin:20px 0}
+.mxWork section{display:flex;flex-direction:column;align-items:flex-start}
+.mxWork h2{font-size:17px;margin:0 0 8px}
+.mxWork section>div{width:100%;flex:1;margin-bottom:15px}
+.mxWork section>div>button,.mxWork section>div>p{padding:12px 0;display:block;background:none;border:none;border-bottom:1px solid var(--line);text-align:left;font:inherit;font-size:14px;width:100%;color:var(--text);overflow-wrap:anywhere}
+.mxWork section>div>button{cursor:pointer}
+.mxWork section>div>button:hover strong{color:var(--gold2)}
+.mxWork small{display:block;font-size:12px;margin-top:5px;color:#b3bece}
+.mxWork .mxQty{float:right;padding-left:12px;color:var(--gold2)}
+#mxBannerForm input,#mxBannerForm textarea,.mobile-module-menu select{display:block;width:100%;padding:12px;background:#10161f;color:#f5f4ee;border:1px solid #3c424e;border-radius:9px;font:inherit;font-size:16px}
+#mxBannerForm{display:grid;gap:12px;padding:15px 0}
+#adminOverviewPanel>.stats{margin:0 0 12px}
+#adminOverviewPanel>.stats .stat{background:none;padding:5px 9px;border:0;border-left:2px solid #454244}
+#adminOverviewPanel>.stats .stat strong{font-size:14px}
+@media (max-width:1000px){.mxDaily{grid-template-columns:repeat(2,minmax(0,1fr))}.mxDaily button{padding:14px}}
+@media (max-width:620px){.mxWork{grid-template-columns:minmax(0,1fr)}#adminOverviewPanel>.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.mxDaily{gap:8px}.mxDaily small{font-size:12px}.mxDaily strong{font-size:21px}}
+#mxPriceFlag:not([hidden]){display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 14px;color:#ffdb97;border-left:3px solid #dfb96f;margin:12px 0;background:#272118;font-size:13px}
+</style>
 </head>
 
 <body>
@@ -338,7 +368,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
     </div>
     <div class="admin-menu-group"><h2>Laporan</h2>
       <button type="button" data-target="unifiedReportsPanel" aria-controls="unifiedReportsPanel">Laporan kedai</button>
-      <button type="button" data-target="financePanel" aria-controls="financePanel">Kewangan</button>
+      <button type="button" data-target="financePanel" aria-controls="financePanel">Kewangan eBook</button>
       <button type="button" data-target="analyticsPanel" aria-controls="analyticsPanel">Analitik eBook</button>
     </div>
     <div class="admin-menu-group"><h2>Sistem</h2>
@@ -350,21 +380,21 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 </nav>
 <div id="adminModuleContent">
   <section id="adminOverviewPanel" aria-labelledby="adminOverviewTitle">
-    <h2 id="adminOverviewTitle" class="overview-title">Ringkasan kedai</h2>
-  <div class="stats">
-    <div class="stat">
-      <small>Jumlah eBook</small>
-      <strong id="totalBooks">0</strong>
-    </div>
-    <div class="stat">
-      <small>Jumlah storan</small>
-      <strong id="totalStorage">0 KB</strong>
-    </div>
-    <div class="stat">
-      <small>Status API</small>
-      <strong id="apiStatus" style="font-size:15px">Checking</strong>
-    </div>
-  </div>
+    <h2 id="adminOverviewTitle" class="overview-title">Hari ini</h2>
+<div class="mxScope">
+  <label for="mxTodayTests">Skop bayaran hari ini</label>
+  <select id="mxTodayTests"><option value="all">Semua akaun termasuk ujian</option><option value="exclude">Tanpa akaun ujian</option><option value="only">Akaun ujian sahaja</option></select>
+  <small>Tugasan dan stok meliputi seluruh kedai.</small>
+</div>
+<div class="mxDaily">
+  <button type="button" id="mxReport"><small>Bayaran diluluskan hari ini</small><strong id="mxSales">…</strong></button>
+  <button type="button" id="mxPack"><small>Perlu dibungkus</small><strong id="mxPacking">…</strong></button>
+  <button type="button" id="mxCases"><small>Semakan khas bank</small><strong id="mxCasesCount">…</strong></button>
+  <button type="button" id="mxStocks"><small>Stok rendah · ≤ 5</small><strong id="mxLow">…</strong></button>
+</div>
+<div id="mxPriceFlag" hidden></div>
+<p id="mxDailyMessage" role="status"></p>
+<small id="mxUpdatedAt" class="muted"></small>
 
   <section class="action-queue" id="adminActionSummary" aria-labelledby="adminActionHeading">
     <h2 id="adminActionHeading">Perlu tindakan</h2>
@@ -375,6 +405,31 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
       <button type="button" data-panel="physicalStorePanel" data-filter="storeOrderFilter" data-value="payment_review">Semak resit barang <strong id="todoStoreReceipts">…</strong></button>
     </div>
   </section>
+
+<div class="mxWork">
+  <section><h2>Pesanan untuk diurus</h2>
+    <div id="mxTasks"></div>
+    <button type="button" class="btn btn-secondary btn-small" id="mxAllOrders">Semua pesanan barang</button>
+  </section>
+  <section><h2>Stok hampir habis</h2>
+    <div id="mxStockList"></div>
+    <button type="button" class="btn btn-secondary btn-small" id="mxAllProducts">Urus stok</button>
+  </section>
+</div>
+  <div class="stats">
+    <div class="stat">
+      <small>Fail PDF</small>
+      <strong id="totalBooks">0</strong>
+    </div>
+    <div class="stat">
+      <small>Saiz PDF</small>
+      <strong id="totalStorage">0 KB</strong>
+    </div>
+    <div class="stat">
+      <small>Status API</small>
+      <strong id="apiStatus" style="font-size:15px">Checking</strong>
+    </div>
+  </div>
 
   </section>
 
@@ -695,7 +750,8 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
   </div>
 
 <div class="panel" id="financePanel">
-  <div class="section-title"><div><h2>Pengurusan Kewangan</h2><span>Laporan D1 · MYR · waktu Malaysia</span></div></div>
+  <div class="section-title"><div><h2>Kewangan eBook</h2><span>Jualan eBook · MYR · waktu Malaysia</span></div></div>
+  <p class="muted">Hasil di sini meliputi eBook sahaja. Perbelanjaan merangkumi seluruh perniagaan. Untuk jualan barang fizikal dan caj penghantaran, buka <a href="#unifiedReportsPanel">Laporan kedai</a> dan pilih Semua produk.</p>
   <form id="financePeriods" class="actions">
     <label>Tempoh <select id="financePreset"><option value="today">Hari ini</option><option value="7">7 hari</option><option value="30">30 hari</option><option value="month" selected>Bulan ini</option><option value="last">Bulan lepas</option><option value="year">Tahun ini</option><option value="custom">Tarikh pilihan</option></select></label>
     <label>Dari <input id="financeFrom" type="date" required></label><label>Hingga <input id="financeTo" type="date" required></label><button class="btn" type="submit">Muat laporan</button>
@@ -737,7 +793,68 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
   <div class="panel" id="systemPanel">
     <div class="section-title"><div><h2>Status Sistem & Diagnostik</h2><span>Pemeriksaan konfigurasi asas sahaja. Nilai rahsia tidak dipaparkan.</span></div><button id="refreshSystemButton" class="btn btn-secondary btn-small" type="button">↻ Periksa</button></div>
     <div id="systemStatus" class="status"></div>
-    <div id="systemHealthList" class="health-list"><div class="empty">Menunggu pemeriksaan sistem...</div></div>
+    <details class="store-section" id="mxBrand">
+ <summary><strong>Sepanduk halaman utama</strong></summary>
+ <form id="mxBannerForm">
+  <label>Tajuk <input type="text" id="mxBannerTitle" maxlength="68"></label>
+  <label>Penerangan <textarea id="mxBannerSubtitle" maxlength="150" rows="3"></textarea></label>
+  <p class="muted">Kosongkan medan dan simpan untuk menggunakan teks asal.</p>
+  <div class="actions"><button type="submit" id="mxBannerUpdate" class="btn btn-small" disabled>Simpan sepanduk</button>
+  <button type="button" id="mxBannerRefresh" class="btn btn-small btn-secondary">Muat semula</button></div>
+  <div role="status" id="mxBannerMsg" class="status"></div>
+ </form>
+</details>
+<p class="muted" id="mxMailStatus"></p>
+<div id="systemHealthList" class="health-list"><div class="empty">Menunggu pemeriksaan sistem...</div></div>
+    <details class="store-section" id="paymentQrAdmin">
+      <summary><strong>QR pembayaran dan penerima</strong></summary>
+      <p id="qrActive" class="muted"></p>
+      <img id="qrCurrentImage" alt="QR semasa" style="width:min(100%,180px);height:auto" hidden>
+      <form id="qrSettingsForm" autocomplete="off">
+        <fieldset id="qrFields" style="min-width:0;border:0;padding:0" disabled>
+          <div class="field"><label for="qrName">Nama penerima seperti dalam aplikasi bank</label><input id="qrName" type="text" minlength="2" maxlength="120" required></div>
+          <label for="qrFile">QR baharu · JPEG atau PNG sehingga 512 KiB</label>
+          <input id="qrFile" type="file" accept="image/jpeg,image/png" required>
+          <img id="qrProposedImage" alt="Pratonton QR baharu" style="width:min(100%,250px);height:auto" hidden>
+          <div class="field"><label for="qrConfirm"><input type="checkbox" id="qrConfirm" required> Saya sudah mengimbas QR baharu dan menyemak nama penerima di aplikasi bank.</label></div>
+          <div class="field"><label for="qrOwnerToken">Masukkan semula token admin untuk mengesahkan</label><input id="qrOwnerToken" type="password" autocomplete="off" required></div>
+          <button id="qrPublish" class="btn btn-small" type="submit" disabled>Terbitkan QR baharu</button>
+        </fieldset>
+      </form>
+      <button id="qrReload" class="btn btn-secondary btn-small" type="button">Muat semula tetapan</button>
+      <p id="qrStatus" class="status" role="status"></p>
+    </details>
+    <details class="store-section" id="storeClockPanel">
+      <summary><strong>Tempoh tempahan dan kawasan penghantaran</strong></summary>
+      <p class="muted">Tetapkan waktu operasi harian mengikut waktu Malaysia. Gunakan 0 hingga 24 untuk operasi sepanjang hari. Jam semakan hanya dikira dalam waktu operasi. Waktu bayaran berjalan berterusan selepas caj disahkan.</p>
+      <form id="storeClockForm">
+        <fieldset id="storeClockFields" disabled>
+          <legend>Pesanan barang fizikal</legend>
+          <div class="product-form-grid">
+            <label>Jam buka (0–23)<input type="number" name="open_hour" min="0" max="23" step="1" required inputmode="numeric"></label>
+            <label>Jam tutup (1–24)<input type="number" name="close_hour" min="1" max="24" step="1" required inputmode="numeric"></label>
+            <label>Semakan caj pos (jam)<input type="number" name="reservation_hours" min="1" max="24" step="1" required inputmode="numeric"></label>
+            <label>Bayaran atau hantar semula resit (minit)<input type="number" name="payment_minutes" min="5" max="1440" step="1" required inputmode="numeric"></label>
+          </div>
+          <p>Had setiap akaun termasuk pesanan yang menunggu caj, bayaran atau semakan resit. Perubahan hanya terpakai apabila pelanggan membuat pesanan baharu.</p>
+          <div class="product-form-grid">
+            <label>Pesanan terbuka maksimum<input type="number" required name="max_open_orders" min="1" max="100" step="1" inputmode="numeric"></label>
+            <label>Unit ditempah maksimum bagi setiap SKU<input type="number" required name="max_reserved_units" min="1" max="9900" step="1" inputmode="numeric"></label>
+          </div>
+          <p>Terima pesanan baharu untuk</p>
+          <div class="actions">
+            <label><input name="regions" type="checkbox" value="peninsular"> Semenanjung</label>
+            <label><input name="regions" type="checkbox" value="sabah"> Sabah</label>
+            <label><input name="regions" type="checkbox" value="sarawak"> Sarawak</label>
+            <label><input name="regions" type="checkbox" value="labuan"> Labuan</label>
+          </div>
+          <p class="muted">Caj pos masih ditentukan oleh admin bagi setiap pesanan. Perubahan tetapan ini tidak mengubah tarikh luput yang sedang berjalan.</p>
+          <button class="btn btn-small" type="submit">Simpan tetapan tempahan</button>
+        </fieldset>
+        <button id="storeClockReload" class="btn btn-secondary btn-small" type="button">Muat semula tetapan</button>
+        <div id="storeClockStatus" class="status" role="status"></div>
+      </form>
+    </details>
     <details class="store-section" id="backblazePanel" open>
       <summary><strong>Sambungan Backblaze B2</strong></summary>
       <p class="muted">Semak akses baca ke bucket B2. Muat naik kedai menggunakan Cloudflare R2.</p>
@@ -768,7 +885,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
           <div><label for="editCustomerState">Negeri</label><input class="management-field" id="editCustomerState" maxlength="80"></div>
           <div><label for="editCustomerCountry">Negara</label><input class="management-field" id="editCustomerCountry" maxlength="80" value="Malaysia"></div>
         </div>
-        <p class="muted">Alamat e-mel dan kata laluan tidak boleh diubah dari skrin ini. Perubahan oleh admin disimpan terus; perubahan yang dibuat pelanggan sendiri tetap memerlukan kelulusan admin.</p>
+        <p class="muted">Alamat e-mel dan kata laluan kekal. Nombor telefon sahaja memadai bagi pembeli eBook. Kosongkan telefon dan semua medan alamat untuk memadam maklumat hubungan pada profil. Alamat pesanan lama kekal.</p>
         <div id="customerEditStatus" class="status"></div>
         <button class="btn" id="saveCustomerEditButton" type="submit">Simpan Perubahan</button>
       </form>
@@ -815,7 +932,9 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
       <label for="unifiedReportsFrom">Dari<input id="unifiedReportsFrom" type="date" required></label>
       <label for="unifiedReportsTo">Hingga<input id="unifiedReportsTo" type="date" required></label>
       <label for="unifiedReportsType">Jenis produk<select id="unifiedReportsType"><option value="all">Semua produk</option><option value="ebook">eBook</option><option value="physical">Barang fizikal</option></select></label>
+      <label for="unifiedReportsTests">Skop akaun<select id="unifiedReportsTests"><option value="all">Semua akaun termasuk ujian</option><option value="exclude">Tanpa akaun ujian</option><option value="only">Akaun ujian sahaja</option></select></label>
       <label for="unifiedReportsKind">Laporan<select id="unifiedReportsKind"><option value="daily">Jualan harian</option><option value="monthly">Jualan bulanan</option><option value="products">Jualan produk</option><option value="transactions">Transaksi pembayaran</option><option value="ledger">Bayaran balik &amp; belanja</option></select></label>
+      <button type="button" id="unifiedReportsMonth" class="btn btn-secondary btn-small">Bulan ini</button>
       <button id="unifiedReportsLoad" class="btn btn-small" type="submit">Muat laporan</button>
     </form>
     <div id="unifiedReportsStatus" class="status" role="status" aria-live="polite"></div>
@@ -829,11 +948,29 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
   <!-- Physical goods remain separate from the existing eBook and finance workflows. -->
   <section id="physicalStorePanel" class="panel" aria-labelledby="physicalStoreHeading">
     <div class="section-title"><div><h2 id="physicalStoreHeading">Barang &amp; Penghantaran</h2><span>Katalog fizikal, stok, resit dan penghantaran</span></div><button id="storeRefresh" type="button" class="btn btn-secondary btn-small">Muat semula barang</button></div>
-    <p class="muted">Pesanan dan hasil barang fizikal dipaparkan berasingan daripada eBook dan modul kewangan sedia ada.</p>
+    <p class="muted">Paparan ini hanya meliputi barang fizikal. Laporan kedai menggabungkan jualan barang, caj penghantaran dan eBook.</p>
     <div id="storeSetupStatus" class="status" role="status" aria-live="polite"></div>
     <h3 class="store-subheading">Ringkasan jualan fizikal</h3>
     <div id="storeSummary" class="analytics-grid" aria-label="Ringkasan jualan barang fizikal"></div>
     <div id="storeSummaryStatus" class="status" role="status"></div>
+    <details class="store-section" id="paymentCasesPanel">
+      <summary><strong>Semakan bayaran khas</strong></summary>
+      <p class="muted">Laporan pelanggan yang sudah membayar tetapi gagal memuat naik resit. Semak wang masuk, status pesanan dan baki stok. Menutup laporan tidak mengesahkan bayaran atau membuka semula pesanan.</p>
+      <div class="actions">
+        <select id="paymentCaseFilter" class="payment-filter" aria-label="Tapis laporan bayaran">
+          <option value="active">Perlu semakan</option><option value="resolved">Ditutup</option>
+        </select>
+        <button id="paymentCaseReload" type="button" class="btn btn-secondary btn-small">Muat semula laporan</button>
+      </div>
+      <div id="paymentCaseMessage" class="status" role="status"></div>
+      <div id="paymentCaseList" style="overflow-wrap:anywhere"></div>
+      <div class="actions">
+        <button type="button" id="paymentCasePrev" class="btn btn-secondary btn-small" disabled>Sebelum</button>
+        <span id="paymentCasePage"></span>
+        <button type="button" id="paymentCaseNext" class="btn btn-secondary btn-small" disabled>Seterusnya</button>
+      </div>
+    </details>
+
     <details class="store-section" open><summary><h3>Katalog &amp; inventori fizikal</h3></summary>
       <div class="section-title"><p class="muted">Stok keseluruhan termasuk unit yang ditempah. Stok tersedia = keseluruhan − ditempah. Arkibkan produk untuk menyimpan sejarahnya.</p><button id="storeNewProduct" type="button" class="btn btn-small" disabled>Tambah barang</button></div>
       <form id="storeProductSearchForm" class="actions"><label for="storeProductSearch">Cari nama atau SKU<input id="storeProductSearch" type="search" maxlength="200" placeholder="Cari barang…"></label><button type="submit" class="btn btn-secondary btn-small">Cari barang</button></form>
@@ -845,7 +982,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
       <p class="muted">Caj pesanan baharu disahkan dalam butiran setiap pesanan.</p>
       <ul id="storeLegacyRateList"></ul><div id="storeShippingStatus" class="status" role="status"></div>
     </details>
-    <section class="store-section" aria-labelledby="storeAuditHeading"><h3 id="storeAuditHeading">Jejak Audit Kedai</h3><p class="muted">Perubahan barang, gambar dan caj penghantaran. Rekod pesanan berada dalam butiran pesanan.</p><div class="actions"><label for="storeAuditFilter">Jenis peristiwa</label><select id="storeAuditFilter"><option value="all">Semua</option><option value="product_created">Barang dicipta</option><option value="product_updated">Barang dikemas kini</option><option value="product_image_updated">Gambar diganti</option><option value="shipping_updated">Caj penghantaran</option></select><button id="storeAuditRefresh" type="button" class="btn btn-secondary btn-small">Muat audit kedai</button></div><div id="storeAuditStatus" class="status" role="status"></div><ul id="storeAuditRows" class="store-history-list"></ul><div class="actions"><button id="storeAuditPrev" type="button" class="btn btn-secondary btn-small" disabled>Sebelum</button><span id="storeAuditPage">Halaman 1</span><button id="storeAuditNext" type="button" class="btn btn-secondary btn-small" disabled>Seterusnya</button></div></section>
+    <section class="store-section" aria-labelledby="storeAuditHeading"><h3 id="storeAuditHeading">Jejak Audit Kedai</h3><p class="muted">Perubahan barang, gambar dan caj penghantaran. Rekod pesanan berada dalam butiran pesanan.</p><div class="actions"><label for="storeAuditFilter">Jenis peristiwa</label><select id="storeAuditFilter"><option value="all">Semua</option><option value="product_created">Barang dicipta</option><option value="product_updated">Barang dikemas kini</option><option value="product_image_updated">Gambar diganti</option><option value="shipping_updated">Caj penghantaran</option><option value="checkout_clock_updated">Tempoh dan kawasan</option></select><button id="storeAuditRefresh" type="button" class="btn btn-secondary btn-small">Muat audit kedai</button></div><div id="storeAuditStatus" class="status" role="status"></div><ul id="storeAuditRows" class="store-history-list"></ul><div class="actions"><button id="storeAuditPrev" type="button" class="btn btn-secondary btn-small" disabled>Sebelum</button><span id="storeAuditPage">Halaman 1</span><button id="storeAuditNext" type="button" class="btn btn-secondary btn-small" disabled>Seterusnya</button></div></section>
     <section class="store-section" aria-labelledby="storeOrdersHeading"><div class="section-title"><h3 id="storeOrdersHeading">Pesanan barang fizikal</h3><div class="actions"><label for="storeOrderFilter" class="store-sr-only">Status pesanan</label><select id="storeOrderFilter" class="payment-filter"><option value="all">Semua status</option><option value="pending_shipping_confirmation">Menunggu pengesahan penghantaran</option><option value="awaiting_payment">Menunggu bayaran</option><option value="payment_review">Semakan resit</option><option value="processing">Sedang diproses</option><option value="shipped">Telah dihantar</option><option value="completed">Selesai</option><option value="cancelled">Dibatalkan</option><option value="expired">Tamat tempoh</option></select><button id="storeRefreshOrders" class="btn btn-secondary btn-small" type="button">Muat semula pesanan</button></div></div>
       <div id="storeOrdersStatus" class="status" role="status"></div><div class="table-wrap"><table><thead><tr><th>Rujukan / Tarikh</th><th>Pelanggan</th><th>Status</th><th>Jumlah</th><th>Tindakan</th></tr></thead><tbody id="storeOrders"></tbody></table></div>
       <div class="actions store-pager"><button id="storeOrderPrev" class="btn btn-secondary btn-small" type="button" disabled>Sebelum</button><span id="storeOrderPage">Halaman 1</span><button id="storeOrderNext" class="btn btn-secondary btn-small" type="button" disabled>Seterusnya</button></div>
@@ -856,10 +993,26 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
       <form id="storeProductForm"><fieldset id="storeProductFields"><legend class="store-sr-only">Maklumat barang</legend><div class="product-form-grid">
         <div><label for="storeProductName">Nama</label><input id="storeProductName" type="text" maxlength="160" required></div><div><label for="storeProductSku">SKU</label><input id="storeProductSku" type="text" maxlength="64" required></div>
         <div class="full"><label for="storeProductDescription">Penerangan</label><textarea id="storeProductDescription" maxlength="8000"></textarea></div>
-        <div><label for="storeProductPrice">Harga (sen MYR; RM1.00 = 100)</label><input id="storeProductPrice" type="number" min="0" max="999999999" step="1" required inputmode="numeric"></div><div><label for="storeProductStock">Stok keseluruhan (termasuk ditempah)</label><input id="storeProductStock" type="number" min="0" max="1000000000" step="1" required inputmode="numeric"></div>
+        <div><label for="storeProductPrice">Harga (RM)</label><input id="storeProductPrice" type="number" min="0.01" max="9999999.99" step="0.01" placeholder="33.00" required inputmode="decimal"><small id="storePricePreview" aria-live="polite"></small></div><div><label for="storeProductStock">Stok keseluruhan (termasuk ditempah)</label><input id="storeProductStock" type="number" min="0" max="999999999" step="1" required inputmode="numeric"></div>
         <div><label for="storeProductState">Status katalog</label><select id="storeProductState"><option value="draft">Draf</option><option value="coming_soon">Akan Datang</option><option value="active">Aktif</option><option value="closed">Jualan ditutup</option><option value="archived">Arkib</option></select></div><div><label>Inventori / versi semasa</label><p id="storeProductInventory" class="muted"></p></div>
+        <div class="full" id="storeOptionFields">
+          <label for="storeCategory">Kategori barang</label>
+          <input type="text" id="storeCategory" maxlength="60" list="storeCategoryChoices" placeholder="Pilih atau taip kategori baharu"><datalist id="storeCategoryChoices"></datalist>
+          <details id="storeVariantFields" class="store-section"><summary>Variasi produk</summary>
+            <p class="muted">Setiap variasi mempunyai SKU, harga, gambar dan stok sendiri. Gunakan kod kumpulan yang sama supaya pelanggan boleh bertukar variasi di halaman barang.</p>
+            <div class="product-form-grid">
+              <div><label for="storeVariantGroup">Kod kumpulan</label><input id="storeVariantGroup" type="text" maxlength="60" placeholder="Contoh NEEM"></div>
+              <div><label for="storeVariantLabel">Nama variasi</label><input id="storeVariantLabel" type="text" maxlength="60" placeholder="Contoh 4 liter"></div>
+            </div>
+            <button id="storeNewVariant" class="btn btn-secondary btn-small" type="button" hidden>Tambah variasi dalam kumpulan ini</button>
+          </details>
+        </div>
       </div><button id="storeSaveProduct" type="submit" class="btn">Simpan barang</button></fieldset></form><div id="storeProductEditStatus" class="status" role="status"></div>
-      <form id="storeImageForm" class="store-section"><fieldset id="storeImageFields"><legend>Gambar barang</legend><p id="storeImageInfo" class="muted">Pilih gambar sebelum menyimpan barang.</p><label for="storeProductImage">JPEG atau PNG, maksimum 2 MiB</label><input id="storeProductImage" type="file" accept="image/jpeg,image/png"><p id="storeImageName" class="muted" aria-live="polite"></p><div id="storeImagePreview" class="admin-product-image-preview"></div><button id="storeSaveImage" class="btn btn-secondary" type="submit" disabled>Simpan barang &amp; muat naik gambar</button></fieldset></form><div id="storeImageStatus" class="status" role="status"></div>
+      <form id="storeImageForm" class="store-section"><fieldset id="storeImageFields"><legend>Gambar barang</legend>
+        <div id="storeGalleryTools" hidden><label for="storeImageSlot">Galeri gambar</label>
+          <select id="storeImageSlot" class="payment-filter"><option value="1">1 · Gambar utama</option></select>
+          <button id="storeRemoveImage" type="button" class="btn btn-danger btn-small" hidden>Padam gambar ini</button>
+        </div><p id="storeImageInfo" class="muted">Pilih gambar sebelum menyimpan barang.</p><label for="storeProductImage">JPEG atau PNG, maksimum 2 MiB</label><input id="storeProductImage" type="file" accept="image/jpeg,image/png"><p id="storeImageName" class="muted" aria-live="polite"></p><div id="storeImagePreview" class="admin-product-image-preview"></div><button id="storeSaveImage" class="btn btn-secondary" type="submit" disabled>Simpan barang &amp; muat naik gambar</button></fieldset></form><div id="storeImageStatus" class="status" role="status"></div>
     </div>
   </div>
   <div id="storeOrderModal" class="management-modal" role="dialog" aria-modal="true" aria-labelledby="storeOrderTitle"><div class="management-card">
@@ -1029,6 +1182,7 @@ function formatDate(timestamp) {
   const date = new Date(/^\d+$/.test(raw) ? Number(raw) : raw);
   if (Number.isNaN(date.getTime())) return "-";
   return date.toLocaleString("ms-MY", {
+    timeZone:"Asia/Kuala_Lumpur",
     day:"2-digit",
     month:"short",
     year:"numeric",
@@ -1127,10 +1281,13 @@ function startAdminNotificationPolling() {
 }
 
 function logout() {
+  window.mxResetToday?.();
+  window.mxResetPaymentAdmin?.();
   for (const kind of ["Books", "Receipts"]) {
     $("b2" + kind + "Button").disabled = false;
     hideStatus($("b2" + kind + "Status"));
   }
+  window.resetStoreClock?.();
   window.resetTestAccountCleanup?.();
   resetPublishForm();
   hideStatus($("publishStatus"));
@@ -1145,6 +1302,7 @@ function logout() {
   accountLoadId++;
   $("loginButton").disabled = false;
   $("loginButton").textContent = "Login Dashboard";
+  window.mxCloseOrderDocument?.();
   closeCustomerOrders();
   closeCustomerEdit();
   closeProductEdit();
@@ -1828,7 +1986,6 @@ const profileQueue=makeAdminPager("profileQueue",loadProfileChangeRequests);
 const customerHistoryPager=makeAdminPager("customerOrdersPager",()=>{if(activeCustomerOrders)viewCustomerOrders(activeCustomerOrders,null,true);});
 let profileQueueRequest=0;
 async function loadAccounts() {
-  setQueueCount("todoAccounts", null, "…");
   accountQueue.draw(false,true);
   const context=adminRequestContext(),requestId=++accountLoadId;
   const button = $("refreshAccountsButton");
@@ -1842,7 +1999,6 @@ async function loadAccounts() {
     if (!current()) return;
     const summary = data.summary || {};
     $("pendingAccountCount").textContent = Number(summary.pending_count || 0);
-    setQueueCount("todoAccounts", summary.pending_count);
     $("activeAccountCount").textContent = Number(summary.active_count || 0);
     $("totalAccountCount").textContent = Number(summary.total_count || 0);
     accountQueue.draw(Boolean(data.more));
@@ -1850,7 +2006,6 @@ async function loadAccounts() {
   } catch (error) { if (ignoreStaleAdminError(error)) return;
     if (!current()) return;
     accountQueue.draw(false);
-    setQueueCount("todoAccounts", null);
     $("accountList").innerHTML = '<tr><td colspan="5" class="empty">Gagal memuatkan pendaftaran akaun.</td></tr>';
     showStatus($("accountStatus"), error.message, "error");
   } finally {
@@ -2033,14 +2188,20 @@ $("customerEditForm").addEventListener("submit", async event => {
   event.preventDefault();
   const actionContext = adminRequestContext();
   const button = $("saveCustomerEditButton");
+  const original=editingCustomer;
+  if (!original || button.disabled) return;
+  const hadContact=[original.phone,original.address_line1,original.address_line2,original.postcode,original.city,original.state].some(Boolean);
+  const blank=["Phone","Address1","Address2","Postcode","City","State"].every(key=>!$("editCustomer"+key).value.trim());
+  const clearContact=hadContact && blank;
+  if(clearContact && !confirm("Kosongkan telefon dan alamat pada profil pelanggan ini? Alamat pesanan lama kekal.")) return;
   button.disabled = true;
   button.textContent = "Menyimpan...";
   try {
-    await apiRequest("/api/admin/customers/update", {
+    const result=await apiRequest("/api/admin/customers/update", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        account_id: $("editCustomerId").value,
+        account_id: $("editCustomerId").value, clear_contact:clearContact,
         name: $("editCustomerName").value.trim(),
         phone: $("editCustomerPhone").value.trim(),
         address_line1: $("editCustomerAddress1").value.trim(),
@@ -2051,12 +2212,14 @@ $("customerEditForm").addEventListener("submit", async event => {
         country: $("editCustomerCountry").value.trim()
       })
     });
+    if (editingCustomer!==original || !adminRequestIsCurrent(actionContext)) return;
+    if(!result.verified) throw new Error("Perubahan belum dapat disahkan. Muat semula dan semak profil pelanggan.");
     closeCustomerEdit();
     await Promise.all([loadCustomers(), loadAccounts()]);
     if (!adminRequestIsCurrent(actionContext)) return;
     showStatus($("customerStatus"), "Maklumat pelanggan berjaya dikemas kini.", "success");
   } catch (error) { if (ignoreStaleAdminError(error)) return;
-    showStatus($("customerEditStatus"), error.message, "error");
+    if (editingCustomer===original && adminRequestIsCurrent(actionContext)) showStatus($("customerEditStatus"), error.message, "error");
   } finally {
     button.disabled = false;
     button.textContent = "Simpan Perubahan";
@@ -2111,6 +2274,117 @@ async function viewCustomerOrders(customer, button, paging=false) {
   }
 }
 
+// The isolated frame prints only the requested document, even above another open dialog.
+(() => {
+  const admin = true;
+  const token = () => adminToken;
+  const titles = {invoice:"Invois",receipt:"Resit jualan",packing:"Slip pembungkusan",label:"Label alamat"};
+  let preview = null;
+  function button(label, action) {
+    const node = document.createElement("button");
+    node.type="button"; node.className="btn btn-small " + (admin ? "btn-secondary" : "btn-outline");
+    node.textContent=label;
+    node.addEventListener("click",action);
+    return node;
+  }
+  function controls() {
+    const node=document.createElement("div");
+    node.className="mx-doc-actions";
+    node.style.cssText="display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0";
+    return node;
+  }
+  window.mxDocumentButtons = (root,source,id) => {
+    if (!id) return;
+    const row=controls();
+    for (const kind of admin && source==="physical" ? ["invoice","receipt","packing","label"] : ["invoice","receipt"]) {
+      row.append(button(titles[kind],()=>openDocument(source,id,kind)));
+    }
+    root.append(row);
+  };
+  window.mxCloseOrderDocument = () => preview?.close();
+  async function openDocument(source,id,kind) {
+    const session=token();
+    if (!session || preview) return;
+    const dialog=document.createElement("dialog"), toolbar=controls(), status=document.createElement("p");
+    dialog.id="mxDocumentPreview";
+    dialog.setAttribute("aria-label",titles[kind]);
+    dialog.style.cssText="width:min(830px,96vw);max-width:96vw;height:90vh;height:90dvh;max-height:94vh;max-height:94dvh;background:#111720;border:1px solid #9b804c;border-radius:14px;color:#fff;margin:auto;padding:12px;box-sizing:border-box;box-shadow:0 20px 80px #0009";
+    toolbar.style.margin="0 0 10px";
+    const frame=document.createElement("iframe");
+    frame.title=titles[kind];
+    frame.setAttribute("sandbox","allow-same-origin allow-modals");
+    frame.style.cssText="width:100%;flex:1;min-height:0;border:none;background:#fff;border-radius:6px";
+    const print=button("Cetak / Simpan PDF",()=>{
+      if (preview!==dialog || token()!==session) { dialog.close(); return; }
+      try { frame.contentWindow.focus(); frame.contentWindow.print(); }
+      catch { status.textContent="Gunakan pelayar yang menyokong cetakan PDF."; status.hidden=false; }
+    });
+    print.disabled=true;
+    toolbar.append(print,button("Tutup",()=>dialog.close()));
+    status.setAttribute("role","status");
+    status.textContent="Menyediakan dokumen…";
+    dialog.append(toolbar,status);
+    preview=dialog;
+    const controller=new AbortController();
+    const cleanup=()=>{
+      controller.abort();
+      dialog.remove();
+      if (preview===dialog) preview=null;
+    };
+    dialog.addEventListener("keydown",event=>event.stopPropagation());
+    dialog.addEventListener("close",cleanup,{once:true});
+    dialog.addEventListener("cancel",()=>controller.abort(),{once:true});
+    document.body.append(dialog);
+    dialog.showModal();
+    dialog.style.display="flex"; dialog.style.flexDirection="column";
+    try {
+      const result=await apiRequest("/api/admin/documents?"+new URLSearchParams({source,id,kind}),{signal:controller.signal});
+      if (!dialog.open || session!==token()) {cleanup();return;}
+      if (result.kind!==kind || typeof result.html!=="string") throw new Error();
+      frame.addEventListener("load",()=>{
+        if (!dialog.open || session!==token()) {cleanup();return;}
+        print.disabled=false; status.hidden=true;
+      },{once:true});
+      frame.srcdoc=result.html;
+      dialog.append(frame);
+    } catch (error) {
+      if (!dialog.open || session!==token()) {cleanup();return;}
+      status.textContent="Dokumen belum dapat disediakan. Semak status bayaran atau cuba lagi.";
+    }
+  }
+  window.mxTrackingLinks = (root,order) => {
+    const code=String(order.tracking_number||"").trim();
+    if (!code) return;
+    const row=controls(), courier=String(order.courier||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+    const copy=button("Salin nombor",async()=>{
+      try {await navigator.clipboard.writeText(code);copy.textContent="Disalin";}
+      catch {
+        const value=document.createElement("input");
+        value.readOnly=true; value.value=code; value.setAttribute("aria-label","Salin nombor penjejakan ini");
+        copy.replaceWith(value); value.focus(); value.select();
+      }
+    });
+    row.append(copy);
+    const id=encodeURIComponent(code);
+    const sites = [
+      [["posmalaysia","poslaju","pos"],"https://tracking.pos.com.my/tracking/"+id],
+      [["jt","jnt","jtexpress","jntexpress","jtexpressmalaysia"],"https://www.jtexpress.my/tracking/"+id],
+      [["dhl","dhlexpress","dhlecommerce"],"https://www.dhl.com/my-en/home/tracking.html?tracking-id="+id],
+      [["ninjavan","ninjavanmalaysia"],"https://www.ninjavan.co/en-my/tracking?id="+id],
+      [["gdex","gdexpress"],"https://gdexpress.com/tracking/"],
+      [["citylink","citylinkexpress"],"https://www.citylinkexpress.com/track-your-shipment/"]
+    ];
+    const site=sites.find(([aliases])=>aliases.includes(courier));
+    if (site && /^[a-zA-Z0-9 _-]{2,100}$/.test(code)) {
+      const link=document.createElement("a");
+      link.className=copy.className; link.href=site[1]; link.target="_blank"; link.rel="noopener noreferrer";
+      link.textContent="Jejak bungkusan";
+      row.append(link);
+    }
+    root.append(row);
+  };
+})();
+
 function renderCustomerOrders(purchases) {
   const container = $("customerOrdersList");
   container.replaceChildren();
@@ -2135,6 +2409,9 @@ function renderCustomerOrders(purchases) {
     const date = document.createElement("p");
     date.textContent = "Tarikh: " + formatDate(purchase.created_at);
     card.append(title, order, amount, status, date);
+    if (purchase.payment_status==="paid" && purchase.payment_provider==="manual_qr" && (!purchase.root_id || purchase.id===purchase.root_id)) {
+      window.mxDocumentButtons(card,"ebook",purchase.root_id || purchase.id);
+    }
     if (purchase.submission_id) {
       const receiptButton = document.createElement("button");
       receiptButton.className = "btn btn-secondary btn-small";
@@ -2283,6 +2560,12 @@ function renderNotifications(notifications) {
         await apiRequest("/api/admin/notifications/read",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({notification_id:item.id})});
         if(!adminRequestIsCurrent(actionContext))return;
         const target=notificationTarget(item.notification_type);
+        if(item.notification_type==="store_payment_case"){
+          openAdminModule("physicalStorePanel");
+          window.mxOpenPaymentCases();
+          await loadNotifications({silent:true});
+          return;
+        }
         if(String(item.notification_type).startsWith("store_")) {
           if(item.entity_type==="store_order"&&item.entity_id&&typeof window.physicalAdminOpenOrder==="function")await window.physicalAdminOpenOrder(item.entity_id);
         } else if(item.notification_type==="customer_registered") {$("accountFilter").value="pending";await loadAccounts();}
@@ -2343,7 +2626,7 @@ const financeColumns={
   entries:[["entry_day","Tarikh"],["kind","Jenis"],["category","Kategori"],["description","Penerangan"],["amount_minor","Jumlah"],["purchase_id","ID pesanan"],["evidence_ref","Rujukan bukti"],["notes","Catatan"],["created_by","Sesi admin"],["voided","Dibatalkan"]]
 };
 financeColumns.monthly=[...financeColumns.daily.map(([k,v])=>[k,k==="period"?"Bulan":v]),["top_product","Produk terlaris"]];
-const financeLabels={paid_minor:"Pendapatan dibayar",orders_created:"Pesanan dibuat",ordered_minor:"Nilai semua pesanan",paid_orders:"Pesanan dibayar",
+const financeLabels={paid_minor:"Bayaran eBook diluluskan",orders_created:"Pesanan dibuat",ordered_minor:"Nilai semua pesanan",paid_orders:"Pesanan dibayar",
   pending_orders:"Pesanan menunggu semakan",pending_minor:"Nilai menunggu semakan",rejected_orders:"Pesanan dengan resit ditolak",rejected_minor:"Nilai resit ditolak",
   new_customers:"Pelanggan baharu",registered:"Pelanggan berdaftar",active_customers:"Akaun aktif",active_products:"eBook aktif",units:"Unit eBook terjual",
   average_minor:"Purata pesanan dibayar",refunds_minor:"Bayaran balik direkod",net_minor:"Hasil selepas bayaran balik",expenses_minor:"Belanja direkod",operating_minor:"Hasil operasi selepas belanja"};
@@ -2831,6 +3114,10 @@ function renderPayments(payments) {
       actions.textContent = "-";
     }
 
+    if (payment.payment_status==="paid") {
+      actions.replaceChildren();
+      window.mxDocumentButtons(actions,"ebook",payment.purchase_id);
+    }
     actionCell.appendChild(actions);
     row.append(orderCell, customerCell, productCell, amountCell, statusCell, receiptCell, actionCell);
     tbody.appendChild(row);
@@ -2840,7 +3127,6 @@ function renderPayments(payments) {
 let paymentPage=1, paymentMore=false, paymentLoadId=0;
 async function loadPayments(page=1) {
   if (!adminToken) return;
-  setQueueCount("todoEbookReceipts", null, "…");
   if (!Number.isInteger(page) || page<1) page=1;
   const requestId=++paymentLoadId,session=adminToken;
   const button = $("refreshPaymentsButton");
@@ -2861,14 +3147,12 @@ async function loadPayments(page=1) {
     $("paymentPage").textContent="Halaman "+paymentPage;
     const summary = data.summary || {};
     $("pendingPaymentCount").textContent = Number(summary.pending_count || 0);
-    setQueueCount("todoEbookReceipts", summary.pending_count);
     $("approvedPaymentCount").textContent = Number(summary.approved_count || 0);
     $("rejectedPaymentCount").textContent = Number(summary.rejected_count || 0);
     renderPayments(payments);
   } catch (error) { if (ignoreStaleAdminError(error)) return;
     if (requestId!==paymentLoadId || adminToken!==session) return;
     tbody.innerHTML = '<tr><td colspan="7" class="empty">Gagal memuatkan pembayaran.</td></tr>';
-    setQueueCount("todoEbookReceipts", null);
     showStatus($("paymentStatus"), error.message, "error");
   } finally {
     if (requestId===paymentLoadId && adminToken===session) {
@@ -3169,12 +3453,13 @@ window.addEventListener("hashchange", () => {
 const now = new Date();
 
 $("date").textContent = new Intl.DateTimeFormat("ms-MY", {
+  timeZone:"Asia/Kuala_Lumpur",
   day:"numeric",
   month:"long",
   year:"numeric"
 }).format(now);
 
-$("year").textContent = now.getFullYear();
+$("year").textContent = new Date(now.getTime()+8*3600000).getUTCFullYear();
 
 // RESTORE SESSION FOR CURRENT TAB
 const retrySessionButton = document.createElement("button");
@@ -3229,7 +3514,8 @@ if (adminToken) restoreAdminSession(); else showLogin();
     const tbody=el('storeProducts');tbody.replaceChildren();
     if(!state.products.length){renderEmpty(tbody,state.ready?'Belum ada barang fizikal. Tambah barang dengan harga dan stok sebenar.':'Katalog belum tersedia.',8);return;}
     for(const product of state.products){
-      const row=document.createElement('tr'),name=document.createElement('td');name.append(text('div',product.name,'file-title'),text('div',product.sku,'muted'));if(product.has_image)name.append(text('div','Imej tersedia','muted'));row.append(name);
+      const row=document.createElement('tr'),name=document.createElement('td');name.append(text('div',product.name,'file-title'),text('div',product.sku,'muted'));if(product.category||product.variant_label)name.append(text('div',[product.category,product.variant_label].filter(Boolean).join(' · '),'muted'));
+      if(product.has_image)name.append(text('div',(1+(product.gallery_slots||[]).length)+' gambar','muted'));row.append(name);
       for(const value of [money(product.price_minor),productStatuses[product.status]||product.status,product.stock_quantity,product.stock_reserved,product.stock_available == null ? Number(product.stock_quantity)-Number(product.stock_reserved) : product.stock_available,product.version])row.append(text('td',value));
       const action=document.createElement('td');const edit=button('Edit / arkib',()=>openProduct(product,edit));edit.disabled=!state.ready;action.append(edit);row.append(action);tbody.append(row);
     }
@@ -3238,6 +3524,8 @@ if (adminToken) restoreAdminSession(); else showLogin();
   async function loadProducts() {
     if(!adminToken)return;const entry=begin('products'),page=state.productPage,q=state.productQuery;hideStatus(el('storeProductStatus'));syncProductPager(true);
     try{const data=await apiRequest('/api/admin/store/products?'+new URLSearchParams({page:String(page),limit:'20',q}),{signal:entry.controller.signal});if(!entry.current()||page!==state.productPage||q!==state.productQuery)return;
+      state.optionsReady=data.options_ready===true;
+      el('storeCategoryChoices').replaceChildren(...(data.categories||[]).map(value=>new Option(value,value)));
       state.ready=data.ready===true;state.products=state.ready&&Array.isArray(data.products)?data.products:[];state.productMore=!!data.more;state.productTotal=Number(data.total)||state.products.length;renderProducts();syncProductControls();
       if(state.ready)hideStatus(el('storeSetupStatus'));else unavailable();
     }catch(error){if(entry.current()){state.ready=false;state.products=[];state.productMore=false;renderProducts();syncProductControls();}report('storeProductStatus',error,entry);}finally{if(entry.current())syncProductPager();finish('products',entry);}
@@ -3252,6 +3540,8 @@ if (adminToken) restoreAdminSession(); else showLogin();
     const busy=!state.ready||state.productBusy,selected=!!el('storeProductImage').files[0];
     el('storeNewProduct').disabled=!state.ready;el('storeProductFields').disabled=busy;el('storeImageFields').disabled=busy;
     el('storeSaveImage').disabled=busy||!selected;
+    el('storeImageSlot').disabled=busy||selected;
+    el('storeRemoveImage').disabled=busy||selected;
     el('storeSaveProduct').textContent=state.productBusy?'Menyimpan…':selected?'Simpan barang & gambar':'Simpan barang';
     el('storeSaveImage').textContent=state.editor?'Muat naik / ganti imej':'Simpan barang & muat naik gambar';
   }
@@ -3277,10 +3567,11 @@ if (adminToken) restoreAdminSession(); else showLogin();
     catch(error){if(current())showStatus(el('storeImageStatus'),error.message,'error');}
   }
   async function showCurrentProductImage(product) {
-    if(!product?.has_image||el('storeProductImage').files.length)return;
+    const slot=currentImageSlot();
+    if(!product?.has_image||el('storeProductImage').files.length||(slot>1&&!product.gallery_slots?.includes(slot)))return;
     const entry=begin('imagePreview'),sequence=state.editorSequence,current=()=>entry.current()&&sequence===state.editorSequence&&state.editor===product&&!el('storeProductImage').files.length;
     try{
-      const response=await fetch(apiUrl('/api/admin/store/products/image?'+new URLSearchParams({product_id:product.id})),{headers:{Authorization:'Bearer '+entry.context.token},signal:entry.controller.signal,cache:'no-store',redirect:'error'});
+      const response=await fetch(apiUrl('/api/admin/store/products/image?'+new URLSearchParams({product_id:product.id,...(slot>1?{slot:String(slot)}:{})})),{headers:{Authorization:'Bearer '+entry.context.token},signal:entry.controller.signal,cache:'no-store',redirect:'error'});
       if(!current())return;
       if(response.status===401){logout();showStatus(el('loginStatus'),'Sesi admin tamat. Sila login semula.','error');return;}
       if(!response.ok){const data=await response.json().catch(()=>({}));throw new Error(data.message||'Pratonton gambar tersimpan tidak dapat dimuatkan.');}
@@ -3291,17 +3582,89 @@ if (adminToken) restoreAdminSession(); else showLogin();
     }catch(error){if(current()&&error.name!=='AbortError'&&!ignoreStaleAdminError(error))showStatus(el('storeImageStatus'),error.message+' Data barang yang telah disimpan kekal tersedia.','info');}
     finally{finish('imagePreview',entry);}
   }
+  function productPriceMinor() {
+    const value=el('storeProductPrice').value.trim();
+    const parts=/^(\d{1,7})(?:\.(\d{1,2}))?$/.exec(value);
+    const amount=parts?Number(parts[1])*100+Number((parts[2]||'').padEnd(2,'0')):0;
+    if(!amount||amount>999999999)throw new Error('Masukkan harga dalam RM dengan maksimum dua angka perpuluhan.');
+    return amount;
+  }
+  function previewPrice() {
+    try{el('storePricePreview').textContent='Harga jualan '+money(productPriceMinor());}
+    catch{el('storePricePreview').textContent='Contoh 33.00 untuk RM33.00';}
+  }
+  function currentImageSlot() {return Number(el('storeImageSlot').value)||1;}
+  function updateGallery(product) {
+    const choice=el('storeImageSlot'),slot=product?.has_image?currentImageSlot():1;
+    el('storeGalleryTools').hidden=!product?.has_image||!state.optionsReady;
+    choice.replaceChildren(new Option('1 · Gambar utama','1'));
+    const slots=product?.gallery_slots||[];
+    for(let i=2;i<=10;i++)choice.append(new Option(i+' · '+(slots.includes(i)?'Gambar disimpan':'Tambah gambar'),String(i)));
+    choice.value=String(slot);
+    el('storeRemoveImage').hidden=slot===1||!slots.includes(slot);
+  }
+  function updateImageResult(product) {
+    // Preserve any unsaved metadata when only the picture was changed.
+    state.editor=product;
+    el('storeProductImage').value='';
+    clearProductImagePreview();
+    updateGallery(product);
+    updateInventory(product);
+    el('storeImageInfo').textContent='Pilih nombor lain untuk menambah atau mengganti gambar galeri.';
+    showCurrentProductImage(product);
+  }
+  function updateInventory(product) {
+    el('storeProductInventory').textContent=product?'Ditempah: '+product.stock_reserved+' · tersedia: '+(product.stock_available??(product.stock_quantity-product.stock_reserved))+' · versi: '+product.version:'Tetapkan harga dan jumlah stok untuk barang baharu.';
+  }
+  el('storeProductPrice').addEventListener('input',previewPrice);
+  el('storeNewVariant').addEventListener('click',()=>{
+    const original=state.editor;
+    if(!original?.variant_group || state.productBusy || !confirm('Buka borang baru untuk variasi ini? Simpan sebarang perubahan dahulu.'))return;
+    openProduct(null,state.focusProduct);
+    el('storeProductName').value=original.name;
+    el('storeProductDescription').value=original.description||'';
+    el('storeCategory').value=original.category||'';
+    el('storeVariantGroup').value=original.variant_group;
+    el('storeVariantFields').open=true;
+    el('storeProductTitle').textContent='Tambah variasi barang';
+    el('storeProductSku').focus();
+  });
+  el('storeImageSlot').addEventListener('change',()=>{
+    if(!state.editor||state.productBusy)return;
+    clearProductImagePreview();hideStatus(el('storeImageStatus'));updateGallery(state.editor);
+    el('storeImageInfo').textContent='Pilih gambar JPEG atau PNG untuk ruangan '+currentImageSlot()+'.';
+    showCurrentProductImage(state.editor);
+  });
+  el('storeRemoveImage').addEventListener('click',async()=>{
+    const slot=currentImageSlot(),product=state.editor;
+    if(!product?.gallery_slots?.includes(slot)||state.productBusy||!confirm('Padam gambar '+slot+' daripada galeri ini?'))return;
+    const entry=begin('imageAction'),sequence=state.editorSequence;
+    try{
+      state.productBusy=true;syncProductControls();
+      const {product:updated}=await post('/api/admin/store/products/gallery/remove',{product_id:product.id,version:product.version,slot},entry);
+      if(!entry.current()||sequence!==state.editorSequence||state.editor!==product){refreshAfterClosedProductMutation(entry);return;}
+      updateImageResult(updated);loadProducts();
+      showStatus(el('storeImageStatus'),'Gambar galeri dipadam.','success');
+    }catch(error){if(sequence===state.editorSequence)report('storeImageStatus',error,entry);}
+    finally{if(entry.current()&&sequence===state.editorSequence){state.productBusy=false;syncProductControls();}finish('imageAction',entry);}
+  });
   function resetProductForm() {clearProductImagePreview();el('storeProductForm').reset();el('storeImageForm').reset();hideStatus(el('storeProductEditStatus'));hideStatus(el('storeImageStatus'));}
   function fillProduct(product) {
     state.editor=product;el('storeProductTitle').textContent=product?'Edit barang fizikal':'Tambah barang fizikal';
-    el('storeProductName').value=product?.name||'';el('storeProductDescription').value=product?.description||'';el('storeProductSku').value=product?.sku||'';el('storeProductPrice').value=product?.price_minor??'';el('storeProductStock').value=product?.stock_quantity??'';el('storeProductState').value=product?.status||'draft';
-    el('storeProductInventory').textContent=product?'Ditempah: '+product.stock_reserved+' · tersedia: '+(product.stock_available??(product.stock_quantity-product.stock_reserved))+' · versi: '+product.version:'Barang baharu; tiada nombor atau harga diisi secara automatik.';
+    el('storeProductName').value=product?.name||'';el('storeProductDescription').value=product?.description||'';el('storeProductSku').value=product?.sku||'';el('storeProductPrice').value=product?(product.price_minor/100).toFixed(2):'';el('storeProductStock').value=product?.stock_quantity??'';el('storeProductState').value=product?.status||'draft';
+    el('storeOptionFields').hidden=!state.optionsReady;
+    el('storeCategory').value=product?.category||'';
+    el('storeVariantGroup').value=product?.variant_group||'';
+    el('storeVariantLabel').value=product?.variant_label||'';
+    el('storeVariantFields').open=!!product?.variant_group;
+    el('storeNewVariant').hidden=!product?.variant_group;
+    updateInventory(product);previewPrice();updateGallery(product);
     el('storeImageInfo').textContent=product?(product.has_image?'Gambar tersimpan boleh dilihat atau diganti. ':'Belum ada gambar. ')+'Pilih JPEG atau PNG untuk versi '+product.version+'.':'Pilih gambar sekarang. Satu tindakan simpan akan menyimpan barang dan menghantar gambar.';syncProductControls();
   }
   function openProduct(product,trigger) {if(!state.ready)return;state.editorSequence++;state.focusProduct=trigger||el('storeNewProduct');state.productBusy=false;resetProductForm();fillProduct(product||null);el('storeProductModal').classList.add('show');el('storeProductName').focus();if(product)showCurrentProductImage(product);}
   function closeProduct(restore=true) {state.editorSequence++;state.editor=null;state.productBusy=false;el('storeProductModal').classList.remove('show');resetProductForm();fillProduct(null);if(restore&&state.focusProduct?.isConnected)state.focusProduct.focus();state.focusProduct=null;}
   async function sendProductImage(file,product,entry) {
-    const form=new FormData();form.append('product_id',product.id);form.append('version',String(product.version));form.append('image',file);
+    const form=new FormData();form.append('product_id',product.id);form.append('version',String(product.version));if(currentImageSlot()>1)form.append('slot',String(currentImageSlot()));form.append('image',file);
     const data=await apiRequest('/api/admin/store/products/image',{method:'POST',body:form,signal:entry.controller.signal});
     if(!data.product||String(data.product.id)!==String(product.id))throw new Error('Pengesahan gambar belum diterima. Muat semula barang sebelum mencuba lagi.');
     return data.product;
@@ -3314,8 +3677,15 @@ if (adminToken) restoreAdminSession(); else showLogin();
     try{
       state.productBusy=true;syncProductControls();hideStatus(el('storeProductEditStatus'));hideStatus(el('storeImageStatus'));
       const file=el('storeProductImage').files[0];if(file){await validateProductImage(file);if(!current())return;}
-      const payload={name:el('storeProductName').value.trim(),description:el('storeProductDescription').value.trim(),sku:el('storeProductSku').value.trim(),price_minor:integer(el('storeProductPrice'),'Harga'),stock_quantity:integer(el('storeProductStock'),'Stok'),status:el('storeProductState').value};
+      const payload={name:el('storeProductName').value.trim(),description:el('storeProductDescription').value.trim(),sku:el('storeProductSku').value.trim(),price_minor:productPriceMinor(),stock_quantity:integer(el('storeProductStock'),'Stok'),status:el('storeProductState').value};
+      if(state.optionsReady){
+        payload.category=el('storeCategory').value.trim();
+        payload.variant_group=el('storeVariantGroup').value.trim();
+        payload.variant_label=el('storeVariantLabel').value.trim();
+        if(!!payload.variant_group!==!!payload.variant_label){el('storeVariantFields').open=true;throw new Error('Isi kod kumpulan dan nama variasi bersama.');}
+      }
       if(!payload.name||!payload.sku)throw new Error('Nama dan SKU diperlukan.');
+      if(payload.price_minor<100 && payload.status==='active' && !confirm('Harga jualan kurang daripada RM1.00. Sahkan '+payload.name+' dijual pada '+money(payload.price_minor)+' seunit?'))return;
       if(expected){payload.id=expected.id;payload.version=expected.version;if(payload.stock_quantity<expected.stock_reserved)throw new Error('Stok keseluruhan tidak boleh kurang daripada stok ditempah.');}
       const data=await post('/api/admin/store/products',payload,entry);if(!current()){refreshAfterClosedProductMutation(entry);return;}
       if(!data.product?.id)throw new Error('Pengesahan simpan belum diterima. Muat semula senarai barang.');
@@ -3323,7 +3693,7 @@ if (adminToken) restoreAdminSession(); else showLogin();
       if(file){
         showStatus(el('storeImageStatus'),'Barang disimpan. Sedang menghantar gambar…','info');
         const product=await sendProductImage(file,expected,entry);if(!current()){refreshAfterClosedProductMutation(entry);return;}
-        expected=product;fillProduct(product);el('storeImageForm').reset();clearProductImagePreview();showCurrentProductImage(product);
+        expected=product;updateImageResult(product);
         showStatus(el('storeImageStatus'),'Gambar berjaya disimpan.','success');
       }
       showStatus(el('storeProductEditStatus'),file?'Barang dan gambar berjaya disimpan.':'Barang disimpan. Versi semasa '+expected.version+'.','success');loadProducts();loadSummary();
@@ -3341,7 +3711,7 @@ if (adminToken) restoreAdminSession(); else showLogin();
       state.productBusy=true;syncProductControls();hideStatus(el('storeImageStatus'));
       const file=el('storeProductImage').files[0];await validateProductImage(file);if(!current())return;
       const product=await sendProductImage(file,expected,entry);if(!current()){refreshAfterClosedProductMutation(entry);return;}
-      expected=product;fillProduct(product);el('storeImageForm').reset();clearProductImagePreview();showCurrentProductImage(product);
+      expected=product;updateImageResult(product);
       showStatus(el('storeImageStatus'),'Imej disimpan. Versi semasa '+product.version+'.','success');loadProducts();
     }catch(error){if(current())report('storeImageStatus',error,entry);}
     finally{if(entry.current()&&sequence===state.editorSequence){state.productBusy=false;syncProductControls();}finish('imageAction',entry);}
@@ -3363,18 +3733,12 @@ if (adminToken) restoreAdminSession(); else showLogin();
   }
   async function loadSummary() {
     if(!adminToken)return;const entry=begin('summary');hideStatus(el('storeSummaryStatus'));
-    setQueueCount("todoShipping", null, "…");
-    setQueueCount("todoStoreReceipts", null, "…");
     try{const data=await apiRequest('/api/admin/store/summary',{signal:entry.controller.signal});if(!entry.current())return;const summary=data.summary;if(!summary)throw new Error('Ringkasan fizikal belum tersedia.');
-      setQueueCount("todoShipping", summary.shipping_pending_orders);
-      setQueueCount("todoStoreReceipts", summary.review_orders);
       const values=[['Menunggu pengesahan penghantaran',summary.shipping_pending_orders],['Menunggu bayaran',summary.pending_orders],['Perlu semakan resit',summary.review_orders],['Sedang diproses',summary.processing_orders],['Telah dihantar',summary.shipped_orders],['Pesanan dibayar',summary.paid_orders],['Jumlah dibayar fizikal',money(summary.paid_minor)],['Caj penghantaran dibayar',money(summary.shipping_minor)],['Produk stok rendah',summary.low_stock_products]];
       el('storeSummary').replaceChildren(...values.map(([label,value])=>{const node=document.createElement('div');node.className='stat';node.append(text('small',label),text('strong',value??'—'));return node;}));
     }catch(error){
       if (entry.current()) {
         el('storeSummary').replaceChildren();
-        setQueueCount("todoShipping", null);
-        setQueueCount("todoStoreReceipts", null);
       }
       report('storeSummaryStatus',error,entry);
     }finally{finish('summary',entry);}
@@ -3399,7 +3763,7 @@ if (adminToken) restoreAdminSession(); else showLogin();
     catch(error){if(current())report('storeOrderDetailStatus',error,entry);}finally{if(current())el('storeReloadOrder').disabled=false;finish('detail',entry);}
   }
   function renderHistory(order) {
-    const labels={shipping_confirmed:'Caj penghantaran disahkan',order_created:'Pesanan dicipta',order_sealed:'Pesanan direkod',receipt_submitted:'Resit dihantar',receipt_resubmitted:'Resit dihantar semula',payment_approved:'Bayaran diluluskan',payment_rejected:'Resit ditolak',order_shipped:'Diserahkan kepada kurier',order_completed:'Pesanan selesai',order_cancelled:'Pesanan dibatalkan',order_expired:'Tempahan tamat',order_received:'Barang disahkan diterima',order_status_changed:'Status pesanan berubah',status_changed:'Status berubah'};
+    const labels={shipping_corrected:'Caj penghantaran dibetulkan',shipping_confirmed:'Caj penghantaran disahkan',order_created:'Pesanan dicipta',order_sealed:'Pesanan direkod',receipt_submitted:'Resit dihantar',receipt_resubmitted:'Resit dihantar semula',payment_approved:'Bayaran diluluskan',payment_rejected:'Resit ditolak',order_shipped:'Diserahkan kepada kurier',order_completed:'Pesanan selesai',order_cancelled:'Pesanan dibatalkan',order_expired:'Tempahan tamat',order_received:'Barang disahkan diterima',order_status_changed:'Status pesanan berubah',status_changed:'Status berubah'};
     for(const kind of ['receipts','events']) {
       const initial=Array.isArray(order[kind])?order[kind]:[];
       if(!state.history[kind])state.history[kind]={page:1,rows:initial.slice(0,20),more:initial.length>20||!!order[kind+'_more'],total:null,busy:false};
@@ -3416,7 +3780,8 @@ if (adminToken) restoreAdminSession(); else showLogin();
         } else {
           row.append(text('strong',item.event_type==='order_created'&&item.actor_type==='system'?'Pesanan direkod oleh sistem':labels[item.event_type]||String(item.event_type||'Peristiwa pesanan')),text('p',formatDate(item.created_at)+' · '+({customer:'Pelanggan',admin:'Admin',system:'Sistem'}[item.actor_type]||item.actor_type||'Sistem')));
           const details=item.details&&typeof item.details==='object'?item.details:{};
-          if (item.event_type === 'shipping_confirmed') {
+          if (item.event_type === 'shipping_corrected') row.append(text('p', 'Caj asal: ' + money(details.previous_shipping_minor) + ' · Jumlah asal: ' + money(details.previous_total_minor)));
+          if (item.event_type === 'shipping_confirmed' || item.event_type === 'shipping_corrected') {
             row.append(text('p', 'Caj penghantaran: ' + money(details.shipping_minor) + ' · Jumlah disahkan: ' + money(details.total_minor)));
           }
           for(const [key,label]of [['reason','Sebab'],['courier','Kurier'],['tracking_number','Nombor penjejakan'],['from','Daripada'],['to','Kepada'],['status','Status'],['version','Versi']])if(details[key]!=null)row.append(text('p',label+': '+String(['from','to','status'].includes(key)?statuses[details[key]]||details[key]:details[key])));
@@ -3447,22 +3812,23 @@ if (adminToken) restoreAdminSession(); else showLogin();
     if (!parts) return null;
     return Number(parts[1]) * 100 + Number((parts[2] || '').padEnd(2, '0'));
   }
-  function shippingConfirmationForm(order) {
-    const box = actionBox('Sahkan caj penghantaran');
+  function shippingConfirmationForm(order, correcting = false) {
+    const box = actionBox(correcting ? 'Betulkan caj penghantaran' : 'Sahkan caj penghantaran');
+    if (correcting) box.append(text('p','Semak rekod bank terlebih dahulu. Hanya betulkan caj jika tiada bayaran atau resit diterima. Tempoh bayaran bermula semula selepas pembetulan.', 'muted'));
     const form = document.createElement('form');
     const label = text('label', 'Caj penghantaran (RM)');
     const input = document.createElement('input');
     input.type = 'text';
-    input.id = 'storeManualFee';
+    input.id = correcting ? 'storeRevisedFee' : 'storeManualFee';
     input.inputMode = 'decimal';
     input.required = true;
     label.htmlFor = input.id;
     const preview = text('p', 'Jumlah akhir belum disahkan');
     preview.id = 'storeFinalAmount';
     preview.setAttribute('aria-live', 'polite');
-    const submit = text('button', 'Sahkan caj dan jumlah', 'btn btn-small');
+    const submit = text('button', correcting ? 'Sahkan pembetulan caj' : 'Sahkan caj dan jumlah', 'btn btn-small');
     submit.type = 'submit';
-    submit.id = 'storeConfirmShipping';
+    submit.id = correcting ? 'storeCorrectShipping' : 'storeConfirmShipping';
     input.addEventListener('input', () => {
       const fee = shippingFeeMinor(input.value);
       input.setCustomValidity(fee === null ? 'Masukkan caj dari RM0 hingga RM9999999.99, maksimum dua tempat perpuluhan.' : '');
@@ -3473,29 +3839,81 @@ if (adminToken) restoreAdminSession(); else showLogin();
       const fee = shippingFeeMinor(input.value);
       if (!form.reportValidity() || fee === null) return;
       const total = money(order.subtotal_minor + fee);
+      if (correcting) {
+        const reason = el('storeFeeReason').value.trim();
+        if (reason.length < 3 || reason.length > 500 || fee === order.shipping_minor) {
+          showStatus(el('storeOrderDetailStatus'), 'Masukkan caj yang berbeza serta sebab pembetulan 3–500 aksara.', 'error');
+          return;
+        }
+        mutateOrder('correct-shipping', {shipping_minor:fee,reason}, order,
+          'Sahkan bahawa tiada wang masuk untuk ' + order.order_reference + '. Tukar jumlah ' + money(order.total_minor) + ' kepada ' + total + '?');
+        return;
+      }
       mutateOrder('confirm-shipping', {shipping_minor:fee}, order,
         'Sahkan caj ' + money(fee) + ' dan buka bayaran ' + total + ' untuk ' + order.order_reference + '?');
     });
-    form.append(label, input, preview, submit);
+    form.append(label, input, preview);
+    if (correcting) reasonInput(form,'storeFeeReason','Sebab pembetulan untuk pelanggan (3–500 aksara)');
+    form.append(submit);
     box.append(form);
   }
   function renderOrder() {
     const order=state.order;if(!order)return;el('storeOrderTitle').textContent='Pesanan '+order.order_reference;const detail=el('storeOrderDetail');detail.replaceChildren();el('storeOrderActions').replaceChildren();
-    const grid=document.createElement('div');grid.className='store-order-metadata';const metadata=document.createElement('div');metadata.append(text('h3','Status & bayaran'));infoLine(metadata,'Status',statuses[order.status]||order.status);infoLine(metadata,'Versi',order.version);infoLine(metadata,'Dicipta',formatDate(order.created_at));infoLine(metadata,'Dibayar',order.paid_at?formatDate(order.paid_at):'Belum dibayar');infoLine(metadata,'Tempahan stok hingga',order.reserved_until?formatDate(order.reserved_until):'—');infoLine(metadata,'Zon penghantaran',order.shipping_region);grid.append(metadata);
+    const grid=document.createElement('div');grid.className='store-order-metadata';const metadata=document.createElement('div');metadata.append(text('h3','Status & bayaran'));infoLine(metadata,'Status',statuses[order.status]||order.status);infoLine(metadata,'Versi',order.version);infoLine(metadata,'Dicipta',formatDate(order.created_at));infoLine(metadata,'Dibayar',order.paid_at?formatDate(order.paid_at):'Belum dibayar');if(order.shipping_due_at)infoLine(metadata,'Sahkan caj sebelum',formatDate(order.shipping_due_at));if(order.payment_expires_at)infoLine(metadata,'Bayaran sebelum',formatDate(order.payment_expires_at));infoLine(metadata,'Zon penghantaran',order.shipping_region);grid.append(metadata);
     const address=document.createElement('div');address.append(text('h3','Alamat penghantaran (snapshot pesanan)'));const customer=order.customer_details||{};const lines=[customer.full_name,customer.phone,customer.address_line1,customer.address_line2,[customer.postcode,customer.city].filter(Boolean).join(' '),customer.state,customer.country].filter(Boolean);address.append(text('div',lines.join('\n'),'store-address'));grid.append(address);detail.append(grid);
     const wrap=document.createElement('div');wrap.className='table-wrap';const table=document.createElement('table'),head=document.createElement('thead'),header=document.createElement('tr');for(const label of ['Barang / SKU','Kuantiti','Harga seunit','Jumlah'])header.append(text('th',label));head.append(header);const body=document.createElement('tbody');for(const item of order.items||[]){const row=document.createElement('tr');row.append(text('td',item.name+' / '+(item.sku||'—')),text('td',item.quantity),text('td',money(item.unit_price_minor)),text('td',money(item.line_total_minor)));body.append(row);}table.append(head,body);wrap.append(table);detail.append(wrap);const totals=text('div','','store-action-box');infoLine(totals,'Subtotal',money(order.subtotal_minor));infoLine(totals,'Penghantaran',order.shipping_minor == null ? 'Belum disahkan' : money(order.shipping_minor));infoLine(totals,'Jumlah pesanan fizikal',order.total_minor == null ? 'Belum disahkan' : money(order.total_minor));detail.append(totals);
     if(order.courier||order.tracking_number){const tracking=text('div','','store-action-box');tracking.append(text('h3','Penghantaran'));infoLine(tracking,'Kurier',order.courier);infoLine(tracking,'Nombor penjejakan',order.tracking_number);detail.append(tracking);}
+    if (order.paid_at) window.mxDocumentButtons(detail,"physical",order.id);
+    window.mxTrackingLinks(detail,order);
     renderHistory(order);
+    const bankCase=order.payment_case;
+    const blocked=bankCase && (bankCase.status!=="resolved" || bankCase.bank_minor!==order.total_minor);
+    if(bankCase){
+      const label=bankCase.status==="resolved"?"Laporan bayaran telah ditutup.":"Laporan bayaran memerlukan semakan bank.";
+      const amount=bankCase.bank_minor==null?'Belum direkodkan':money(bankCase.bank_minor);
+      detail.append(text('p',label+' Wang diterima · '+amount+'.','notice'));
+      if(blocked) {
+        detail.append(text('p','Kelulusan dan penghantaran ditangguhkan sehingga kes diselesaikan dan jumlahnya sepadan.','notice'));
+        detail.append(button('Semak laporan bank',()=>{
+          closeOrder(false);
+          const panel=el('paymentCasesPanel'), filter=el('paymentCaseFilter');
+          filter.value=bankCase.status==='resolved'?'resolved':'active';
+          if(panel.open)filter.dispatchEvent(new Event('change'));else panel.open=true;
+          panel.scrollIntoView({block:'start'});
+        }));
+      }
+    }
     if(order.latest_receipt){const receipt=order.latest_receipt,box=actionBox('Resit terkini');infoLine(box,'Status semakan',receipt.review_status);infoLine(box,'Dihantar',formatDate(receipt.created_at));if(receipt.rejection_reason)infoLine(box,'Sebab ditolak',receipt.rejection_reason);const preview=button('Lihat resit terlindung',()=>previewReceipt(order,preview));preview.disabled=state.orderBusy;box.append(preview);}
     if (order.status === 'pending_shipping_confirmation') shippingConfirmationForm(order);
+    if (order.can_pay && order.shipping_phase === 'confirmed' && !order.latest_receipt && (!order.payment_case || (order.payment_case.status === 'resolved' && !order.payment_case.bank_payment))) shippingConfirmationForm(order, true);
     if(order.status==='payment_review'&&order.latest_receipt?.review_status==='pending'){
-      const box=actionBox('Semak resit pembayaran'),reason=reasonInput(box,'storeRejectReason','Sebab penolakan (3–500 aksara; wajib untuk tolak)');const actions=document.createElement('div');actions.className='actions';actions.append(button('Luluskan pembayaran',()=>mutateOrder('review',{receipt_id:order.latest_receipt.id,decision:'approve'},order,'Luluskan resit semasa dan sahkan bayaran pesanan ini?'),'btn btn-small'),button('Tolak resit',()=>{const value=reason.value.trim();if(value.length<3||value.length>500){showStatus(el('storeOrderDetailStatus'),'Sebab penolakan mesti 3–500 aksara.','error');reason.focus();return;}mutateOrder('review',{receipt_id:order.latest_receipt.id,decision:'reject',reason:value},order,'Tolak resit semasa dengan sebab ini?');},'btn btn-danger btn-small'));box.append(actions);
+      const box=actionBox('Semak resit pembayaran');
+      if(!blocked){
+        const ref=document.createElement('input'),label=text('label','ID transaksi pada penyata bank');
+        label.htmlFor=ref.id='storeBankReference';ref.autocomplete='off';ref.maxLength=100;ref.minLength=3;
+        ref.value=bankCase?.verified_reference||'';ref.readOnly=!!ref.value;
+        box.append(label,ref,text('p','Semak penerima, tarikh dan wang masuk sebanyak '+money(order.total_minor)+' di bank. Gunakan ID unik daripada penyata bank.','muted'));
+        box.append(button('Luluskan pembayaran',()=>{
+          if(!ref.reportValidity() || ref.value.trim().length<3) {
+            showStatus(el('storeOrderDetailStatus'),'Masukkan ID transaksi daripada penyata bank.','error');
+            ref.focus();return;
+          }
+          mutateOrder('review',{receipt_id:order.latest_receipt.id,decision:'approve',bank_reference:ref.value.trim()},order,
+            'Sahkan wang masuk '+money(order.total_minor)+' untuk pesanan '+order.order_reference+' dengan ID '+ref.value.trim()+'?');
+        },'btn btn-small'));
+      }
+      const reason=reasonInput(box,'storeRejectReason','Sebab penolakan (3–500 aksara, wajib untuk tolak)');
+      box.append(button('Tolak resit',()=>{
+        const value=reason.value.trim();
+        if(value.length<3||value.length>500){showStatus(el('storeOrderDetailStatus'),'Sebab penolakan mesti 3–500 aksara.','error');reason.focus();return;}
+        mutateOrder('review',{receipt_id:order.latest_receipt.id,decision:'reject',reason:value},order,'Tolak resit semasa dengan sebab ini?');
+      },'btn btn-danger btn-small'));
     }
-    if(order.status==='processing'){
+    if(order.status==='processing'&&!blocked){
       const form=document.createElement('form');form.className='store-action-box';form.append(text('h3','Hantar pesanan dibayar'));for(const [id,label,max] of [['storeCourier','Kurier',100],['storeTracking','Nombor penjejakan',150]]){const caption=text('label',label);caption.htmlFor=id;const input=document.createElement('input');input.id=id;input.type='text';input.maxLength=max;input.minLength=2;input.required=true;form.append(caption,input);}const submit=text('button','Tandakan telah dihantar','btn btn-small');submit.type='submit';form.append(submit);form.addEventListener('submit',event=>{event.preventDefault();const courier=el('storeCourier').value.trim(),tracking=el('storeTracking').value.trim();if(!courier||!tracking)return;mutateOrder('fulfil',{status:'shipped',courier,tracking_number:tracking},order,'Sahkan pesanan ini telah diserahkan kepada kurier?');});el('storeOrderActions').append(form);
     }
-    if(order.status==='shipped'){const box=actionBox('Selesaikan pesanan');box.append(button('Tandakan selesai',()=>mutateOrder('fulfil',{status:'completed'},order,'Sahkan pesanan telah diterima dan boleh diselesaikan?'),'btn btn-small'));}
-    if(['pending_shipping_confirmation','awaiting_payment','payment_review'].includes(order.status)){const box=actionBox('Batalkan pesanan belum dibayar'),reason=reasonInput(box,'storeCancelReason','Sebab pembatalan (3–500 aksara)');box.append(button('Batalkan pesanan belum dibayar',()=>{const value=reason.value.trim();if(value.length<3||value.length>500){showStatus(el('storeOrderDetailStatus'),'Sebab pembatalan mesti 3–500 aksara.','error');reason.focus();return;}mutateOrder('cancel',{reason:value},order,'Batalkan pesanan ini dan lepaskan stok ditempah?');},'btn btn-danger btn-small'));}
+    if(order.status==='shipped'&&!blocked){const box=actionBox('Selesaikan pesanan');box.append(button('Tandakan selesai',()=>mutateOrder('fulfil',{status:'completed'},order,'Sahkan pesanan telah diterima dan boleh diselesaikan?'),'btn btn-small'));}
+    if((!order.payment_case || (order.payment_case.status==='resolved' && !order.payment_case.bank_payment)) && ['pending_shipping_confirmation','awaiting_payment','payment_review'].includes(order.status)){const box=actionBox('Batalkan pesanan belum dibayar'),reason=reasonInput(box,'storeCancelReason','Sebab pembatalan (3–500 aksara)');box.append(button('Batalkan pesanan belum dibayar',()=>{const value=reason.value.trim();if(value.length<3||value.length>500){showStatus(el('storeOrderDetailStatus'),'Sebab pembatalan mesti 3–500 aksara.','error');reason.focus();return;}mutateOrder('cancel',{reason:value},order,'Batalkan pesanan ini dan lepaskan stok ditempah?');},'btn btn-danger btn-small'));}
     if(['processing','shipped','completed'].includes(order.status))el('storeOrderActions').append(text('p','Bayaran telah disahkan. Pembatalan / bayaran balik pesanan berbayar berada di luar modul ini; sejarah pembayaran mesti dikekalkan.','muted'));
     for(const control of el('storeOrderActions').querySelectorAll('button,input,textarea'))control.disabled=state.orderBusy;
   }
@@ -3549,11 +3967,22 @@ if (adminToken) restoreAdminSession(); else showLogin();
   const el=id=>document.getElementById(id),state={sequence:0,controller:null,context:null,page:1,data:null,filters:'',exporting:false,exportController:null,urls:new Set()};
   const text=(tag,value,kind)=>{const n=document.createElement(tag);n.textContent=value==null?'':String(value);if(kind)n.className=kind;return n;};
   const money=value=>value==null?'Tidak diagih':Number.isSafeInteger(Number(value))?new Intl.NumberFormat('ms-MY',{style:'currency',currency:'MYR'}).format(Number(value)/100):'—';
-  function filters(){const from=el('unifiedReportsFrom').value,to=el('unifiedReportsTo').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(from)||!/^\d{4}-\d{2}-\d{2}$/.test(to)||from>to)throw new Error('Pilih julat tarikh yang sah; tarikh Dari mesti sebelum atau sama dengan Hingga.');return new URLSearchParams({from,to,type:el('unifiedReportsType').value,report:el('unifiedReportsKind').value});}
+  function filters(){const from=el('unifiedReportsFrom').value,to=el('unifiedReportsTo').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(from)||!/^\d{4}-\d{2}-\d{2}$/.test(to)||from>to)throw new Error('Pilih julat tarikh yang sah; tarikh Dari mesti sebelum atau sama dengan Hingga.');return new URLSearchParams({from,to,type:el('unifiedReportsType').value,report:el('unifiedReportsKind').value,tests:el('unifiedReportsTests').value});}
   function current(sequence,context){return sequence===state.sequence&&adminRequestIsCurrent(context)&&!!context.token;}
   function controls(busy=false){el('unifiedReportsLoad').disabled=busy;el('unifiedReportsPrev').disabled=busy||state.exporting||state.page<=1;el('unifiedReportsNext').disabled=busy||state.exporting||!state.data?.more;const available=!!state.data&&!state.exporting&&!busy;el('unifiedReportsCsv').disabled=!available;el('unifiedReportsPdf').disabled=!available;}
   function reset(){state.sequence++;state.controller?.abort();state.exportController?.abort();state.controller=null;state.exportController=null;state.context=null;state.page=1;state.data=null;state.filters='';state.exporting=false;for(const url of state.urls)URL.revokeObjectURL(url);state.urls.clear();el('unifiedReportsKpis').replaceChildren();el('unifiedReportsNotes').replaceChildren();el('unifiedReportsTable').querySelector('thead').replaceChildren();el('unifiedReportsTable').querySelector('tbody').replaceChildren();el('unifiedReportsPage').textContent='Halaman 1';hideStatus(el('unifiedReportsStatus'));controls();}
-  function ready(){reset();const date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());el('unifiedReportsFrom').value=date.slice(0,7)+'-01';el('unifiedReportsTo').value=date;}
+  function selectPeriod(todayOnly=false) {
+    const date=new Date(Date.now()+8*3600000).toISOString().slice(0,10);
+    el('unifiedReportsFrom').value=todayOnly?date:date.slice(0,7)+'-01';
+    el('unifiedReportsTo').value=date;
+  }
+  function ready(){reset();selectPeriod();}
+  window.mxReportsForToday=()=>{
+    reset();selectPeriod(true);
+    el('unifiedReportsType').value='all';
+    el('unifiedReportsKind').value='daily';
+  };
+  el('unifiedReportsMonth').onclick=()=>{selectPeriod();load();};
   const kpis=[['gross_minor','Hasil diluluskan termasuk penghantaran','money'],['goods_minor','Hasil barang & eBook tanpa penghantaran','money'],['ebook_minor','Hasil eBook','money'],['physical_minor','Jumlah Pesanan Fizikal Termasuk Penghantaran','money'],['shipping_minor','Hasil penghantaran','money'],['paid_orders','Pesanan dibayar','integer'],['orders_created','Pesanan dicipta dalam tempoh','integer'],['avg_order_minor','Purata pesanan dibayar','money'],['total_customers','Jumlah akaun pelanggan','integer'],['new_customers','Pelanggan baharu dalam tempoh','integer'],['pending_receipts','Resit menunggu semakan','integer'],['rejected_receipts','Resit ditolak','integer'],['refund_minor','Bayaran balik direkod','money'],['expense_minor','Belanja direkod','money'],['net_received_minor','Hasil selepas bayaran balik','money'],['estimated_net_minor','Baki selepas refund & belanja','money'],['unknown_discount_units','Unit tanpa rekod diskaun asal','integer']];
   function cell(column,value){if(value==null)return '—';if(column.format==='money'||column.key.endsWith('_minor'))return money(value);if(column.format==='datetime')return value?formatDate(value):'—';return String(value);}
   function render(data){
@@ -3574,7 +4003,7 @@ if (adminToken) restoreAdminSession(); else showLogin();
   function invalidate(){state.sequence++;state.controller?.abort();state.exportController?.abort();state.controller=null;state.exportController=null;state.exporting=false;state.data=null;state.filters='';state.page=1;el('unifiedReportsKpis').replaceChildren();el('unifiedReportsNotes').replaceChildren();el('unifiedReportsTable').querySelector('thead').replaceChildren();el('unifiedReportsTable').querySelector('tbody').replaceChildren();el('unifiedReportsPage').textContent='Halaman 1';controls();showStatus(el('unifiedReportsStatus'),'Pilihan berubah. Tekan Muat laporan untuk mendapatkan angka baharu.','info');}
   function save(blob,name){const url=URL.createObjectURL(blob);state.urls.add(url);const link=document.createElement('a');link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>{if(state.urls.delete(url))URL.revokeObjectURL(url);},60000);}
   async function exportReport(kind){if(state.exporting||!state.data)return;let query;try{query=filters();}catch(error){showStatus(el('unifiedReportsStatus'),error.message,'error');return;}if(query.toString()!==state.filters){invalidate();return;}
-    const sequence=state.sequence,context=adminRequestContext(),controller=new AbortController();state.exportController=controller;state.exporting=true;controls();const filename='MastaXul-Kedai-'+query.get('type')+'-'+query.get('report')+'-'+query.get('from')+'-'+query.get('to')+'.'+kind;
+    const sequence=state.sequence,context=adminRequestContext(),controller=new AbortController();state.exportController=controller;state.exporting=true;controls();const filename='MastaXul-Kedai-'+query.get('type')+'-tests-'+query.get('tests')+'-'+query.get('report')+'-'+query.get('from')+'-'+query.get('to')+'.'+kind;
     try{
       showStatus(el('unifiedReportsStatus'),'Menyediakan '+kind.toUpperCase()+' lengkap untuk penapis ini…','info');let blob;
       if(kind==='csv'){
@@ -3585,14 +4014,14 @@ if (adminToken) restoreAdminSession(); else showLogin();
         const data=await apiRequest('/api/admin/reports/overview?'+query+'&mode=all',{signal:controller.signal});if(!current(sequence,context))return;
         if(data.more||(Number(data.total)||0)!==(data.rows||[]).length)throw new Error('Laporan terlalu besar atau belum lengkap. Kecilkan julat tarikh sebelum mengeksport PDF.');
         const cols=data.columns||[],grid=[cols.map(column=>(column.label||column.key)+(column.format==='money'?' (RM)':'')),...(data.rows||[]).map(row=>cols.map(column=>cell(column,row[column.key])))];
-        blob=await makeUnifiedReportPdf('Laporan Kedai Online · '+el('unifiedReportsKind').selectedOptions[0].textContent,grid,data,'Jenis produk: '+el('unifiedReportsType').selectedOptions[0].textContent);
+        blob=await makeUnifiedReportPdf('Laporan Kedai Online · '+el('unifiedReportsKind').selectedOptions[0].textContent,grid,data,'Jenis produk '+el('unifiedReportsType').selectedOptions[0].textContent+' · '+el('unifiedReportsTests').selectedOptions[0].textContent);
       }
       if(!current(sequence,context))return;save(blob,filename);showStatus(el('unifiedReportsStatus'),'Eksport '+kind.toUpperCase()+' siap.','success');
     }catch(error){if(current(sequence,context)&&error.name!=='AbortError'&&!ignoreStaleAdminError(error))showStatus(el('unifiedReportsStatus'),error.message,'error');}
     finally{if(current(sequence,context)){state.exporting=false;state.exportController=null;controls();}}
   }
   window.unifiedReportsReady=ready;window.unifiedReportsReset=reset;
-  el('unifiedReportsForm').addEventListener('submit',event=>{event.preventDefault();load();});for(const id of ['unifiedReportsFrom','unifiedReportsTo','unifiedReportsType','unifiedReportsKind'])el(id).addEventListener('change',invalidate);
+  el('unifiedReportsForm').addEventListener('submit',event=>{event.preventDefault();load();});for(const id of ['unifiedReportsFrom','unifiedReportsTo','unifiedReportsType','unifiedReportsKind','unifiedReportsTests'])el(id).addEventListener('change',invalidate);
   el('unifiedReportsPrev').addEventListener('click',()=>load(state.page-1));el('unifiedReportsNext').addEventListener('click',()=>load(state.page+1));el('unifiedReportsCsv').addEventListener('click',()=>exportReport('csv'));el('unifiedReportsPdf').addEventListener('click',()=>exportReport('pdf'));
   document.getElementById("unifiedReportsPanel").addEventListener("adminmoduleopen",()=>load());ready();
 })();
@@ -3650,10 +4079,67 @@ async function makeUnifiedReportPdf(title,grid,data,filters){
 }
 
 </script>
+<script data-mxu-checkout-clock>
+(() => {
+  const panel = $("storeClockPanel"), form = $("storeClockForm"), fields = $("storeClockFields");
+  const reload = $("storeClockReload"), status = $("storeClockStatus");
+  const numbers = ["reservation_hours","payment_minutes","open_hour","close_hour","max_open_orders","max_reserved_units"];
+  const endpoint = "/api/admin/store/checkout-clock";
+  let version = 0, busy = false, serial = 0;
+  async function sync(clock) {
+    if (!adminToken || busy) return;
+    const context = adminRequestContext(), id = ++serial;
+    const current = () => id === serial && adminRequestIsCurrent(context);
+    fields.disabled = reload.disabled = busy = true;
+    showStatus(status, clock ? "Menyimpan tetapan…" : "Memuatkan tetapan…", "info");
+    try {
+      const data = await apiRequest(endpoint, clock ? { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(clock) } : { cache:"no-store" });
+      if (!current()) return;
+      if (!data.clock?.version || !Array.isArray(data.clock.regions)) throw new Error("Tetapan belum tersedia.");
+      version = data.clock.version;
+      for (const key of numbers) form.elements[key].value = data.clock[key];
+      for (const box of form.elements.regions) box.checked = data.clock.regions.includes(box.value);
+      if (clock) showStatus(status, "Tetapan tempahan telah disimpan.", "success");
+      else hideStatus(status);
+    } catch (error) {
+      if (!current()) return;
+      version = 0;
+      showStatus(status, error.message + " Muat semula tetapan untuk menyemak nilai semasa.", "error");
+    } finally {
+      if (current()) {
+        busy = reload.disabled = false;
+        fields.disabled = !version;
+      }
+    }
+  }
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (busy || !version || !form.reportValidity()) return;
+    const clock = { version, regions: [...form.elements.regions].filter(el => el.checked).map(el => el.value) };
+    for (const key of numbers) clock[key] = form.elements[key].valueAsNumber;
+    if (clock.close_hour - clock.open_hour < clock.reservation_hours) {
+      showStatus(status, "Jam tutup mesti selepas jam buka dan waktu operasi mesti mencukupi untuk tempoh semakan.", "error");
+      return;
+    }
+    if (!clock.regions.length) { showStatus(status, "Pilih sekurang-kurangnya satu kawasan penghantaran.", "error"); return; }
+    sync(clock);
+  });
+  panel.addEventListener("toggle", () => { if (panel.open && !version) sync(); });
+  reload.addEventListener("click", () => sync());
+  window.resetStoreClock = () => {
+    ++serial;
+    version = 0;
+    panel.open = busy = reload.disabled = false;
+    fields.disabled = true;
+    form.reset();
+    hideStatus(status);
+  };
+})();
+</script>
 <script data-mxu-global-audit>
 (() => {
   const el=id=>document.getElementById(id),state={sequence:0,page:1,more:false,busy:false,controller:null};
-  const labels={product_created:'Barang dicipta',product_updated:'Barang dikemas kini',product_image_updated:'Gambar barang diganti',shipping_updated:'Caj penghantaran dikemas kini'};
+  const labels={product_created:'Barang dicipta',product_updated:'Barang dikemas kini',product_image_updated:'Gambar barang diganti',shipping_updated:'Caj penghantaran dikemas kini',checkout_clock_updated:'Tempoh dan kawasan penghantaran dikemas kini'};
   const node=(tag,value)=>{const n=document.createElement(tag);n.textContent=value;return n;};
   function controls(){const enabled=!!adminToken&&!state.busy;el('storeAuditRefresh').disabled=!enabled;el('storeAuditFilter').disabled=!enabled;el('storeAuditPrev').disabled=!enabled||state.page<=1;el('storeAuditNext').disabled=!enabled||!state.more;}
   function reset(){state.sequence++;state.controller?.abort();state.controller=null;state.busy=false;state.page=1;state.more=false;el('storeAuditRows').replaceChildren();el('storeAuditPage').textContent='Halaman 1';el('storeAuditFilter').value='all';hideStatus(el('storeAuditStatus'));controls();}
@@ -3667,6 +4153,11 @@ async function makeUnifiedReportPdf(title,grid,data,filters){
       state.page=page;state.more=!!data.more;const rows=el('storeAuditRows');rows.replaceChildren();
       for(const event of data.events || []){
         const row=node('li',''),title=node('strong',labels[event.event_type]||event.event_type);row.append(title,node('p',formatDate(event.created_at)+' · '+({system:'Sistem',admin:'Admin',customer:'Pelanggan'}[event.actor_type]||'Sistem')));
+        if(event.event_type==='checkout_clock_updated' && event.details?.regions){
+          const c=event.details;
+          if(c.max_open_orders && c.max_reserved_units)row.append(node('p','Had akaun · '+c.max_open_orders+' pesanan terbuka · '+c.max_reserved_units+' unit bagi setiap SKU'));
+          row.append(node('p','Waktu operasi '+c.open_hour+'.00–'+c.close_hour+'.00 MYT · Semakan '+c.reservation_hours+' jam · Bayaran '+c.payment_minutes+' minit · '+c.regions.map(z=>({peninsular:'Semenanjung',sabah:'Sabah',sarawak:'Sarawak',labuan:'Labuan'})[z]).join(', ')));
+        }
         if(event.details?.product_id)row.append(node('p','ID barang: '+event.details.product_id));
         for(const rate of event.details?.rates || [])row.append(node('p',({peninsular:'Semenanjung',sabah:'Sabah',sarawak:'Sarawak',labuan:'Labuan'}[rate.region]||rate.region)+': '+(rate.enabled?(rate.price_minor==null?'Belum ditetapkan':new Intl.NumberFormat('ms-MY',{style:'currency',currency:'MYR'}).format(rate.price_minor/100)):'Dimatikan')));
         rows.append(row);
@@ -3782,6 +4273,7 @@ async function makeUnifiedReportPdf(title,grid,data,filters){
   const acknowledgement = $("testAccountMarkCheck"), apply = $("testAccountApply");
   const status = $("testAccountStatus");
   const accountRows = [
+    ["customer_lists", "Bakul dan buku alamat"],
     ["sessions", "Sesi log masuk"], ["profiles", "Profil"], ["profile_requests", "Permohonan profil"],
     ["account_events", "Peristiwa akaun"], ["notifications", "Notifikasi"]
   ];
@@ -3963,6 +4455,340 @@ async function makeUnifiedReportPdf(title,grid,data,filters){
     }
   });
 })();
+</script>
+<script>
+(() => {
+  const qr=$("paymentQrAdmin"), qrForm=$("qrSettingsForm"), qrInput=$("qrFile");
+  const proposed=$("qrProposedImage"), qrMessage=$("qrStatus");
+  const cases=$("paymentCasesPanel"),list=$("paymentCaseList"),message=$("paymentCaseMessage");
+  let qrVersion=null, qrSequence=0, draftUrl="", caseSequence=0, page=1;
+  function clearPreview() {
+    $("qrConfirm").checked=false;
+    $("qrOwnerToken").value="";
+    $("qrPublish").disabled=true;
+    proposed.hidden=true;
+    proposed.removeAttribute("src");
+    if(draftUrl) URL.revokeObjectURL(draftUrl);
+    draftUrl="";
+  }
+  function resetQr() {
+    ++qrSequence;
+    clearPreview();
+    qrForm.reset();
+    qrVersion=null;
+    $("qrFields").disabled=true;
+    $("qrReload").disabled=false;
+    $("qrActive").textContent="";
+    $("qrCurrentImage").removeAttribute("src");
+    $("qrCurrentImage").hidden=true;
+    hideStatus(qrMessage);
+  }
+  window.mxResetPaymentAdmin=()=>{
+    resetQr();
+    qr.open=false;
+    cases.open=false;
+    ++caseSequence;
+    page=1;
+    $("paymentCaseFilter").value="active";
+    list.replaceChildren();
+    hideStatus(message);
+    $("paymentCasePage").textContent="";
+  };
+  async function loadQr(saved=false) {
+    resetQr();
+    if(!adminToken || !qr.open)return;
+    const context=adminRequestContext(), sequence=qrSequence;
+    try {
+      const data=await apiRequest("/api/public/payment-qr",{cache:"no-store"});
+      if(sequence!==qrSequence || !adminRequestIsCurrent(context)) return;
+      if(!Number.isSafeInteger(data.version) || !data.recipient) throw new Error("Sila semak versi Worker.");
+      qrVersion=data.version;
+      $("qrName").value=data.recipient;
+      $("qrActive").textContent="Penerima semasa · "+data.recipient+" · "+(data.version>0?"Versi "+data.version+" · "+formatDate(data.updated_at):"QR asal");
+      $("qrCurrentImage").src=data.version===0?"https://img.mastaxul.my/umum/1796911028908-fabc3951-e4c4-42a4-ac4c-47ed560ebd99.jpg":apiUrl("/api/public/payment-qr-image?version="+data.version);
+      $("qrCurrentImage").hidden=false;
+      $("qrFields").disabled=false;
+      if(saved)showStatus(qrMessage,"QR baharu disimpan. Semak paparan penerima semasa.","success");
+    } catch(error) {
+      if(sequence===qrSequence && adminRequestIsCurrent(context))showStatus(qrMessage,error.message,"error");
+    }
+  }
+  qr.addEventListener("toggle",()=>loadQr());
+  $("qrReload").addEventListener("click",()=>loadQr());
+  $("qrName").addEventListener("input",()=>{$("qrConfirm").checked=false;});
+  qrInput.addEventListener("change",async()=>{
+    clearPreview();hideStatus(qrMessage);
+    const file=qrInput.files[0];
+    if(!file)return;
+    if(!["image/jpeg","image/png"].includes(file.type) || file.size>524288 || !file.size) {
+      showStatus(qrMessage,"Pilih JPEG atau PNG hingga 512 KiB.","error");return;
+    }
+    const preview=draftUrl=URL.createObjectURL(file);
+    proposed.src=preview;
+    try {
+      await proposed.decode();
+      if(draftUrl!==preview)return;
+      proposed.hidden=false;$("qrPublish").disabled=false;
+    } catch {
+      if(draftUrl===preview){clearPreview();showStatus(qrMessage,"Imej tidak dapat dibaca. Pilih imej lain.","error");}
+    }
+  });
+  qrForm.addEventListener("submit",async event=>{
+    event.preventDefault();
+    if(!adminToken || qrVersion===null || proposed.hidden || $("qrFields").disabled || !qrForm.reportValidity())return;
+    if(!confirm("Gantikan QR pembayaran eBook dan barang fizikal untuk semua pelanggan?"))return;
+    const body=new FormData();
+    body.set("recipient",$("qrName").value.trim());
+    body.set("version",String(qrVersion));
+    body.set("image",qrInput.files[0]);
+    body.set("confirm_token",$("qrOwnerToken").value);
+    $("qrOwnerToken").value="";
+    $("qrFields").disabled=$("qrReload").disabled=true;
+    const sequence=++qrSequence, context=adminRequestContext();
+    showStatus(qrMessage,"Menyimpan tetapan QR…");
+    try {
+      await apiRequest("/api/admin/payment-qr",{method:"POST",body});
+      if(sequence===qrSequence && adminRequestIsCurrent(context)) await loadQr(true);
+    } catch(error) {
+      if(sequence===qrSequence && adminRequestIsCurrent(context)){
+        $("qrFields").disabled=$("qrReload").disabled=false;
+        showStatus(qrMessage,error.message+" Semak QR semasa sebelum mencuba lagi.","error");
+      }
+    }
+  });
+  function node(tag,text,cls=""){ const n=document.createElement(tag);n.textContent=text;n.className=cls;return n; }
+  function money(n){return "RM"+(n/100).toFixed(2);}
+  function caseRow(item) {
+    const card=node("section","","store-action-box");
+    const checked=item.status==="resolved";
+    const title=({open:"Baharu",in_review:"Sedang disemak",resolved:"Ditutup"})[item.status];
+    card.append(node("h4",item.order_reference),node("p",title+" · "+formatDate(item.created_at),"muted"));
+    card.append(node("p","Jumlah pesanan "+money(item.reported_total_minor)+" · Dilaporkan "+money(item.claimed_minor)));
+    card.append(node("p","Rujukan pelanggan · "+item.bank_reference));
+    if(item.duplicate_claim)card.append(node("p","Amaran · Rujukan pelanggan juga muncul pada pesanan lain. Sahkan ID di bank sebelum menutup laporan.","notice"));
+    if(item.verified_reference)card.append(node("p","ID bank direkodkan · "+item.verified_reference));
+    if(item.total_minor!==item.reported_total_minor)card.append(node("p","Jumlah semasa · "+money(item.total_minor),"notice"));
+    const open=node("button","Semak pesanan","btn btn-secondary btn-small");
+    open.type="button";
+    open.onclick=()=>window.physicalAdminOpenOrder(item.order_id).catch(()=>showStatus(message,"Gagal membuka pesanan.","error"));
+    card.append(open);
+    if(checked){
+      card.append(node("p","Diterima "+money(item.bank_minor)+" · "+item.reply));
+      if(item.bank_minor!==item.total_minor)card.append(node("p","Jumlah tidak sepadan. Buka semula kes jika ada bayaran lanjut atau pembetulan sebelum meluluskan resit.","notice"));
+      if(!item.paid_at || item.bank_minor!==item.total_minor) {
+        const form=node("form",""),label=node("label","Sebab buka semula (rekod admin sahaja)");
+        const reason=node("textarea",""),reopen=node("button","Buka semula semakan","btn btn-small btn-secondary");
+        reason.name="reopen_reason";reason.minLength=3;reason.maxLength=400;reason.required=true;label.append(reason);
+        const feedback=node("p","","status");feedback.setAttribute("role","status");form.append(label,reopen,feedback);
+        form.addEventListener("submit",async event=>{
+          event.preventDefault();
+          if(reopen.disabled||!adminToken||reason.value.trim().length<3)return;
+          if(!confirm("Buka semula semakan bank untuk "+item.order_reference+"? Rekod pesanan dan stok kekal."))return;
+          const context=adminRequestContext(),sequence=caseSequence;
+          const current=()=>sequence===caseSequence&&adminRequestIsCurrent(context);
+          reopen.disabled=true;
+          try{
+            await apiRequest("/api/admin/payment-cases",{method:"POST",headers:{"Content-Type":"application/json"},
+              body:JSON.stringify({order_id:item.order_id,version:item.version,action:"reopen",reason:reason.value.trim()})});
+            if(!current())return;
+            $("paymentCaseFilter").value="active";
+            await loadCases(1,"Semakan dibuka semula. Semak wang masuk dan maklumkan keputusan kepada pelanggan.");
+          }catch(error){if(current()){reopen.disabled=false;showStatus(feedback,error.message,"error");}}
+        });
+        card.append(form);
+      }
+      return card;
+    }
+    const form=node("form",""), amount=node("input",""), reply=node("textarea","");
+    const amountLabel=node("label","Wang diterima (RM)"), replyLabel=node("label","Mesej kepada pelanggan");
+    const refLabel=node("label","ID transaksi pada penyata bank"),ref=node("input","");
+    ref.name="verified_reference";ref.type="text";ref.autocomplete="off";ref.maxLength=100;refLabel.append(ref);
+    const diff=node("p","","muted");
+    amount.type="number";amount.inputMode="decimal";amount.min=0;amount.max="999999999.99";amount.step="0.01";
+    amount.value=item.bank_minor==null?"":(item.bank_minor/100).toFixed(2);
+    amount.oninput=()=>{
+      const n=Math.round(Number(amount.value)*100)-item.total_minor;
+      diff.textContent=amount.value===""?"Isi jumlah sebelum menutup laporan. Masukkan 0 jika tiada bayaran.":n===0?"Jumlah sepadan.":(n<0?"Kurang ":"Lebih ")+money(Math.abs(n));
+    };
+    amount.oninput();
+    reply.required=true;reply.minLength=3;reply.maxLength=400;reply.value=item.reply||"";
+    amountLabel.append(amount);replyLabel.append(reply);
+    const keep=node("button","Kemas kini semakan","btn btn-small btn-secondary");
+    const finish=node("button","Tutup laporan","btn btn-small");
+    finish.value="resolved";keep.value="in_review";
+    const result=node("p","","status");result.setAttribute("role","status");
+    form.append(amountLabel,diff,refLabel,node("p","Wajib untuk menutup laporan dengan wang masuk. Sahkan ID pada penyata, termasuk jika menerima bayaran tambahan.","muted"),replyLabel,keep,finish,result);
+    form.addEventListener("submit",async event=>{
+      event.preventDefault();
+      const status=event.submitter?.value || "in_review";
+      if(!adminToken || !form.reportValidity())return;
+      if(status==="resolved" && amount.value===""){showStatus(result,"Isi jumlah yang diterima dahulu.","error");return;}
+      if(status==="resolved" && Number(amount.value)>0 && ref.value.trim().length<3){
+        showStatus(result,"Masukkan ID transaksi yang disahkan di bank.","error");ref.focus();return;
+      }
+      if(status==="resolved" && !confirm("Tutup laporan dengan amaun "+money(Math.round(Number(amount.value)*100))+"? Status bayaran dan stok pesanan kekal."))return;
+      const context=adminRequestContext(), sequence=caseSequence;
+      const body={order_id:item.order_id,version:item.version,status,reply:reply.value.trim(),bank_minor:amount.value===""?null:Math.round(Number(amount.value)*100)};
+      if(status==="resolved" && body.bank_minor>0)body.verified_reference=ref.value.trim();
+      keep.disabled=finish.disabled=true;
+      try {
+        await apiRequest("/api/admin/payment-cases",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+        if(sequence===caseSequence && adminRequestIsCurrent(context))await loadCases(page,"Semakan dikemas kini.");
+      } catch(error){
+        if(sequence===caseSequence && adminRequestIsCurrent(context)){keep.disabled=finish.disabled=false;showStatus(result,error.message,"error");}
+      }
+    });
+    card.append(form);
+    return card;
+  }
+  async function loadCases(selectedPage=1,success="") {
+    if(!adminToken || !cases.open)return;
+    const context=adminRequestContext(), sequence=++caseSequence, filter=$("paymentCaseFilter").value;
+    const prev=$("paymentCasePrev"),next=$("paymentCaseNext");
+    list.replaceChildren();prev.disabled=next.disabled=true;
+    showStatus(message,"Memuatkan laporan…");
+    try {
+      const data=await apiRequest("/api/admin/payment-cases?filter="+filter+"&page="+selectedPage);
+      if(sequence!==caseSequence || !adminRequestIsCurrent(context))return;
+      if(!data.items.length && selectedPage>1)return loadCases(selectedPage-1,success);
+      page=data.page;
+      list.replaceChildren(...data.items.map(caseRow));
+      $("paymentCasePage").textContent="Halaman "+page;
+      prev.disabled=page<=1;next.disabled=!data.more;
+      if(success)showStatus(message,success,"success");
+      else if(data.items.length)hideStatus(message);
+      else showStatus(message,"Tiada laporan bayaran dalam senarai ini.");
+    } catch(error) {
+      if(sequence===caseSequence && adminRequestIsCurrent(context))showStatus(message,error.message,"error");
+    }
+  }
+  cases.addEventListener("toggle",()=>{if(cases.open)loadCases();else{++caseSequence;list.replaceChildren();}});
+  $("paymentCasePrev").onclick=()=>loadCases(page-1);
+  $("paymentCaseNext").onclick=()=>loadCases(page+1);
+  $("paymentCaseReload").onclick=()=>loadCases(page);
+  $("paymentCaseFilter").onchange=()=>loadCases();
+  window.mxOpenPaymentCases=()=>{
+    $("paymentCaseFilter").value="active";
+    if(cases.open)loadCases();else cases.open=true;
+    cases.scrollIntoView({block:"start"});
+  };
+})();
+</script>
+<script>
+(() => {
+ const home=$('adminOverviewPanel'), tasks=$('mxTasks'), stock=$('mxStockList'), brand=$('mxBrand');
+ const msg=$('mxBannerMsg'), save=$('mxBannerUpdate'), title=$('mxBannerTitle'), sub=$('mxBannerSubtitle');
+ let readId=0, formId=0, version=null, loadedAt=0;
+ const counters=['mxSales','mxPacking','mxCasesCount','mxLow'];
+ const pendingCounters={todoAccounts:'pending_accounts',todoShipping:'pending_shipping',todoStoreReceipts:'pending_goods_receipts',todoEbookReceipts:'pending_ebook_receipts'};
+ function showPending(stats, fallback){
+  for(const [id,key] of Object.entries(pendingCounters))setQueueCount(id,stats?.[key],fallback);
+ }
+ function node(tag,text,cls){const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n;}
+ function goods(){openAdminModule('physicalStorePanel');}
+ function list(status){
+  goods();const select=$('storeOrderFilter');select.value=status;select.dispatchEvent(new Event('change'));select.focus();
+ }
+ $('mxPack').onclick=()=>list('processing');
+ $('mxCases').onclick=()=>{goods();window.mxOpenPaymentCases();};
+ $('mxStocks').onclick=()=>stock.scrollIntoView({block:'center'});
+ $('mxReport').onclick=()=>{
+  window.mxSyncReportScope?.();
+  window.mxReportsForToday();
+  openAdminModule('unifiedReportsPanel');
+ };
+ $('mxAllOrders').onclick=()=>list('all');
+ $('mxAllProducts').onclick=()=>{goods();$('storeProductSearch').focus();};
+ const clear=()=>{
+  $('mxPriceFlag').replaceChildren();$('mxPriceFlag').hidden=true;
+  tasks.replaceChildren();stock.replaceChildren();$('mxDailyMessage').textContent='';$('mxMailStatus').textContent='';
+  counters.forEach(id=>$(id).textContent='…');
+  $('mxUpdatedAt').textContent='';
+  showPending(null,'…');
+ };
+ window.mxResetToday=()=>{
+  $('mxTodayTests').value=$('unifiedReportsTests').value='all';
+  readId++;formId++;loadedAt=0;version=null;brand.open=false;save.disabled=true;title.value=sub.value='';hideStatus(msg);clear();
+ };
+ async function daily(){
+  if(!adminToken)return;
+  const seq=++readId,ctx=adminRequestContext();
+  try{
+    const d=await apiRequest('/api/admin/today'+($('mxTodayTests').value==='all'?'':'?tests='+encodeURIComponent($('mxTodayTests').value)));
+    if(seq!==readId||!adminRequestIsCurrent(ctx))return;
+    clear();loadedAt=Date.now();
+    const k=d.stats;
+    if(d.check_prices.length){
+      const flag=$('mxPriceFlag');flag.hidden=false;
+      flag.append(node('strong','Semak harga di bawah RM1.00'));
+      for(const item of d.check_prices){
+        const b=node('button',item.name+' · '+formatMoney(item.price_minor,'MYR')+' ↗','btn btn-secondary btn-small');
+        b.type='button';b.onclick=()=>{goods();$('storeProductSearch').value=item.sku;$('storeProductSearchForm').requestSubmit();$('storeProductSearch').focus();};flag.append(b);
+      }
+    }
+    $('mxSales').textContent=formatMoney(k.paid_minor,'MYR');
+    $('mxPacking').textContent=k.packing;
+    $('mxCasesCount').textContent=k.cases;
+    $('mxLow').textContent=k.low;
+    showPending(k);
+    $('mxUpdatedAt').textContent='Dikemas kini '+formatDate(d.as_of || loadedAt)+' MYT';
+    $('mxDailyMessage').textContent=k.urgent?k.urgent+' pesanan menunggu caj pos akan tamat dalam 15 minit.':'';
+    $('mxMailStatus').textContent=(d.mail_ready?'Tetapan e-mel tersedia. Semak jadual Cron untuk penghantaran.':'Notifikasi dalam akaun aktif. E-mel memerlukan binding EMAIL dan MXU_MAIL_FROM.')+(k.mail_issues?' Penghantaran gagal atau belum pasti ('+k.mail_issues+').':'');
+    for(const row of d.queue){
+      const b=node('button','');b.type='button';
+      const clock=row.status==='awaiting_payment';
+      b.append(node('strong',({awaiting_payment:'Sahkan pos',payment_review:'Semak resit',processing:'Bungkus'})[row.status]+' · '+row.order_reference.slice(0,12)),
+        node('small',(clock?'Tamat ':'Diterima ')+formatDate(clock?row.reserved_until:row.created_at)));
+      b.onclick=()=>{goods();window.physicalAdminOpenOrder(row.id);};tasks.append(b);
+    }
+    if(!d.queue.length)tasks.append(node('p','Tiada pesanan barang menunggu tindakan.'));
+    for(const item of d.stock){
+      const row=node('button','');row.type='button';
+      row.append(node('strong',item.available+' unit','mxQty'),node('span',item.name),node('small',item.sku));
+      row.onclick=()=>{goods();$('storeProductSearch').value=item.sku;$('storeProductSearchForm').requestSubmit();$('storeProductSearch').focus();};stock.append(row);
+    }
+    if(!d.stock.length)stock.append(node('p','Tiada stok aktif pada paras amaran.'));
+  }catch(e){
+    if(seq===readId&&adminRequestIsCurrent(ctx)){
+      clear();showPending(null,'Belum tersedia');
+      counters.forEach(id=>$(id).textContent='—');
+      $('mxDailyMessage').textContent='Ringkasan belum dapat dimuatkan. Semak sambungan dan tekan Muat semula.';
+    }
+  }
+ }
+ async function banner(write=false){
+  if(!adminToken)return;
+  const seq=++formId,ctx=adminRequestContext();save.disabled=true;
+  const current=()=>seq===formId&&adminRequestIsCurrent(ctx);
+  try{
+    if(write){
+      const data=await apiRequest('/api/admin/shop-banner',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({version,title:title.value,subtitle:sub.value})});
+      if(!current())return;version=data.version;showStatus(msg,'Sepanduk disimpan.','success');
+    }else{
+      version=null;
+      const {banner}=await apiRequest('/api/public/shop-banner');if(!current())return;
+      version=banner.version;title.value=banner.title;sub.value=banner.subtitle;hideStatus(msg);
+    }
+  }catch(e){if(current())showStatus(msg,e.message,'error');}
+  finally{if(current())save.disabled=version==null;}
+ }
+ window.mxSyncReportScope=()=>{ $('unifiedReportsTests').value=$('mxTodayTests').value; };
+ $('mxTodayTests').onchange=()=>{ $('mxSales').textContent='…'; daily(); };
+ brand.ontoggle=()=>{if(brand.open&&version===null)banner();};
+ $('mxBannerForm').onsubmit=e=>{e.preventDefault();if(!save.disabled)banner(true);};
+ $('mxBannerRefresh').onclick=()=>banner();
+ home.addEventListener('adminmoduleopen',()=>{clear();daily();});
+ const resume=()=>{
+  if(!document.hidden&&!home.hidden&&adminToken&&Date.now()-loadedAt>1000)daily();
+ };
+ document.addEventListener('visibilitychange',resume);
+ window.addEventListener('focus',resume);
+ $('systemPanel').addEventListener('adminmoduleopen',()=>{if(!loadedAt)daily();});
+ $('refreshButton').addEventListener('click',daily);
+ setInterval(()=>{if(adminToken&&!document.hidden&&!home.hidden&&Date.now()-loadedAt>45000)daily();},30000);
+ if(adminToken&&!$('adminSection').classList.contains('hidden'))daily();
+})();
+
 </script>
 </body>
 </html>
