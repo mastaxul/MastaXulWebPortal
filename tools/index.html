@@ -15,35 +15,74 @@
   <title>Masta Xul Universe | Semua Alat dalam Satu</title>
   <style>
     :root{--bg:#0b1020;--panel:#121a2d;--panel2:#17223a;--line:rgba(166,185,224,.14);--text:#edf3ff;--muted:#9baac7;--accent:#7c8cff;--accent2:#40d9c2;--danger:#ff7185;--success:#5ee0ad;--shadow:0 22px 60px rgba(0,0,0,.28);--radius:20px}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 15% 0%,rgba(88,108,255,.16),transparent 28%),radial-gradient(circle at 100% 10%,rgba(42,215,190,.10),transparent 25%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}a{color:inherit}.app{display:grid;grid-template-columns:258px minmax(0,1fr);min-height:100vh}.sidebar{border-right:1px solid var(--line);padding:26px 18px;background:rgba(9,14,29,.78);backdrop-filter:blur(18px);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 28px}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#8b8cff,#42d9c5);display:grid;place-items:center;color:#091321;font-weight:900;font-size:18px;box-shadow:0 10px 25px rgba(111,129,255,.28)}.brand strong{display:block;font-size:14px;letter-spacing:.2px}.brand span{display:block;font-size:11px;color:var(--muted);margin-top:3px}.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#7282a4;padding:0 12px;margin:12px 0 10px}.nav{display:grid;gap:7px}.nav button{border:1px solid transparent;background:transparent;color:#aebbd5;text-align:left;padding:12px 13px;border-radius:13px;display:flex;align-items:center;gap:12px;font-size:13px;transition:.2s}.nav button:hover{background:rgba(255,255,255,.045);color:#fff}.nav button.active{background:linear-gradient(100deg,rgba(124,140,255,.2),rgba(64,217,194,.07));border-color:rgba(124,140,255,.22);color:#fff}.nav-icon{width:24px;height:24px;display:grid;place-items:center;border-radius:8px;background:rgba(255,255,255,.06);font-size:13px}.side-bottom{margin-top:auto}.privacy-card{padding:14px;border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:15px;color:var(--muted);font-size:11px;line-height:1.6}.privacy-card b{color:#dbe7ff;display:block;margin-bottom:4px;font-size:12px}.copyright{font-size:10px;color:#6f7d99;padding:18px 8px 0;line-height:1.5}.main{min-width:0;padding:28px clamp(18px,3vw,42px) 36px;max-width:1600px;width:100%;margin:0 auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.eyebrow{color:var(--accent2);font-size:10px;text-transform:uppercase;letter-spacing:1.7px;font-weight:800}.topbar h1{font-size:clamp(23px,3vw,34px);margin:6px 0 0;letter-spacing:-1.1px}.top-actions{display:flex;align-items:center;gap:10px}.status-pill{border:1px solid rgba(94,224,173,.2);background:rgba(94,224,173,.08);color:#8df0c6;border-radius:999px;padding:9px 13px;font-size:11px;white-space:nowrap}.avatar{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#283c67,#1b8b86);display:grid;place-items:center;font-size:12px;font-weight:800}.hero{border:1px solid rgba(151,169,255,.18);background:linear-gradient(115deg,rgba(34,46,83,.9),rgba(17,35,51,.88));border-radius:24px;padding:clamp(22px,3vw,34px);position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:22px}.hero:after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(124,140,255,.22),transparent 68%);right:-70px;top:-150px;pointer-events:none}.hero-content{position:relative;z-index:1;max-width:720px}.hero h2{font-size:clamp(22px,3vw,31px);letter-spacing:-.8px;margin:9px 0}.hero p{color:#aebbd5;line-height:1.65;font-size:13px;max-width:650px;margin:0}.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}.tag{font-size:10px;color:#dce6ff;padding:7px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045)}.tool-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 26px}.tool-card{background:rgba(18,26,45,.8);border:1px solid var(--line);border-radius:16px;padding:15px;min-height:116px;cursor:pointer;transition:.2s;text-align:left;color:var(--text)}.tool-card:hover,.tool-card.active{transform:translateY(-2px);border-color:rgba(124,140,255,.5);background:rgba(35,46,78,.75)}.tool-card .mini-icon{width:31px;height:31px;border-radius:10px;display:grid;place-items:center;background:rgba(124,140,255,.13);margin-bottom:11px;font-size:15px}.tool-card strong{font-size:12px;display:block}.tool-card small{font-size:10px;color:var(--muted);display:block;margin-top:5px;line-height:1.45}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:6px 0 16px}.section-head h2{font-size:19px;margin:0;letter-spacing:-.4px}.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.tool-section{display:none;scroll-margin-top:18px}.tool-section.active{display:block}.workspace{background:rgba(18,26,45,.84);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(17px,2.3vw,25px);box-shadow:var(--shadow)}.workspace-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:18px}.field{display:grid;gap:7px;margin-bottom:15px}.field label,.field-label{font-size:11px;color:#c4d0e8;font-weight:700}.hint{font-size:10px;color:var(--muted);line-height:1.5}.input,select,textarea{width:100%;border:1px solid rgba(163,181,220,.17);background:#0d1527;color:#eaf1ff;border-radius:11px;padding:11px 12px;font-size:12px;min-width:0}.input::placeholder,textarea::placeholder{color:#71809d}select{appearance:auto}textarea{min-height:180px;resize:vertical;line-height:1.6}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:800;font-size:11px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}.btn:disabled{opacity:.45;cursor:not-allowed}.btn-primary{background:linear-gradient(110deg,#8994ff,#52d8c6);color:#091321;box-shadow:0 8px 22px rgba(99,132,255,.18)}.btn-primary:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}.btn-secondary{background:#202d49;border:1px solid rgba(163,181,220,.15);color:#dce6ff}.btn-secondary:hover:not(:disabled){background:#293958}.btn-ghost{background:transparent;border:1px solid var(--line);color:#b9c7e0}.btn-danger{background:rgba(255,113,133,.1);border:1px solid rgba(255,113,133,.18);color:#ff9aaa}.button-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.side-panel{border:1px solid var(--line);background:rgba(7,13,27,.38);border-radius:15px;padding:17px}.side-panel h3{font-size:12px;margin:0 0 12px}.side-panel p{font-size:11px;color:var(--muted);line-height:1.6;margin:0 0 10px}.info-list{display:grid;gap:10px}.info-item{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:10px;line-height:1.5}.info-item b{display:block;color:#dce6ff;font-size:11px;margin-bottom:2px}.bullet{width:22px;height:22px;flex:none;border-radius:7px;background:rgba(64,217,194,.1);color:var(--accent2);display:grid;place-items:center;font-size:11px}.dropzone{border:1px dashed rgba(148,168,219,.35);border-radius:15px;padding:24px 16px;text-align:center;background:rgba(8,14,28,.36);transition:.2s}.dropzone.dragover{border-color:var(--accent2);background:rgba(64,217,194,.08)}.dropzone .upload-icon{width:42px;height:42px;border-radius:13px;margin:0 auto 10px;display:grid;place-items:center;background:rgba(124,140,255,.14);font-size:19px}.dropzone strong{display:block;font-size:12px}.dropzone p{color:var(--muted);font-size:10px;margin:6px 0 13px}.file-input{display:none}.file-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:12px;margin-top:12px}.file-meta strong{font-size:11px;display:block;overflow-wrap:anywhere}.file-meta small{font-size:10px;color:var(--muted)}.mode-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.mode-option{border:1px solid var(--line);background:#0d1527;color:#c5d1e8;border-radius:12px;padding:13px;text-align:left}.mode-option.selected{border-color:var(--accent);background:rgba(124,140,255,.12)}.mode-option strong{font-size:12px;display:block}.mode-option small{font-size:10px;color:var(--muted);display:block;margin-top:4px}.estimate{font-size:10px;color:#8fe8d6;margin-top:6px}.progress-wrap{margin-top:14px;display:none}.progress-top{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-bottom:7px}.progress{height:7px;background:#26324a;border-radius:99px;overflow:hidden}.progress>span{display:block;width:0;height:100%;background:linear-gradient(90deg,#8994ff,#52d8c6);border-radius:99px;transition:width .2s}.result-box{display:none;margin-top:16px;border:1px solid rgba(94,224,173,.2);background:rgba(94,224,173,.055);border-radius:14px;padding:15px}.result-box.show{display:block}.result-box h3{margin:0 0 10px;font-size:12px}.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:rgba(5,13,26,.35);padding:10px;border-radius:10px}.stat small{display:block;color:var(--muted);font-size:9px}.stat b{font-size:13px;display:block;margin-top:4px}.note{border-left:2px solid var(--accent2);padding:9px 11px;background:rgba(64,217,194,.05);border-radius:0 9px 9px 0;color:#a9bad8;font-size:10px;line-height:1.55;margin-top:13px}.warn{border-left-color:#f1bd6a;background:rgba(241,189,106,.06)}.table-list{display:grid;gap:8px;margin-top:14px}.list-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);background:rgba(255,255,255,.02);border-radius:11px}.list-row .file-name{font-size:11px;overflow-wrap:anywhere}.list-row small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.list-row .file-size{font-size:10px;color:#b5c5e1;white-space:nowrap}.mini-btn{border:1px solid var(--line);background:transparent;color:#aab8d2;border-radius:8px;padding:6px 8px;font-size:10px}.mini-btn:hover{border-color:var(--danger);color:#ff9aaa}.output-list{display:grid;gap:9px;margin-top:14px}.output-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px;border-radius:11px;background:rgba(94,224,173,.05);border:1px solid rgba(94,224,173,.16)}.output-row strong{font-size:10px;overflow-wrap:anywhere;display:block}.output-row small{font-size:9px;color:var(--muted)}.preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.preview-card{border:1px solid var(--line);border-radius:12px;padding:9px;min-width:0}.preview-card small{color:var(--muted);font-size:9px;display:block;margin-bottom:7px}.preview-card img{width:100%;height:130px;object-fit:contain;background:#080d19;border-radius:8px}.image-queue{display:grid;gap:10px;margin-top:14px}.image-item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:11px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px}.image-item img{width:64px;height:55px;object-fit:cover;border-radius:8px;background:#080d19}.image-item strong{font-size:10px;display:block;overflow-wrap:anywhere}.image-item small{font-size:9px;color:var(--muted);display:block;margin-top:3px}.range-line{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--muted)}input[type=range]{width:100%;accent-color:#7c8cff}.video-preview{width:100%;max-height:250px;background:#05080f;border-radius:12px;margin-top:12px}.audio-preview{width:100%;margin-top:12px}.empty{padding:22px;text-align:center;color:var(--muted);font-size:11px;border:1px dashed var(--line);border-radius:12px}.section-footer{margin-top:25px;padding:17px 2px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#7584a3;font-size:10px;line-height:1.6}.section-footer strong{color:#aab9d5}.mobile-menu{display:none}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 15% 0%,rgba(88,108,255,.16),transparent 28%),radial-gradient(circle at 100% 10%,rgba(42,215,190,.10),transparent 25%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}a{color:inherit}.app{display:grid;grid-template-columns:258px minmax(0,1fr);min-height:100vh}.sidebar{border-right:1px solid var(--line);padding:26px 18px;background:rgba(9,14,29,.78);backdrop-filter:blur(18px);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 28px}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#8b8cff,#42d9c5);display:grid;place-items:center;color:#091321;font-weight:900;font-size:18px;box-shadow:0 10px 25px rgba(111,129,255,.28)}.brand strong{display:block;font-size:14px;letter-spacing:.2px}.brand span{display:block;font-size:11px;color:var(--muted);margin-top:3px}.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#7282a4;padding:0 12px;margin:12px 0 10px}.nav{display:grid;gap:7px}.nav button{border:1px solid transparent;background:transparent;color:#aebbd5;text-align:left;padding:12px 13px;border-radius:13px;display:flex;align-items:center;gap:12px;font-size:13px;transition:.2s}.nav button:hover{background:rgba(255,255,255,.045);color:#fff}.nav button.active{background:linear-gradient(100deg,rgba(124,140,255,.2),rgba(64,217,194,.07));border-color:rgba(124,140,255,.22);color:#fff}.nav-icon{width:24px;height:24px;display:grid;place-items:center;border-radius:8px;background:rgba(255,255,255,.06);font-size:13px}.side-bottom{margin-top:auto}.privacy-card{padding:14px;border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:15px;color:var(--muted);font-size:11px;line-height:1.6}.privacy-card b{color:#dbe7ff;display:block;margin-bottom:4px;font-size:12px}.copyright{font-size:10px;color:#6f7d99;padding:18px 8px 0;line-height:1.5}.main{min-width:0;padding:28px clamp(18px,3vw,42px) 36px;max-width:1600px;width:100%;margin:0 auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.eyebrow{color:var(--accent2);font-size:10px;text-transform:uppercase;letter-spacing:1.7px;font-weight:800}.topbar h1{font-size:clamp(23px,3vw,34px);margin:6px 0 0;letter-spacing:-1.1px}.top-actions{display:flex;align-items:center;gap:10px}.status-pill{border:1px solid rgba(94,224,173,.2);background:rgba(94,224,173,.08);color:#8df0c6;border-radius:999px;padding:9px 13px;font-size:11px;white-space:nowrap}.avatar{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#283c67,#1b8b86);display:grid;place-items:center;font-size:12px;font-weight:800}.hero{border:1px solid rgba(151,169,255,.18);background:linear-gradient(115deg,rgba(34,46,83,.9),rgba(17,35,51,.88));border-radius:24px;padding:clamp(22px,3vw,34px);position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:22px}.hero:after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(124,140,255,.22),transparent 68%);right:-70px;top:-150px;pointer-events:none}.hero-content{position:relative;z-index:1;max-width:720px}.hero h2{font-size:clamp(22px,3vw,31px);letter-spacing:-.8px;margin:9px 0}.hero p{color:#aebbd5;line-height:1.65;font-size:13px;max-width:650px;margin:0}.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}.tag{font-size:10px;color:#dce6ff;padding:7px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045)}.tool-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 26px}.tool-card{background:rgba(18,26,45,.8);border:1px solid var(--line);border-radius:16px;padding:15px;min-height:116px;cursor:pointer;transition:.2s;text-align:left;color:var(--text)}.tool-card:hover,.tool-card.active{transform:translateY(-2px);border-color:rgba(124,140,255,.5);background:rgba(35,46,78,.75)}.tool-card .mini-icon{width:31px;height:31px;border-radius:10px;display:grid;place-items:center;background:rgba(124,140,255,.13);margin-bottom:11px;font-size:15px}.tool-card strong{font-size:12px;display:block}.tool-card small{font-size:10px;color:var(--muted);display:block;margin-top:5px;line-height:1.45}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:6px 0 16px}.section-head h2{font-size:19px;margin:0;letter-spacing:-.4px}.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.tool-section{display:none;scroll-margin-top:18px}.tool-section.active{display:block}.workspace{background:rgba(18,26,45,.84);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(17px,2.3vw,25px);box-shadow:var(--shadow)}.workspace-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:18px}.field{display:grid;gap:7px;margin-bottom:15px}.field label,.field-label{font-size:11px;color:#c4d0e8;font-weight:700}.hint{font-size:10px;color:var(--muted);line-height:1.5}.input,select,textarea{width:100%;border:1px solid rgba(163,181,220,.17);background:#0d1527;color:#eaf1ff;border-radius:11px;padding:11px 12px;font-size:12px;min-width:0}.input::placeholder,textarea::placeholder{color:#71809d}select{appearance:auto}textarea{min-height:180px;resize:vertical;line-height:1.6}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:800;font-size:11px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}.btn:disabled{opacity:.45;cursor:not-allowed}.btn-primary{background:linear-gradient(110deg,#8994ff,#52d8c6);color:#091321;box-shadow:0 8px 22px rgba(99,132,255,.18)}.btn-primary:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}.btn-secondary{background:#202d49;border:1px solid rgba(163,181,220,.15);color:#dce6ff}.btn-secondary:hover:not(:disabled){background:#293958}.btn-ghost{background:transparent;border:1px solid var(--line);color:#b9c7e0}.btn-danger{background:rgba(255,113,133,.1);border:1px solid rgba(255,113,133,.18);color:#ff9aaa}.button-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.side-panel{border:1px solid var(--line);background:rgba(7,13,27,.38);border-radius:15px;padding:17px}.side-panel h3{font-size:12px;margin:0 0 12px}.side-panel p{font-size:11px;color:var(--muted);line-height:1.6;margin:0 0 10px}.info-list{display:grid;gap:10px}.info-item{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:10px;line-height:1.5}.info-item b{display:block;color:#dce6ff;font-size:11px;margin-bottom:2px}.bullet{width:22px;height:22px;flex:none;border-radius:7px;background:rgba(64,217,194,.1);color:var(--accent2);display:grid;place-items:center;font-size:11px}.dropzone{border:1px dashed rgba(148,168,219,.35);border-radius:15px;padding:24px 16px;text-align:center;background:rgba(8,14,28,.36);transition:.2s}.dropzone.dragover{border-color:var(--accent2);background:rgba(64,217,194,.08)}.dropzone .upload-icon{width:42px;height:42px;border-radius:13px;margin:0 auto 10px;display:grid;place-items:center;background:rgba(124,140,255,.14);font-size:19px}.dropzone strong{display:block;font-size:12px}.dropzone p{color:var(--muted);font-size:10px;margin:6px 0 13px}.file-input{position:absolute;left:50%;bottom:24px;width:1px;height:1px;padding:0;border:0;clip-path:inset(50%);overflow:hidden}.file-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:12px;margin-top:12px}.file-meta strong{font-size:11px;display:block;overflow-wrap:anywhere}.file-meta small{font-size:10px;color:var(--muted)}.mode-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.mode-option{border:1px solid var(--line);background:#0d1527;color:#c5d1e8;border-radius:12px;padding:13px;text-align:left}.mode-option.selected{border-color:var(--accent);background:rgba(124,140,255,.12)}.mode-option strong{font-size:12px;display:block}.mode-option small{font-size:10px;color:var(--muted);display:block;margin-top:4px}.estimate{font-size:10px;color:#8fe8d6;margin-top:6px}.progress-wrap{margin-top:14px;display:none}.progress-top{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-bottom:7px}.progress{height:7px;background:#26324a;border-radius:99px;overflow:hidden}.progress>span{display:block;width:0;height:100%;background:linear-gradient(90deg,#8994ff,#52d8c6);border-radius:99px;transition:width .2s}.result-box{display:none;margin-top:16px;border:1px solid rgba(94,224,173,.2);background:rgba(94,224,173,.055);border-radius:14px;padding:15px}.result-box.show{display:block}.result-box h3{margin:0 0 10px;font-size:12px}.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:rgba(5,13,26,.35);padding:10px;border-radius:10px}.stat small{display:block;color:var(--muted);font-size:9px}.stat b{font-size:13px;display:block;margin-top:4px}.note{border-left:2px solid var(--accent2);padding:9px 11px;background:rgba(64,217,194,.05);border-radius:0 9px 9px 0;color:#a9bad8;font-size:10px;line-height:1.55;margin-top:13px}.warn{border-left-color:#f1bd6a;background:rgba(241,189,106,.06)}.table-list{display:grid;gap:8px;margin-top:14px}.list-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);background:rgba(255,255,255,.02);border-radius:11px}.list-row .file-name{font-size:11px;overflow-wrap:anywhere}.list-row small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.list-row .file-size{font-size:10px;color:#b5c5e1;white-space:nowrap}.mini-btn{border:1px solid var(--line);background:transparent;color:#aab8d2;border-radius:8px;padding:6px 8px;font-size:10px}.mini-btn:hover{border-color:var(--danger);color:#ff9aaa}.output-list{display:grid;gap:9px;margin-top:14px}.output-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px;border-radius:11px;background:rgba(94,224,173,.05);border:1px solid rgba(94,224,173,.16)}.output-row strong{font-size:10px;overflow-wrap:anywhere;display:block}.output-row small{font-size:9px;color:var(--muted)}.preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.preview-card{border:1px solid var(--line);border-radius:12px;padding:9px;min-width:0}.preview-card small{color:var(--muted);font-size:9px;display:block;margin-bottom:7px}.preview-card img{width:100%;height:130px;object-fit:contain;background:#080d19;border-radius:8px}.image-queue{display:grid;gap:10px;margin-top:14px}.image-item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:11px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px}.image-item img{width:64px;height:55px;object-fit:cover;border-radius:8px;background:#080d19}.image-item strong{font-size:10px;display:block;overflow-wrap:anywhere}.image-item small{font-size:9px;color:var(--muted);display:block;margin-top:3px}.range-line{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--muted)}input[type=range]{width:100%;accent-color:#7c8cff}.video-preview{width:100%;max-height:250px;background:#05080f;border-radius:12px;margin-top:12px}.audio-preview{width:100%;margin-top:12px}.empty{padding:22px;text-align:center;color:var(--muted);font-size:11px;border:1px dashed var(--line);border-radius:12px}.section-footer{margin-top:25px;padding:17px 2px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#7584a3;font-size:10px;line-height:1.6}.section-footer strong{color:#aab9d5}.mobile-menu{display:none}
     @media(max-width:1100px){.tool-grid{grid-template-columns:repeat(3,1fr)}.workspace-grid{grid-template-columns:1fr}.side-panel{order:2}}
     .ui-language{width:auto;min-width:150px;padding:9px 30px 9px 11px;border:1px solid rgba(163,181,220,.2);border-radius:11px;background:#101a2d;color:#eaf1ff;font-size:11px;font-weight:700}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     @media(max-width:760px){.app{display:block}.topbar{flex-wrap:wrap}.ui-language{min-width:135px;max-width:145px}.sidebar{position:fixed;left:-275px;top:0;width:258px;transition:left .25s;box-shadow:var(--shadow)}.sidebar.open{left:0}.main{padding:18px 14px 28px}.mobile-menu{display:inline-flex}.topbar{align-items:flex-start}.top-actions{gap:7px}.status-pill{display:none}.tool-grid{grid-template-columns:repeat(2,1fr);gap:8px}.tool-card{min-height:105px;padding:12px}.hero{border-radius:18px}.two-col,.three-col{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.workspace{border-radius:16px}.result-stats{grid-template-columns:1fr 1fr}.list-row{grid-template-columns:minmax(0,1fr) auto}.list-row .file-size{display:none}.topbar h1{font-size:23px}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+    .batch-file{grid-template-columns:minmax(0,1fr) auto}
+    .batch-file .progress,.image-item .progress{margin-top:6px;height:4px}
+    .image-item small,.batch-file small{display:block;overflow-wrap:anywhere}
+    .failed .batch-status{color:var(--danger)}
+    .batch-summary:not(:empty){margin-top:14px;font-size:12px}
+    .result-box>.btn,.preview-grid{margin-top:12px}
+    .output-list,.image-queue,.table-list,.result-box,.stat,.preview-card{min-width:0;overflow-wrap:anywhere}
+    .btn:disabled,.mini-btn:disabled,.mode-option:disabled{cursor:not-allowed;opacity:.55}
+
+    /* Keep the file picker in the tab order and draw focus on its visible label. */
+    .dropzone{position:relative}
+    .dropzone:focus-within label{outline:2px solid var(--accent2);outline-offset:3px}
+    .dropzone label{cursor:pointer}
+    .dropzone:has(.file-input:disabled) label{opacity:.45;cursor:not-allowed}
+    .sidebar{overflow-y:auto;overscroll-behavior:contain}
+    .menu-backdrop{display:none}
+    .top-actions{flex-wrap:wrap;max-width:100%}
+    .workspace-grid>*,.field,.mode-option,.output-row>div,.file-meta>div,.topbar>div{min-width:0}
+    .workspace,.status-pill{overflow-wrap:anywhere}
+    .tool-section>.section-head h2:focus-visible,a.btn:focus-visible{outline:2px solid var(--accent2);outline-offset:4px}
+    @media(max-width:1100px){
+      .topbar{flex-wrap:wrap}
+      .workspace-grid{grid-template-columns:minmax(0,1fr)}
+    }
+    @media(max-width:760px){
+      .sidebar{height:100dvh;visibility:hidden;pointer-events:none;max-width:95vw}
+      .sidebar.open{visibility:visible;pointer-events:auto}
+      .sidebar.open + .menu-backdrop{display:block;position:fixed;inset:0;background:rgba(3,8,20,.65);z-index:4}
+      html.menu-open{overflow:hidden}
+      .sidebar .brand{gap:9px;padding-inline:0}
+      .brand-mark{flex:none}
+      #closeMenuBtn{flex:none;margin-left:auto;padding:10px 12px}
+      .ui-language{max-width:100%}
+    }
+    @media(max-width:360px){
+      .mode-row{grid-template-columns:minmax(0,1fr)}
+      .output-row{flex-wrap:wrap}
+    }
   </style>
 </head>
 <body>
 <div class="app">
   <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
-    <div class="brand"><div class="brand-mark">MX</div><div><strong>MASTA XUL UNIVERSE</strong><span>All-in-one creator tools</span></div></div>
+    <div class="brand"><div class="brand-mark">MX</div><div><strong>MASTA XUL UNIVERSE</strong><span>All-in-one creator tools</span></div><button class="btn btn-secondary mobile-menu" type="button" id="closeMenuBtn" aria-label="Tutup navigasi">✕</button></div>
     <div class="nav-label">Workspace</div>
     <nav class="nav">
-      <button class="active" data-target="tts"><span class="nav-icon">◉</span>Text to Speech</button>
-      <button data-target="pdfcompress"><span class="nav-icon">▤</span>PDF Compressor</button>
-      <button data-target="pdfconvert"><span class="nav-icon">⇄</span>PDF Converter</button>
-      <button data-target="mp3"><span class="nav-icon">♫</span>MP4 to MP3</button>
-      <button data-target="imagecompress"><span class="nav-icon">▧</span>Image Compressor</button>
+      <button class="active" data-target="tts"><span class="nav-icon" aria-hidden="true">◉</span>Text to Speech</button>
+      <button data-target="pdfcompress"><span class="nav-icon" aria-hidden="true">▤</span>PDF Compressor</button>
+      <button data-target="pdfconvert"><span class="nav-icon" aria-hidden="true">⇄</span>PDF Converter</button>
+      <button data-target="mp3"><span class="nav-icon" aria-hidden="true">♫</span>MP4 to MP3</button>
+      <button data-target="imagecompress"><span class="nav-icon" aria-hidden="true">▧</span>Image Compressor</button>
     </nav>
     <div class="side-bottom">
       <div class="privacy-card"><b>Privasi & pemprosesan</b>Fail diproses pada peranti anda apabila fungsi menyokong pemprosesan lokal. Fail tidak dimuat naik ke server aplikasi ini.</div>
       <div class="copyright">© 2026 Masta Xul Universe Venture.<br>All rights reserved.</div>
     </div>
   </aside>
+  <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
 
   <main class="main">
     <header class="topbar">
       <div style="display:flex;gap:10px;align-items:flex-start">
-        <button class="btn btn-secondary mobile-menu" id="menuBtn" aria-label="Buka navigasi">☰</button>
+        <button class="btn btn-secondary mobile-menu" id="menuBtn" aria-controls="sidebar" aria-expanded="false" aria-label="Buka navigasi">☰</button>
         <div><div class="eyebrow">Your digital productivity space</div><h1>Tools that get things done.</h1></div>
       </div>
       <div class="top-actions"><label class="sr-only" for="uiLanguage">Bahasa antarmuka</label><select id="uiLanguage" class="ui-language" aria-label="Bahasa antarmuka"><option value="id">🇮🇩 Bahasa Indonesia</option><option value="ms">🇲🇾 Bahasa Malaysia</option><option value="en">🇬🇧 English</option></select><span class="status-pill">● Browser-based workspace</span><div class="avatar" aria-label="Masta Xul">MX</div></div>
@@ -54,16 +93,16 @@
     </section>
 
     <section class="tool-grid" aria-label="Pilih aplikasi">
-      <button class="tool-card active" data-target="tts"><span class="mini-icon">◉</span><strong>Text to Speech</strong><small>Ubah narasi menjadi suara.</small></button>
-      <button class="tool-card" data-target="pdfcompress"><span class="mini-icon">▤</span><strong>PDF Compressor</strong><small>Kecilkan saiz dokumen PDF.</small></button>
-      <button class="tool-card" data-target="pdfconvert"><span class="mini-icon">⇄</span><strong>PDF Converter</strong><small>Konversi dokumen dan gambar.</small></button>
-      <button class="tool-card" data-target="mp3"><span class="mini-icon">♫</span><strong>MP4 to MP3</strong><small>Ekstrak audio daripada video.</small></button>
-      <button class="tool-card" data-target="imagecompress"><span class="mini-icon">▧</span><strong>Image Compressor</strong><small>Kompres banyak foto sekaligus.</small></button>
+      <button class="tool-card active" data-target="tts"><span class="mini-icon" aria-hidden="true">◉</span><strong>Text to Speech</strong><small>Ubah narasi menjadi suara.</small></button>
+      <button class="tool-card" data-target="pdfcompress"><span class="mini-icon" aria-hidden="true">▤</span><strong>PDF Compressor</strong><small>Kecilkan saiz dokumen PDF.</small></button>
+      <button class="tool-card" data-target="pdfconvert"><span class="mini-icon" aria-hidden="true">⇄</span><strong>PDF Converter</strong><small>Konversi dokumen dan gambar.</small></button>
+      <button class="tool-card" data-target="mp3"><span class="mini-icon" aria-hidden="true">♫</span><strong>MP4 to MP3</strong><small>Ekstrak audio daripada video.</small></button>
+      <button class="tool-card" data-target="imagecompress"><span class="mini-icon" aria-hidden="true">▧</span><strong>Image Compressor</strong><small>Kompres banyak foto sekaligus.</small></button>
     </section>
 
     <!-- TEXT TO SPEECH -->
-    <section class="tool-section active" id="tts">
-      <div class="section-head"><div><h2>Text to Speech Studio</h2><p>Masukkan narasi, pilih karakter suara dan dengarkan preview.</p></div><span class="tag">TTS / AUDIO</span></div>
+    <section class="tool-section active" id="tts" aria-labelledby="ttsHeading">
+      <div class="section-head"><div><h2 id="ttsHeading" tabindex="-1">Text to Speech Studio</h2><p>Masukkan narasi, pilih karakter suara dan dengarkan preview.</p></div><span class="tag">TTS / AUDIO</span></div>
       <div class="workspace"><div class="workspace-grid">
         <div>
           <div class="field"><label for="ttsText">Narasi</label><textarea id="ttsText" placeholder="Tuliskan narasi anda di sini... Tidak ada batas karakter yang ditetapkan oleh aplikasi. Batas praktis bergantung pada browser atau layanan TTS yang digunakan."></textarea><div class="hint" id="charCount">0 karakter</div></div>
@@ -76,7 +115,7 @@
             <div class="field"><label for="ttsMood">Emosi / vibe</label><select id="ttsMood"><option value="cheerful">Ceria & bersemangat</option><option value="calm">Tenang & lembut</option><option value="sad">Sedih & sayu</option><option value="poetic">Puitis & mendalam</option><option value="professional">Profesional</option><option value="dramatic">Dramatik</option></select></div>
           </div>
           <div class="button-row"><button class="btn btn-primary" id="ttsPreview">▶ Preview suara</button><button class="btn btn-secondary" id="ttsStop">■ Hentikan</button><button class="btn btn-primary" id="ttsGenerate">↓ Generate & Download MP3</button></div>
-          <div class="progress-wrap" id="ttsProgressWrap"><div class="progress-top"><span id="ttsProgressText">Menyiapkan audio...</span><span id="ttsProgressPct">0%</span></div><div class="progress"><span id="ttsProgressBar"></span></div></div>
+          <div class="progress-wrap" id="ttsProgressWrap"><div class="progress-top"><span id="ttsProgressText" role="status">Menyiapkan audio...</span><span id="ttsProgressPct">0%</span></div><div class="progress"><span id="ttsProgressBar"></span></div></div>
           <div class="result-box" id="ttsResult"><h3>Audio siap</h3><audio class="audio-preview" id="ttsAudio" controls></audio><div class="button-row" style="margin-top:12px"><a class="btn btn-primary" id="ttsDownload" download="masta-xul-narration.mp3">Download MP3</a></div></div>
         </div>
         <aside class="side-panel"><h3>Pengaturan audio</h3><div class="info-list">
@@ -93,19 +132,19 @@
     </section>
 
     <!-- PDF COMPRESSOR -->
-    <section class="tool-section" id="pdfcompress">
-      <div class="section-head"><div><h2>PDF Compressor</h2><p>Kompres PDF secara lokal dengan dua tingkat pemrosesan.</p></div><span class="tag">PDF / OPTIMIZE</span></div>
+    <section class="tool-section" id="pdfcompress" aria-labelledby="pdfcompressHeading">
+      <div class="section-head"><div><h2 id="pdfcompressHeading" tabindex="-1">PDF Compressor</h2><p>Kompres PDF secara lokal dengan dua tingkat pemrosesan.</p></div><span class="tag">PDF / OPTIMIZE</span></div>
       <div class="workspace"><div class="workspace-grid">
         <div>
-          <div class="dropzone" id="pdfDrop"><div class="upload-icon">⇧</div><strong>Seret fail PDF ke sini</strong><p>atau pilih fail daripada peranti anda. Format PDF sahaja.</p><label class="btn btn-secondary" for="pdfInput">Upload PDF</label><input class="file-input" id="pdfInput" type="file" accept="application/pdf,.pdf" /></div>
+          <div class="dropzone" id="pdfDrop"><div class="upload-icon" aria-hidden="true">⇧</div><strong>Seret fail PDF ke sini</strong><p>atau pilih fail daripada peranti anda. Format PDF sahaja.</p><label class="btn btn-secondary" for="pdfInput">Upload PDF</label><input class="file-input" id="pdfInput" type="file" accept="application/pdf,.pdf" /></div>
           <div id="pdfFileMeta"></div>
           <div class="mode-row">
-            <button class="mode-option selected" data-mode="normal" id="pdfNormal"><strong>Normal</strong><small>Susun semula struktur PDF tanpa merasterkan halaman.</small><div class="estimate" id="pdfNormalEstimate">Anggaran: menunggu fail</div></button>
-            <button class="mode-option" data-mode="strong" id="pdfStrong"><strong>Strong</strong><small>Kompresi visual lebih kuat dengan halaman dirender semula.</small><div class="estimate" id="pdfStrongEstimate">Anggaran: menunggu fail</div></button>
+            <button class="mode-option selected" data-mode="normal" id="pdfNormal" aria-pressed="true"><strong>Normal</strong><small>Susun semula struktur PDF tanpa merasterkan halaman.</small><div class="estimate" id="pdfNormalEstimate">Anggaran: menunggu fail</div></button>
+            <button class="mode-option" data-mode="strong" id="pdfStrong" aria-pressed="false"><strong>Strong</strong><small>Kompresi visual lebih kuat dengan halaman dirender semula.</small><div class="estimate" id="pdfStrongEstimate">Anggaran: menunggu fail</div></button>
           </div>
           <div class="note warn">Mode Strong merasterkan halaman. Teks mungkin tidak lagi boleh dipilih atau dicari. Anggaran saiz hanyalah indikasi; hasil sebenar bergantung pada kandungan PDF.</div>
           <div class="button-row" style="margin-top:15px"><button class="btn btn-primary" id="pdfCompressBtn" disabled>Compress PDF</button></div>
-          <div class="progress-wrap" id="pdfProgressWrap"><div class="progress-top"><span id="pdfProgressText">Memproses PDF...</span><span id="pdfProgressPct">0%</span></div><div class="progress"><span id="pdfProgressBar"></span></div></div>
+          <div class="progress-wrap" id="pdfProgressWrap"><div class="progress-top"><span id="pdfProgressText" role="status">Memproses PDF...</span><span id="pdfProgressPct">0%</span></div><div class="progress"><span id="pdfProgressBar"></span></div></div>
           <div class="result-box" id="pdfResult"><h3>Kompresi selesai</h3><div class="result-stats"><div class="stat"><small>Saiz asal</small><b id="pdfBefore">—</b></div><div class="stat"><small>Saiz hasil</small><b id="pdfAfter">—</b></div><div class="stat"><small>Penjimatan</small><b id="pdfSaving">—</b></div></div><div class="button-row" style="margin-top:13px"><a class="btn btn-primary" id="pdfDownload" download="compressed.pdf">Download PDF</a></div></div>
         </div>
         <aside class="side-panel"><h3>Bagaimana ia berfungsi?</h3><div class="info-list"><div class="info-item"><span class="bullet">N</span><div><b>Normal</b>PDF dibuka dan disimpan semula menggunakan pdf-lib. Tidak menjamin saiz lebih kecil untuk setiap fail.</div></div><div class="info-item"><span class="bullet">S</span><div><b>Strong</b>Setiap halaman dirender ke imej JPEG dan dibina semula sebagai PDF. Saiz mungkin lebih kecil tetapi teks menjadi imej.</div></div><div class="info-item"><span class="bullet">L</span><div><b>Local processing</b>Fail diproses dalam browser. Fail besar memerlukan RAM dan masa pemprosesan yang lebih tinggi.</div></div></div><div class="note">Tiada had penggunaan yang ditetapkan oleh aplikasi. Had praktikal tetap bergantung pada memori browser, saiz fail dan peranti.</div></aside>
@@ -113,16 +152,16 @@
     </section>
 
     <!-- PDF CONVERTER -->
-    <section class="tool-section" id="pdfconvert">
-      <div class="section-head"><div><h2>PDF Converter</h2><p>Konversi multi-file untuk PDF, Word, Excel dan gambar.</p></div><span class="tag">DOCUMENT / CONVERT</span></div>
+    <section class="tool-section" id="pdfconvert" aria-labelledby="pdfconvertHeading">
+      <div class="section-head"><div><h2 id="pdfconvertHeading" tabindex="-1">PDF Converter</h2><p>Konversi multi-file untuk PDF, Word, Excel dan gambar.</p></div><span class="tag">DOCUMENT / CONVERT</span></div>
       <div class="workspace"><div class="workspace-grid">
         <div>
-          <div class="field"><label for="convertType">Format konversi</label><select id="convertType"><option value="pdf-docx">PDF ke Word (DOCX)</option><option value="pdf-xlsx">PDF ke Excel (XLSX)</option><option value="pdf-jpg">PDF ke Gambar (JPG)</option><option value="docx-pdf">Word (DOCX) ke PDF</option><option value="xlsx-pdf">Excel (XLSX) ke PDF</option><option value="image-pdf">Gambar (JPG/PNG) ke PDF</option></select></div>
-          <div class="dropzone" id="convertDrop"><div class="upload-icon">⇧</div><strong>Seret beberapa fail ke sini</strong><p>Jenis fail yang diterima akan berubah mengikut format konversi.</p><label class="btn btn-secondary" for="convertInput">Upload Files</label><input class="file-input" id="convertInput" type="file" multiple /></div>
+          <div class="field"><label for="convertType">Format konversi</label><select id="convertType"><option value="pdf-docx">PDF ke Word (DOCX)</option><option value="pdf-xlsx">PDF ke Excel (XLSX)</option><option value="pdf-jpg">PDF ke Gambar (JPG)</option><option value="docx-pdf">Word (DOCX) ke PDF</option><option value="xlsx-pdf">Excel (XLSX) ke PDF</option><option value="image-pdf">Gambar (JPG/PNG/WebP) ke PDF</option></select></div>
+          <div class="dropzone" id="convertDrop"><div class="upload-icon" aria-hidden="true">⇧</div><strong>Seret beberapa fail ke sini</strong><p>Jenis fail yang diterima akan berubah mengikut format konversi.</p><label class="btn btn-secondary" for="convertInput">Upload Files</label><input class="file-input" id="convertInput" type="file" multiple /></div>
           <div class="section-head" style="margin-top:18px;margin-bottom:8px"><div><h2 style="font-size:13px">Daftar file</h2><p>Periksa dan hapus file sebelum konversi.</p></div><button class="mini-btn" id="clearConvert">Clear all</button></div>
           <div class="table-list" id="convertQueue"><div class="empty">Belum ada fail dipilih.</div></div>
           <div class="button-row" style="margin-top:14px"><button class="btn btn-primary" id="convertBtn" disabled>Convert files</button><button class="btn btn-secondary" id="downloadAllConvert" disabled>↓ Download All ZIP</button></div>
-          <div class="progress-wrap" id="convertProgressWrap"><div class="progress-top"><span id="convertProgressText">Menunggu...</span><span id="convertProgressPct">0%</span></div><div class="progress"><span id="convertProgressBar"></span></div></div>
+          <div class="progress-wrap" id="convertProgressWrap"><div class="progress-top"><span id="convertProgressText" role="status">Menunggu...</span><span id="convertProgressPct">0%</span></div><div class="progress"><span id="convertProgressBar"></span></div></div>
           <div class="output-list" id="convertOutputs"></div>
         </div>
         <aside class="side-panel"><h3>Nota kualiti konversi</h3><div class="info-list"><div class="info-item"><span class="bullet">1</span><div><b>PDF ke Word / Excel</b>Teks diekstrak daripada PDF. Susun atur kompleks, jadual, imej dan kolum mungkin memerlukan pembetulan manual.</div></div><div class="info-item"><span class="bullet">2</span><div><b>Word / Excel ke PDF</b>Dokumen dirender melalui HTML dalam browser. Font atau objek khusus mungkin berubah.</div></div><div class="info-item"><span class="bullet">3</span><div><b>PDF ke JPG</b>Setiap halaman PDF menjadi satu imej JPG. Fail multi-halaman akan dibungkus sebagai ZIP untuk muat turun individu.</div></div></div><div class="note warn">Konversi dijalankan dengan library browser. Ia bukan pengganti sempurna Microsoft Office atau Adobe Acrobat, khususnya bagi dokumen kompleks dan PDF imbasan.</div></aside>
@@ -130,16 +169,16 @@
     </section>
 
     <!-- MP4 TO MP3 -->
-    <section class="tool-section" id="mp3">
-      <div class="section-head"><div><h2>MP4 to MP3 Converter</h2><p>Ekstrak trek audio daripada video MP4.</p></div><span class="tag">VIDEO / AUDIO</span></div>
+    <section class="tool-section" id="mp3" aria-labelledby="mp3Heading">
+      <div class="section-head"><div><h2 id="mp3Heading" tabindex="-1">MP4 to MP3 Converter</h2><p>Ekstrak trek audio daripada video MP4.</p></div><span class="tag">VIDEO / AUDIO</span></div>
       <div class="workspace"><div class="workspace-grid">
         <div>
-          <div class="dropzone" id="videoDrop"><div class="upload-icon">▶</div><strong>Seret video MP4 ke sini</strong><p>atau pilih video daripada peranti anda.</p><label class="btn btn-secondary" for="videoInput">Upload MP4</label><input class="file-input" id="videoInput" type="file" accept="video/mp4,.mp4" /></div>
+          <div class="dropzone" id="videoDrop"><div class="upload-icon" aria-hidden="true">▶</div><strong>Seret video MP4 ke sini</strong><p>atau pilih video daripada peranti anda.</p><label class="btn btn-secondary" for="videoInput">Upload MP4</label><input class="file-input" id="videoInput" type="file" accept="video/mp4,.mp4" /></div>
           <video id="videoPreview" class="video-preview" controls playsinline style="display:none"></video>
           <div id="videoMeta"></div>
           <div class="field" style="margin-top:15px"><label for="mp3Bitrate">Kualiti audio</label><select id="mp3Bitrate"><option value="128">128 kbps - Saiz kecil</option><option value="192" selected>192 kbps - Seimbang</option><option value="256">256 kbps - Kualiti tinggi</option><option value="320">320 kbps - Kualiti maksimum MP3</option></select></div>
           <div class="button-row"><button class="btn btn-primary" id="mp3ConvertBtn" disabled>Convert to MP3</button></div>
-          <div class="progress-wrap" id="mp3ProgressWrap"><div class="progress-top"><span id="mp3ProgressText">Memuatkan enjin audio...</span><span id="mp3ProgressPct">0%</span></div><div class="progress"><span id="mp3ProgressBar"></span></div></div>
+          <div class="progress-wrap" id="mp3ProgressWrap"><div class="progress-top"><span id="mp3ProgressText" role="status">Memuatkan enjin audio...</span><span id="mp3ProgressPct">0%</span></div><div class="progress"><span id="mp3ProgressBar"></span></div></div>
           <div class="result-box" id="mp3Result"><h3>Audio berjaya diekstrak</h3><audio class="audio-preview" id="mp3Audio" controls></audio><div class="file-meta"><div><strong id="mp3FileName">audio.mp3</strong><small id="mp3FileSize">—</small></div><span class="tag">MP3</span></div><div class="button-row" style="margin-top:12px"><a class="btn btn-primary" id="mp3Download" download="audio.mp3">Download MP3</a></div></div>
         </div>
         <aside class="side-panel"><h3>Ekstraksi audio</h3><div class="info-list"><div class="info-item"><span class="bullet">1</span><div><b>FFmpeg WebAssembly</b>Enjin FFmpeg dimuatkan apabila diperlukan dan berjalan dalam browser.</div></div><div class="info-item"><span class="bullet">2</span><div><b>Pilihan bitrate</b>Bitrate lebih tinggi biasanya menghasilkan fail lebih besar. Ia tidak boleh menambah kualiti audio asal yang tiada dalam video.</div></div><div class="info-item"><span class="bullet">3</span><div><b>Peranti</b>Video besar mungkin memerlukan RAM tinggi dan masa pemprosesan yang panjang.</div></div></div><div class="note warn">Muat turun pertama kali memerlukan internet untuk mendapatkan FFmpeg WebAssembly daripada CDN. Sesetengah browser mungkin menyekat pemprosesan fail yang sangat besar.</div></aside>
@@ -147,23 +186,23 @@
     </section>
 
     <!-- IMAGE COMPRESSOR -->
-    <section class="tool-section" id="imagecompress">
-      <div class="section-head"><div><h2>Image Compressor</h2><p>Kompres JPG, JPEG, PNG dan WEBP secara batch.</p></div><span class="tag">IMAGE / OPTIMIZE</span></div>
+    <section class="tool-section" id="imagecompress" aria-labelledby="imagecompressHeading">
+      <div class="section-head"><div><h2 id="imagecompressHeading" tabindex="-1">Image Compressor</h2><p>Kompres JPG, JPEG, PNG dan WEBP secara batch.</p></div><span class="tag">IMAGE / OPTIMIZE</span></div>
       <div class="workspace"><div class="workspace-grid">
         <div>
-          <div class="dropzone" id="imageDrop"><div class="upload-icon">▧</div><strong>Seret banyak gambar ke sini</strong><p>JPG, JPEG, PNG dan WEBP disokong.</p><label class="btn btn-secondary" for="imageInput">Upload Images</label><input class="file-input" id="imageInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple /></div>
+          <div class="dropzone" id="imageDrop"><div class="upload-icon" aria-hidden="true">▧</div><strong>Seret banyak gambar ke sini</strong><p>JPG, JPEG, PNG dan WEBP disokong.</p><label class="btn btn-secondary" for="imageInput">Upload Images</label><input class="file-input" id="imageInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple /></div>
           <div class="two-col" style="margin-top:15px">
             <div class="field"><label for="imageMode">Mode kompresi</label><select id="imageMode"><option value="normal">Normal</option><option value="strong">Strong</option><option value="custom">Custom</option></select></div>
             <div class="field"><label for="imageFormat">Format output</label><select id="imageFormat"><option value="auto">Auto (kekalkan format)</option><option value="image/jpeg">JPG</option><option value="image/webp">WEBP</option><option value="image/png">PNG</option></select></div>
           </div>
-          <div class="field"><div class="range-line"><label for="imageQuality">Kualitas output</label><b id="qualityValue">78%</b></div><input id="imageQuality" type="range" min="1" max="100" value="78" /><div class="hint">Kualitas hanya memengaruhi format lossy seperti JPG dan WEBP. PNG tetap lossless.</div></div>
+          <div class="field"><div class="range-line"><label for="imageQuality">Kualitas output</label><b id="qualityValue">82%</b></div><input id="imageQuality" type="range" min="1" max="100" value="82" /><div class="hint">Kualitas hanya memengaruhi format lossy seperti JPG dan WEBP. PNG tetap lossless.</div></div>
           <div class="two-col">
             <div class="field"><label for="maxWidth">Lebar maksimum (px)</label><input class="input" id="maxWidth" type="number" min="0" placeholder="0 = asal" value="0" /></div>
             <div class="field"><label for="maxHeight">Tinggi maksimum (px)</label><input class="input" id="maxHeight" type="number" min="0" placeholder="0 = asal" value="0" /></div>
           </div>
           <div class="table-list" id="imageEstimates"><div class="empty">Estimasi saiz akan dipaparkan selepas gambar dipilih.</div></div>
           <div class="button-row"><button class="btn btn-primary" id="imageCompressBtn" disabled>Compress Images</button><button class="btn btn-secondary" id="imageDownloadAll" disabled>↓ Download All ZIP</button></div>
-          <div class="progress-wrap" id="imageProgressWrap"><div class="progress-top"><span id="imageProgressText">Memproses gambar...</span><span id="imageProgressPct">0%</span></div><div class="progress"><span id="imageProgressBar"></span></div></div>
+          <div class="progress-wrap" id="imageProgressWrap"><div class="progress-top"><span id="imageProgressText" role="status">Memproses gambar...</span><span id="imageProgressPct">0%</span></div><div class="progress"><span id="imageProgressBar"></span></div></div>
           <div class="image-queue" id="imageQueue"><div class="empty">Belum ada gambar dipilih.</div></div>
           <div class="output-list" id="imageOutputs"></div>
         </div>
@@ -182,6 +221,11 @@
 
   // Interface language: Indonesian by default, with Malay and English options.
   const I18N = {
+    'Navigasi utama':["Navigasi utama", "Navigasi utama", "Main navigation"],
+    'Tutup navigasi':["Tutup navigasi", "Tutup navigasi", "Close navigation"],
+    'Pilih aplikasi':["Pilih alat", "Pilih alat", "Choose a tool"],
+    'Normal':["Normal", "Biasa", "Normal"],
+    'Gagal':["Gagal", "Gagal", "Failed"],
     'All-in-one creator tools':['Alat kreator serba ada','Alat pencipta serba lengkap','All-in-one creator tools'],
     'Text to Speech':['Teks ke Suara','Teks ke Suara','Text to Speech'],
     'MP4 to MP3':['MP4 ke MP3','MP4 ke MP3','MP4 to MP3'],
@@ -273,7 +317,7 @@
     'Susun semula struktur PDF tanpa merasterkan halaman.':['Simpan ulang struktur PDF tanpa merasterisasi halaman.','Susun semula struktur PDF tanpa meraster halaman.','Resave the PDF structure without rasterizing pages.'],
     'Anggaran: menunggu fail':['Perkiraan: menunggu file','Anggaran: menunggu fail','Estimate: waiting for file'],
     'Kompresi visual lebih kuat dengan halaman dirender semula.':['Kompresi visual lebih kuat dengan merender ulang halaman.','Mampatan visual lebih kuat dengan halaman dirender semula.','Stronger visual compression by re-rendering pages.'],
-    'Mode Strong merasterkan halaman. Teks mungkin tidak lagi boleh dipilih atau dicari. Anggaran saiz hanyalah indikasi; hasil sebenar bergantung pada kandungan PDF.':['Mode Strong merasterisasi halaman. Teks mungkin tidak lagi dapat dipilih atau dicari. Perkiraan ukuran hanya indikasi; hasil sebenarnya bergantung pada isi PDF.','Mod Strong meraster halaman. Teks mungkin tidak lagi boleh dipilih atau dicari. Anggaran saiz hanyalah petunjuk; hasil sebenar bergantung pada kandungan PDF.','Strong mode rasterizes pages. Text may no longer be selectable or searchable. Size estimates are indicative; actual results depend on the PDF content.'],
+    'Mode Strong merasterkan halaman. Teks mungkin tidak lagi boleh dipilih atau dicari. Anggaran saiz hanyalah indikasi; hasil sebenar bergantung pada kandungan PDF.':["Mode Kuat mengubah halaman menjadi gambar. Teks mungkin tidak dapat dipilih atau dicari. Ukuran akhir bergantung pada isi PDF.", "Mod Tinggi menukar halaman kepada imej. Teks mungkin tidak lagi boleh dipilih atau dicari. Saiz akhir bergantung pada kandungan PDF.", "Strong mode turns pages into images. Text may no longer be selectable or searchable. The final size depends on the PDF content."],
     'Compress PDF':['Kompres PDF','Mampatkan PDF','Compress PDF'],
     'Memproses PDF...':['Memproses PDF...','Memproses PDF...','Processing PDF...'],
     'Kompresi selesai':['Kompresi selesai','Pemampatan selesai','Compression complete'],
@@ -295,11 +339,11 @@
     'PDF ke Gambar (JPG)':['PDF ke Gambar (JPG)','PDF ke Imej (JPG)','PDF to Image (JPG)'],
     'Word (DOCX) ke PDF':['Word (DOCX) ke PDF','Word (DOCX) ke PDF','Word (DOCX) to PDF'],
     'Excel (XLSX) ke PDF':['Excel (XLSX) ke PDF','Excel (XLSX) ke PDF','Excel (XLSX) to PDF'],
-    'Gambar (JPG/PNG) ke PDF':['Gambar (JPG/PNG) ke PDF','Imej (JPG/PNG) ke PDF','Image (JPG/PNG) to PDF'],
+    'Gambar (JPG/PNG/WebP) ke PDF':["Gambar (JPG/PNG/WebP) ke PDF", "Imej (JPG/PNG/WebP) ke PDF", "Image (JPG/PNG/WebP) to PDF"],
     'Seret beberapa fail ke sini':['Seret beberapa file ke sini','Seret beberapa fail ke sini','Drag multiple files here'],
     'Jenis fail yang diterima akan berubah mengikut format konversi.':['Jenis file yang diterima akan berubah sesuai format konversi.','Jenis fail yang diterima akan berubah mengikut format penukaran.','Accepted file types change based on the selected conversion format.'],
     'Upload Files':['Unggah File','Muat Naik Fail','Upload Files'],
-    'Daftar file':['Daftar file','Senarai fail','Daftar file'],
+    'Daftar file':["Daftar file", "Senarai fail", "File list"],
     'Periksa dan hapus file sebelum konversi.':['Periksa dan hapus file sebelum konversi.','Semak dan buang fail sebelum penukaran.','Review and remove files before conversion.'],
     'Clear all':['Hapus semua','Kosongkan semua','Clear all'],
     'Belum ada fail dipilih.':['Belum ada file yang dipilih.','Belum ada fail dipilih.','No files selected yet.'],
@@ -310,9 +354,9 @@
     'PDF ke Word / Excel':['PDF ke Word / Excel','PDF ke Word / Excel','PDF to Word / Excel'],
     'Teks diekstrak daripada PDF. Susun atur kompleks, jadual, imej dan kolum mungkin memerlukan pembetulan manual.':['Teks diekstrak dari PDF. Tata letak kompleks, tabel, gambar, dan kolom mungkin perlu diperbaiki secara manual.','Teks diekstrak daripada PDF. Susun atur kompleks, jadual, imej dan lajur mungkin memerlukan pembetulan manual.','Text is extracted from the PDF. Complex layouts, tables, images, and columns may need manual correction.'],
     'Word / Excel ke PDF':['Word / Excel ke PDF','Word / Excel ke PDF','Word / Excel to PDF'],
-    'Dokumen dirender melalui HTML dalam browser. Font atau objek khusus mungkin berubah.':['Dokumen dirender melalui HTML di browser. Font atau objek khusus mungkin berubah.','Dokumen dirender melalui HTML dalam pelayar. Fon atau objek khusus mungkin berubah.','Documents are rendered through HTML in the browser. Special fonts or objects may change.'],
+    'Dokumen dirender melalui HTML dalam browser. Font atau objek khusus mungkin berubah.':["PDF dibuat melalui HTML dari teks dokumen, gambar yang didukung di Word, dan nilai yang tersimpan di Excel. Tata letak bisa berubah dan objek kompleks mungkin tidak disertakan.", "PDF dijana melalui HTML daripada teks dokumen, imej yang disokong dalam Word dan nilai yang disimpan dalam Excel. Susun atur boleh berubah dan objek kompleks mungkin tertinggal.", "PDFs are rendered via HTML using document text, supported Word images and saved Excel values. Layouts may change and complex objects may be omitted."],
     'PDF ke JPG':['PDF ke JPG','PDF ke JPG','PDF to JPG'],
-    'Setiap halaman PDF menjadi satu imej JPG. Fail multi-halaman akan dibungkus sebagai ZIP untuk muat turun individu.':['Setiap halaman PDF menjadi satu gambar JPG. PDF multi-halaman akan dikemas dalam ZIP untuk diunduh.','Setiap halaman PDF menjadi satu imej JPG. PDF berbilang halaman akan dibungkus sebagai ZIP untuk dimuat turun.','Each PDF page becomes a JPG image. Multi-page PDFs are packaged in a ZIP for download.'],
+    'Setiap halaman PDF menjadi satu imej JPG. Fail multi-halaman akan dibungkus sebagai ZIP untuk muat turun individu.':["Setiap halaman menjadi satu gambar JPG. Unduh satu per satu atau pilih Unduh Semua (ZIP) untuk semua hasil.", "Setiap halaman menjadi satu imej JPG. Muat turun satu per satu atau pilih Muat Turun Semua (ZIP) untuk semua hasil.", "Each page becomes a JPG. Download pages individually or choose Download All ZIP to get all results in one archive."],
     'Konversi dijalankan dengan library browser. Ia bukan pengganti sempurna Microsoft Office atau Adobe Acrobat, khususnya bagi dokumen kompleks dan PDF imbasan.':['Konversi dijalankan menggunakan library browser. Hasilnya bukan pengganti sempurna Microsoft Office atau Adobe Acrobat, terutama untuk dokumen kompleks dan PDF hasil pemindaian.','Penukaran dijalankan menggunakan pustaka pelayar. Ia bukan pengganti sempurna Microsoft Office atau Adobe Acrobat, khususnya bagi dokumen kompleks dan PDF imbasan.','Conversion runs using browser libraries. It is not a perfect replacement for Microsoft Office or Adobe Acrobat, especially for complex documents and scanned PDFs.'],
     'MP4 to MP3 Converter':['Konverter MP4 ke MP3','Penukar MP4 ke MP3','MP4 to MP3 Converter'],
     'Ekstrak trek audio daripada video MP4.':['Ekstrak trek audio dari video MP4.','Ekstrak trek audio daripada video MP4.','Extract the audio track from an MP4 video.'],
@@ -341,11 +385,11 @@
     'JPG, JPEG, PNG dan WEBP disokong.':['Format JPG, JPEG, PNG, dan WEBP didukung.','JPG, JPEG, PNG dan WEBP disokong.','JPG, JPEG, PNG, and WEBP are supported.'],
     'Upload Images':['Unggah Gambar','Muat Naik Imej','Upload Images'],
     'Mode kompresi':['Mode kompresi','Mod mampatan','Compression mode'],
-    'Strong':['Strong','Strong','Strong'],
+    'Strong':["Kuat", "Tinggi", "Strong"],
     'Custom':['Kustom','Tersuai','Custom'],
-    'Format output':['Format output','Format output','Output format'],
+    'Format output':["Format keluaran", "Format output", "Output format"],
     'Auto (kekalkan format)':['Otomatis (pertahankan format)','Auto (kekalkan format)','Auto (keep original format)'],
-    'Kualitas output':['Kualitas output','Kualitas output','Output quality'],
+    'Kualitas output':["Kualitas keluaran", "Kualiti output", "Output quality"],
     'Kualitas hanya memengaruhi format lossy seperti JPG dan WEBP. PNG tetap lossless.':['Kualitas hanya memengaruhi format lossy seperti JPG dan WEBP. PNG tetap lossless.','Kualiti hanya memberi kesan kepada format lossy seperti JPG dan WEBP. PNG kekal tanpa kehilangan data.','Quality only affects lossy formats such as JPG and WEBP. PNG remains lossless.'],
     'Lebar maksimum (px)':['Lebar maksimum (px)','Lebar maksimum (px)','Maximum width (px)'],
     'Tinggi maksimum (px)':['Tinggi maksimum (px)','Tinggi maksimum (px)','Maximum height (px)'],
@@ -382,10 +426,7 @@
     'Mengoptimumkan struktur PDF...':['Mengoptimalkan struktur PDF...','Mengoptimumkan struktur PDF...','Optimizing PDF structure...'],
     'Kompresi PDF gagal:':['Kompresi PDF gagal:','Pemampatan PDF gagal:','PDF compression failed:'],
     'Sila pilih video MP4.':['Silakan pilih video MP4.','Sila pilih video MP4.','Please select an MP4 video.'],
-    'Sila pilih fail PDF.':['Silakan pilih file PDF.','Sila pilih fail PDF.','Please select a PDF file.'],
     'Durasi sedang dibaca...':['Durasi sedang dibaca...','Tempoh sedang dibaca...','Reading duration...'],
-    'Mengekstrak audio...':['Mengekstrak audio...','Mengekstrak audio...','Extracting audio...'],
-    'Membaca video...':['Membaca video...','Membaca video...','Reading video...'],
     'Ekstraksi selesai.':['Ekstraksi selesai.','Pengekstrakan selesai.','Extraction complete.'],
     'Selesai':['Selesai','Selesai','Completed'],
     'Anggaran: menunggu file':['Perkiraan: menunggu file','Anggaran: menunggu fail','Estimate: waiting for file'],
@@ -395,17 +436,48 @@
     'Sesudah kompresi':['Sesudah kompresi','Selepas pemampatan','After compression'],
   };
   const langIndex = {id:0, ms:1, en:2};
-  let uiLang = ['id','ms','en'].includes(localStorage.getItem('mx_ui_language')) ? localStorage.getItem('mx_ui_language') : 'id';
+
+  // Storage may be unavailable in private browsing, embedded views or local files.
+  function readSetting(key) {
+    try { return window.localStorage.getItem(key); } catch { return null; }
+  }
+  function saveSetting(key, value) {
+    try { window.localStorage.setItem(key, value); return true; } catch { return false; }
+  }
+  const savedLanguage = readSetting('mx_ui_language');
+  let uiLang = ['id', 'ms', 'en'].includes(savedLanguage) ? savedLanguage : 'id';
+  const loc = (id, ms, en) => [id, ms, en][langIndex[uiLang]];
   const originalTextNodes = new WeakMap();
   const originalAttributes = new WeakMap();
+  const liveLabels = new WeakMap();
+
+  function rawText(element, value) {
+    element.setAttribute('translate', 'no');
+    element.textContent = value;
+    return element;
+  }
+  function liveText(element, render) {
+    element.dataset.liveLabel = '';
+    liveLabels.set(element, render);
+    rawText(element, render());
+    return element;
+  }
+  function updateCharCount() {
+    const count = Array.from($('ttsText').value).length;
+    const number = count.toLocaleString(loc('id-ID', 'ms-MY', 'en-US'));
+    rawText($('charCount'), number + ' ' + loc('karakter', 'aksara', count === 1 ? 'character' : 'characters'));
+  }
+
   function translateText(source){
     const raw=String(source);
     const leading=(raw.match(/^\s*/)||[''])[0];
     const trailing=(raw.match(/\s*$/)||[''])[0];
     const key=raw.trim();
     if(!key) return raw;
-    const entry=I18N[key];
+    const entry=Object.prototype.hasOwnProperty.call(I18N,key) ? I18N[key] : null;
     if(entry) return leading+entry[langIndex[uiLang]]+trailing;
+    const queueStatus=key.match(/^([\w.+/-]+ · )(Menunggu|Memproses\.\.\.|Selesai|Gagal)$/);
+    if(queueStatus) return leading+queueStatus[1]+translateText(queueStatus[2])+trailing;
     let out=key;
     const match=(pattern)=>key.match(pattern);
     if(uiLang==='en'){
@@ -491,121 +563,1223 @@
     else if(uiLang==='id') out=out.replace('Jika PDF dilindungi kata laluan atau sangat besar, cuba fail lain atau gunakan peranti dengan RAM lebih tinggi.','Jika PDF dilindungi kata sandi atau terlalu besar, coba file lain atau gunakan perangkat dengan RAM lebih besar.').replace('Pastikan browser menyokong WebAssembly dan sambungan internet tersedia untuk memuatkan FFmpeg.','Pastikan browser mendukung WebAssembly dan koneksi internet tersedia untuk memuat FFmpeg.');
     return leading+out+trailing;
   }
-  function applyTranslations(root=document.body){
-    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-    let node;
-    while((node=walker.nextNode())){
-      if(!originalTextNodes.has(node)) originalTextNodes.set(node,node.nodeValue);
-      const translated=translateText(originalTextNodes.get(node));
-      if(node.nodeValue!==translated) node.nodeValue=translated;
-    }
-    const elements=root.nodeType===Node.ELEMENT_NODE?[root,...root.querySelectorAll('*')]:[...root.querySelectorAll('*')];
-    for(const el of elements){
-      for(const attr of ['placeholder','aria-label','title']){
-        if(!el.hasAttribute?.(attr)) continue;
-        let attrs=originalAttributes.get(el); if(!attrs){attrs={};originalAttributes.set(el,attrs);}
-        if(!(attr in attrs)) attrs[attr]=el.getAttribute(attr);
-        const translated=translateText(attrs[attr]);
-        if(el.getAttribute(attr)!==translated) el.setAttribute(attr,translated);
+
+  // Translate only the application. Exported documents and user data must stay untouched.
+  const app = document.querySelector('.app');
+  const isContent = el => !el || !!el.closest('[translate="no"], [data-raw], code, script, style');
+  function translateNode(node) {
+    if (isContent(node.parentElement)) return;
+    if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
+    const text = translateText(originalTextNodes.get(node));
+    if (node.nodeValue !== text) node.nodeValue = text;
+  }
+  function applyTranslations(root = app) {
+    if (isContent(root)) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) translateNode(walker.currentNode);
+    for (const el of [root, ...root.querySelectorAll('[placeholder],[aria-label],[title],[alt]')]) {
+      if (isContent(el)) continue;
+      for (const attr of ['placeholder', 'aria-label', 'title', 'alt']) {
+        if (!el.hasAttribute(attr)) continue;
+        let attrs = originalAttributes.get(el);
+        if (!attrs) originalAttributes.set(el, attrs = {});
+        if (!(attr in attrs)) attrs[attr] = el.getAttribute(attr);
+        const translated = translateText(attrs[attr]);
+        if (el.getAttribute(attr) !== translated) el.setAttribute(attr, translated);
       }
     }
   }
-  function setUiLanguage(language){
-    uiLang=['id','ms','en'].includes(language)?language:'id';
-    localStorage.setItem('mx_ui_language',uiLang);
-    document.documentElement.lang=uiLang==='ms'?'ms-MY':uiLang==='en'?'en':'id';
-    if($('uiLanguage')) $('uiLanguage').value=uiLang;
-    document.title=uiLang==='en'?'Masta Xul Universe | All-in-One Tools':uiLang==='ms'?'Masta Xul Universe | Semua Alat Dalam Satu':'Masta Xul Universe | Semua Alat dalam Satu';
-    const description=document.querySelector('meta[name="description"]');
-    if(description) description.content=uiLang==='en'?'Masta Xul Universe: five browser-based tools for text to speech, PDF compression and conversion, MP4 to MP3, and image compression.':uiLang==='ms'?'Masta Xul Universe: lima alat pelayar untuk teks ke suara, pemampatan dan penukaran PDF, MP4 ke MP3, serta pemampatan imej.':'Masta Xul Universe: lima alat browser untuk teks ke suara, kompresi dan konversi PDF, MP4 ke MP3, serta kompresi gambar.';
-    if($('ttsText')) $('charCount').textContent=$('ttsText').value.length.toLocaleString('id-ID')+' karakter';
-    applyTranslations(document.body);
+  function setUiLanguage(language) {
+    uiLang = ['id', 'ms', 'en'].includes(language) ? language : 'id';
+    saveSetting('mx_ui_language', uiLang);
+    document.documentElement.lang = loc('id', 'ms-MY', 'en');
+    $('uiLanguage').value = uiLang;
+    document.title = 'Masta Xul Universe | ' + loc('Semua Alat dalam Satu', 'Semua Alat Dalam Satu', 'All-in-One Tools');
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.content = 'Masta Xul Universe: ' + loc(
+      'lima alat browser untuk teks ke suara, kompresi dan konversi PDF, MP4 ke MP3, serta kompresi gambar.',
+      'lima alat pelayar untuk teks ke suara, pemampatan dan penukaran PDF, MP4 ke MP3, serta pemampatan imej.',
+      'five browser-based tools for text to speech, PDF compression and conversion, MP4 to MP3, and image compression.'
+    );
+    updateCharCount();
+    applyTranslations();
+    for (const el of app.querySelectorAll('[data-live-label]')) {
+      const render = liveLabels.get(el);
+      if (render) rawText(el, render());
+    }
   }
-  if($('uiLanguage')) $('uiLanguage').addEventListener('change',e=>setUiLanguage(e.target.value));
+  $('uiLanguage').addEventListener('change', e => setUiLanguage(e.target.value));
   setUiLanguage(uiLang);
-  const i18nObserver=new MutationObserver(records=>{for(const record of records){if(record.type==='childList'){record.addedNodes.forEach(n=>{if(n.nodeType===Node.ELEMENT_NODE)applyTranslations(n);else if(n.nodeType===Node.TEXT_NODE){if(!originalTextNodes.has(n))originalTextNodes.set(n,n.nodeValue);const tr=translateText(originalTextNodes.get(n));if(n.nodeValue!==tr)n.nodeValue=tr;}});}else if(record.type==='characterData'){const n=record.target;if(!originalTextNodes.has(n))originalTextNodes.set(n,n.nodeValue);const tr=translateText(originalTextNodes.get(n));if(n.nodeValue!==tr)n.nodeValue=tr;}}});
-  i18nObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
-  const nativeAlert=window.alert.bind(window);
-  window.alert=(message)=>nativeAlert(translateText(String(message)));
+  const i18nObserver = new MutationObserver(records => {
+    for (const record of records) {
+      for (const node of record.addedNodes) {
+        if (!app.contains(node)) continue;
+        if (node.nodeType === Node.ELEMENT_NODE) applyTranslations(node);
+        else if (node.nodeType === Node.TEXT_NODE) translateNode(node);
+      }
+    }
+  });
+  i18nObserver.observe(app, {subtree: true, childList: true});
+  const nativeAlert = window.alert.bind(window);
+  window.alert = message => nativeAlert(translateText(String(message)));
 
-  const state = { pdfFile:null, pdfMode:'normal', convertFiles:[], convertResults:[], convertStatus:new Map(), convertFileProgress:new Map(), imageFiles:[], imageResults:[], videoFile:null, videoUrl:null, mp3Url:null, ttsUrl:null };
-  const moduleCache = {};
-  const fmtBytes = (bytes) => { if (!Number.isFinite(bytes)) return '—'; if (bytes < 1024) return bytes+' B'; const units=['KB','MB','GB']; let n=bytes/1024, i=0; while(n>=1024 && i<units.length-1){n/=1024;i++;} return n.toFixed(n>=100?0:2)+' '+units[i]; };
-  const safeName = (name) => name.replace(/[\\/:*?"<>|]+/g,'_').replace(/\s+/g,'_');
-  const setProgress = (prefix, pct, text) => { const wrap=$(prefix+'ProgressWrap'); if(wrap) wrap.style.display='block'; $(prefix+'ProgressBar').style.width=Math.max(0,Math.min(100,pct))+'%'; $(prefix+'ProgressPct').textContent=Math.round(pct)+'%'; if(text) $(prefix+'ProgressText').textContent=text; };
-  const hideProgress = (prefix) => { const w=$(prefix+'ProgressWrap'); if(w) w.style.display='none'; };
-  const downloadBlob = (blob, name) => { const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),60000); };
-  const importCached = (key, url) => moduleCache[key] || (moduleCache[key]=import(url));
-  const loadScript = (src) => new Promise((resolve,reject)=>{ const old=[...document.scripts].find(s=>s.src===src); if(old){ if(old.dataset.loaded==='1') return resolve(); old.addEventListener('load',resolve,{once:true}); old.addEventListener('error',reject,{once:true}); return; } const s=document.createElement('script'); s.src=src; s.async=true; s.onload=()=>{s.dataset.loaded='1';resolve();}; s.onerror=()=>reject(new Error('Gagal memuat library: '+src)); document.head.appendChild(s); });
-  const fileAsArrayBuffer = (f) => f.arrayBuffer();
-  const showSection = (id) => { document.querySelectorAll('.tool-section').forEach(s=>s.classList.toggle('active',s.id===id)); document.querySelectorAll('[data-target]').forEach(b=>b.classList.toggle('active',b.dataset.target===id)); $('sidebar').classList.remove('open'); window.scrollTo({top:0,behavior:'smooth'}); };
-  document.querySelectorAll('[data-target]').forEach(b=>b.addEventListener('click',()=>showSection(b.dataset.target)));
-  $('menuBtn').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
+  const state = {pdfFile: null, pdfMode: 'normal', videoFile: null, videoUrl: null, mp3Url: null, ttsUrl: null};
+  function fmtBytes(bytes) {
+    if (!Number.isFinite(bytes)) return '—';
+    const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+    let i = 0;
+    while (bytes >= 1024 && i < units.length - 1) { bytes /= 1024; i++; }
+    return bytes.toFixed(i === 0 || bytes >= 100 ? 0 : 2) + ' ' + units[i];
+  }
+  function safeName(name) {
+    return name.replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, '_') || 'file';
+  }
+  function uniqueName(name, names) {
+    const dot = name.lastIndexOf('.');
+    const base = dot <= 0 ? name : name.slice(0, dot);
+    const suffix = dot <= 0 ? '' : name.slice(dot);
+    let candidate = name;
+    for (let i = 2; names.has(candidate.normalize().toLowerCase()); i++) {
+      candidate = base + ' (' + i + ')' + suffix;
+    }
+    names.add(candidate.normalize().toLowerCase());
+    return candidate;
+  }
+  const progressTimers = new Map();
+  function setProgress(prefix, percent, text) {
+    clearTimeout(progressTimers.get(prefix));
+    const value = Number.isFinite(percent) ? Math.max(0, Math.min(100, percent)) : 0;
+    $(prefix + 'ProgressWrap').style.display = 'block';
+    $(prefix + 'ProgressBar').style.width = value + '%';
+    $(prefix + 'ProgressPct').textContent = Math.round(value) + '%';
+    if (text) liveText($(prefix + 'ProgressText'), typeof text === 'function' ? text : () => translateText(text));
+  }
+  function hideProgress(prefix, delayMs = 0) {
+    clearTimeout(progressTimers.get(prefix));
+    const hide = () => { $(prefix + 'ProgressWrap').style.display = 'none'; };
+    if (delayMs) progressTimers.set(prefix, setTimeout(hide, delayMs));
+    else hide();
+  }
+  function savings(original, actual) {
+    if (!original) return '—';
+    const pct = (1 - actual / original) * 100;
+    return Math.abs(pct).toFixed(1) + '%' + (pct < 0 ? loc(' lebih besar', ' lebih besar', ' larger') : '');
+  }
+  const blobGroups = new Map();
+  function keepUrl(group, blob) {
+    if (!blobGroups.has(group)) blobGroups.set(group, new Set());
+    const url = URL.createObjectURL(blob);
+    blobGroups.get(group).add(url);
+    return url;
+  }
+  function freeUrls(group) {
+    for (const url of blobGroups.get(group) || []) URL.revokeObjectURL(url);
+    blobGroups.delete(group);
+  }
+  function downloadBlob(blob, name) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.append(a);
+    try { a.click(); } finally {
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    }
+  }
 
-  function setupDrop(dropId,inputId,onFiles){ const drop=$(dropId), input=$(inputId); input.addEventListener('change',e=>{onFiles([...e.target.files]);input.value='';}); ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('dragover');})); ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('dragover');})); drop.addEventListener('drop',e=>onFiles([...e.dataTransfer.files])); }
-  function makePdfJs(){ return importCached('pdfjs','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs').then(pdfjs=>{pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';return pdfjs;}); }
-  function makeZip(){ return importCached('jszip','https://esm.sh/jszip@3.10.1').then(m=>m.default||m); }
-  function addOutputRow(container, name, blob, downloadName){ const row=document.createElement('div');row.className='output-row';const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=name;const small=document.createElement('small');small.textContent=fmtBytes(blob.size);info.append(strong,small);const a=document.createElement('a');a.className='btn btn-secondary';a.textContent='Download';a.href=URL.createObjectURL(blob);a.download=downloadName;row.append(info,a);container.append(row);return {name:downloadName,blob}; }
+  // Share in-flight downloads. A failed request must not poison the next attempt.
+  const libraries = new Map(), attempts = new Map();
+  function cachedLibrary(key, url, load) {
+    if (libraries.has(key)) return libraries.get(key);
+    const retries = attempts.get(key) || 0;
+    const src = new URL(url);
+    if (retries) {
+      if (src.hostname === 'esm.sh') src.searchParams.set('bundle', '');
+      src.searchParams.set('retry', String(retries));
+    }
+    const pending = load(src.href).catch(error => {
+      libraries.delete(key);
+      attempts.set(key, retries + 1);
+      throw error;
+    });
+    libraries.set(key, pending);
+    return pending;
+  }
+  function importCached(key, url) {
+    return cachedLibrary(key, url, src => import(src));
+  }
+  function loadScript(url) {
+    return cachedLibrary('script:' + url, url, src => new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = src;
+      script.onload = () => resolve();
+      script.onerror = () => {
+        script.remove();
+        reject(new Error(loc('Pustaka gagal dimuat. Coba lagi.', 'Pustaka gagal dimuatkan. Cuba lagi.', 'Library failed to load. Try again.')));
+      };
+      document.head.append(script);
+    }));
+  }
+  const loadPdfLib = () => importCached('pdflib', 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/+esm');
+  async function makePdfJs() {
+    const pdfjs = await importCached('pdfjs', 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs');
+    pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';
+    return pdfjs;
+  }
+  async function makeZip() {
+    const m = await importCached('jszip', 'https://esm.sh/jszip@3.10.1');
+    return m.default || m;
+  }
+  function setupDrop(dropId, inputId, onFiles) {
+    const drop = $(dropId), input = $(inputId);
+    input.addEventListener('change', () => {
+      const files = Array.from(input.files);
+      input.value = '';
+      if (files.length && !input.disabled) onFiles(files);
+    });
+    for (const type of ['dragenter', 'dragover', 'dragleave', 'drop']) {
+      drop.addEventListener(type, e => {
+        e.preventDefault();
+        drop.classList.toggle('dragover', !input.disabled && (type === 'dragenter' || type === 'dragover'));
+        if (type === 'drop' && !input.disabled && e.dataTransfer.files.length) onFiles([...e.dataTransfer.files]);
+      });
+    }
+  }
+  function element(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text != null) el.textContent = text;
+    return el;
+  }
+  function outputLink(name, url, primary = false) {
+    const link = element('a', primary ? 'btn btn-primary' : 'btn btn-secondary', 'Download');
+    link.href = url;
+    link.download = name;
+    return link;
+  }
+  function fileProblem(error) {
+    if (error?.name === 'InvalidStateError' || error?.name === 'EncodingError') {
+      return loc('Gambar tidak dapat dibaca.', 'Imej tidak dapat dibaca.', 'Unable to read the image.');
+    }
+    if (error?.name === 'PasswordException') return loc('PDF terkunci.', 'PDF dikunci.', 'Password-protected PDF.');
+    if (error?.name === 'InvalidPDFException') return loc('PDF tidak valid.', 'PDF tidak sah.', 'Invalid PDF.');
+    if (/imported module|fetch|loading module|networkerror/i.test(error?.message || '')) {
+      return loc('Periksa koneksi dan coba lagi.', 'Semak sambungan dan cuba lagi.', 'Check your connection and retry.');
+    }
+    return error?.message || String(error);
+  }
 
-  // Text to Speech: browser voice preview + optional real MP3 endpoint.
-  function loadVoices(){ const lang=$('ttsLanguage').value, gender=$('ttsGender').value, select=$('ttsVoice'); const voices=window.speechSynthesis?.getVoices?.()||[]; const matching=voices.filter(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2).toLowerCase())); const candidates=matching.length?matching:voices; const genderTerms=gender==='female'?/female|woman|zira|samantha|victoria|karen|susan|google.*female|microsoft.*female/i:/male|man|david|mark|alex|daniel|google.*male|microsoft.*male/i; const preferred=candidates.filter(v=>genderTerms.test(v.name)); const list=preferred.length?preferred:candidates; select.innerHTML=''; if(!list.length){const op=document.createElement('option');op.value='';op.textContent='Tiada suara browser tersedia';select.append(op);return;} list.forEach(v=>{const op=document.createElement('option');op.value=v.name;op.textContent=v.name+' ('+v.lang+')';select.append(op);}); }
-  if(window.speechSynthesis){window.speechSynthesis.onvoiceschanged=loadVoices;loadVoices();}
-  $('ttsLanguage').addEventListener('change',loadVoices); $('ttsGender').addEventListener('change',loadVoices);
-  $('ttsText').addEventListener('input',()=>{$('charCount').textContent=$('ttsText').value.length.toLocaleString('id-ID')+' karakter';});
-  function ttsParams(){const moods={cheerful:{rate:1.08,pitch:1.18},calm:{rate:.88,pitch:.94},sad:{rate:.82,pitch:.82},poetic:{rate:.91,pitch:1.04},professional:{rate:1,pitch:1},dramatic:{rate:.94,pitch:1.12}};return moods[$('ttsMood').value]||moods.professional;}
-  $('ttsPreview').addEventListener('click',()=>{const text=$('ttsText').value.trim();if(!text)return alert('Sila masukkan narasi terlebih dahulu.');if(!window.speechSynthesis)return alert('Speech Synthesis tidak disokong oleh browser ini.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=$('ttsLanguage').value;const v=speechSynthesis.getVoices().find(x=>x.name===$('ttsVoice').value);if(v)u.voice=v;const p=ttsParams();u.rate=p.rate;u.pitch=p.pitch;speechSynthesis.speak(u);});
-  $('ttsStop').addEventListener('click',()=>window.speechSynthesis?.cancel());
-  $('saveTtsSettings').addEventListener('click',()=>{localStorage.setItem('mx_tts_endpoint',$('ttsEndpoint').value.trim());alert('URL endpoint disimpan pada browser ini. API key tidak disimpan secara kekal demi keselamatan.');});
-  $('ttsEndpoint').value=localStorage.getItem('mx_tts_endpoint')||'';
-  $('ttsGenerate').addEventListener('click',async()=>{const text=$('ttsText').value.trim(), endpoint=$('ttsEndpoint').value.trim();if(!text)return alert('Sila masukkan narasi.');if(!endpoint){alert('Untuk menghasilkan MP3 sebenar, masukkan endpoint TTS yang serasi pada panel Pengaturan Audio. Preview browser tidak boleh dieksport terus sebagai MP3.');return;}try{setProgress('tts',10,'Menghubungi enjin TTS...');$('ttsGenerate').disabled=true;const payload={text,language:$('ttsLanguage').value,voice:$('ttsVoice').value,gender:$('ttsGender').value,emotion:$('ttsMood').value,format:'mp3'};const headers={'Content-Type':'application/json'};if($('ttsApiKey').value.trim())headers.Authorization='Bearer '+$('ttsApiKey').value.trim();const response=await fetch(endpoint,{method:'POST',headers,body:JSON.stringify(payload)});if(!response.ok)throw new Error('TTS endpoint memberi respons '+response.status);let blob;if((response.headers.get('content-type')||'').includes('application/json')){const data=await response.json();if(!data.audioBase64)throw new Error('Respons JSON tiada medan audioBase64.');const binary=atob(data.audioBase64);const bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);blob=new Blob([bytes],{type:'audio/mpeg'});}else blob=await response.blob();if(!blob.size)throw new Error('Fail audio kosong.');if(state.ttsUrl)URL.revokeObjectURL(state.ttsUrl);state.ttsUrl=URL.createObjectURL(blob);$('ttsAudio').src=state.ttsUrl;$('ttsDownload').href=state.ttsUrl;$('ttsResult').classList.add('show');setProgress('tts',100,'MP3 berjaya dijana.');}catch(err){alert('Gagal menjana MP3: '+err.message);}finally{$('ttsGenerate').disabled=false;setTimeout(()=>hideProgress('tts'),1800);}});
 
-  // PDF Compressor.
-  function updatePdfEstimates(){if(!state.pdfFile)return;$('pdfNormalEstimate').textContent='Anggaran: '+fmtBytes(state.pdfFile.size*.92)+' (indikatif)';$('pdfStrongEstimate').textContent='Anggaran: '+fmtBytes(state.pdfFile.size*.55)+' (indikatif)';}
-  function setPdfFile(file){if(!file)return;if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf'))return alert('Sila pilih fail PDF.');state.pdfFile=file;$('pdfFileMeta').innerHTML='';const box=document.createElement('div');box.className='file-meta';const info=document.createElement('div');const b=document.createElement('strong');b.textContent=file.name;const s=document.createElement('small');s.textContent=fmtBytes(file.size);info.append(b,s);const tag=document.createElement('span');tag.className='tag';tag.textContent='PDF';box.append(info,tag);$('pdfFileMeta').append(box);$('pdfCompressBtn').disabled=false;$('pdfResult').classList.remove('show');updatePdfEstimates();}
-  setupDrop('pdfDrop','pdfInput',files=>setPdfFile(files.find(f=>f.type==='application/pdf'||f.name.toLowerCase().endsWith('.pdf'))));
-  document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{state.pdfMode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('selected',x===b));}));
-  $('pdfCompressBtn').addEventListener('click',async()=>{if(!state.pdfFile)return;const file=state.pdfFile,mode=state.pdfMode;$('pdfCompressBtn').disabled=true;$('pdfResult').classList.remove('show');try{setProgress('pdf',5,'Membaca dokumen...');let outBlob;if(mode==='normal'){const {PDFDocument}=await importCached('pdflib','https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/+esm');const pdf=await PDFDocument.load(await fileAsArrayBuffer(file),{ignoreEncryption:false});setProgress('pdf',55,'Mengoptimumkan struktur PDF...');const bytes=await pdf.save({useObjectStreams:true,addDefaultPage:false,updateFieldAppearances:false});outBlob=new Blob([bytes],{type:'application/pdf'});}else{const pdfjs=await makePdfJs();const doc=await pdfjs.getDocument({data:new Uint8Array(await fileAsArrayBuffer(file))}).promise;const {PDFDocument}=await importCached('pdflib','https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/+esm');const out=await PDFDocument.create();for(let i=1;i<=doc.numPages;i++){setProgress('pdf',5+80*(i/doc.numPages),'Merender halaman '+i+' daripada '+doc.numPages+'...');const page=await doc.getPage(i);const viewport=page.getViewport({scale:1.35});const canvas=document.createElement('canvas');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);const ctx=canvas.getContext('2d',{alpha:false});await page.render({canvasContext:ctx,viewport}).promise;const jpg=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.70));if(!jpg)throw new Error('Gagal merender halaman '+i);const img=await out.embedJpg(await jpg.arrayBuffer());const size=page.getViewport({scale:1});const p=out.addPage([size.width,size.height]);p.drawImage(img,{x:0,y:0,width:size.width,height:size.height});canvas.width=1;canvas.height=1;}const bytes=await out.save({useObjectStreams:true});outBlob=new Blob([bytes],{type:'application/pdf'});doc.destroy();}
-      const url=URL.createObjectURL(outBlob);$('pdfDownload').href=url;$('pdfDownload').download=safeName(file.name.replace(/\.pdf$/i,''))+'-compressed.pdf';$('pdfBefore').textContent=fmtBytes(file.size);$('pdfAfter').textContent=fmtBytes(outBlob.size);const saved=(1-outBlob.size/file.size)*100;$('pdfSaving').textContent=(saved>=0?saved.toFixed(1)+'% saved':Math.abs(saved).toFixed(1)+'% larger');$('pdfResult').classList.add('show');setProgress('pdf',100,'Selesai.');
-    }catch(err){alert('Kompresi PDF gagal: '+err.message+'\nJika PDF dilindungi kata laluan atau sangat besar, cuba fail lain atau gunakan peranti dengan RAM lebih tinggi.');}finally{$('pdfCompressBtn').disabled=false;setTimeout(()=>hideProgress('pdf'),1800);}});
+  const compactNav = window.matchMedia('(max-width: 760px)');
+  const sidebar = $('sidebar'), menuBtn = $('menuBtn'), main = document.querySelector('main.main');
+  const toolButtons = document.querySelectorAll('.app [data-target]');
+  const toolPanels = document.querySelectorAll('.app .tool-section');
 
-  // PDF Converter helpers.
-  const allowedByType={'pdf-docx':['.pdf','application/pdf'],'pdf-xlsx':['.pdf','application/pdf'],'pdf-jpg':['.pdf','application/pdf'],'docx-pdf':['.docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document'],'xlsx-pdf':['.xlsx','.xls','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','application/vnd.ms-excel'],'image-pdf':['.jpg','.jpeg','.png','.webp','image/jpeg','image/png','image/webp']};
-  function validForConversion(f){const type=$('convertType').value, allowed=allowedByType[type];return allowed.some(x=>x.startsWith('.')?f.name.toLowerCase().endsWith(x):f.type===x);}
-  function renderConvertQueue(){const root=$('convertQueue');root.innerHTML='';if(!state.convertFiles.length){root.innerHTML='<div class="empty">Belum ada fail dipilih.</div>';$('convertBtn').disabled=true;return;}$('convertBtn').disabled=false;state.convertFiles.forEach((f,i)=>{const row=document.createElement('div');row.className='list-row';const name=document.createElement('div');name.className='file-name';name.textContent=f.name;const small=document.createElement('small');small.textContent=(f.type||f.name.split('.').pop().toUpperCase())+' · '+(state.convertStatus.get(f)||'Menunggu');name.append(small);const size=document.createElement('span');size.className='file-size';size.textContent=fmtBytes(f.size);const progress=document.createElement('div');progress.style.cssText='width:64px;height:5px;background:#26324a;border-radius:9px;overflow:hidden';const fill=document.createElement('span');fill.style.cssText='display:block;height:100%;width:'+(state.convertFileProgress.get(f)||0)+'%;background:linear-gradient(90deg,#8994ff,#52d8c6)';progress.append(fill);const del=document.createElement('button');del.className='mini-btn';del.textContent='Hapus';del.addEventListener('click',()=>{state.convertFiles.splice(i,1);state.convertStatus.delete(f);state.convertFileProgress.delete(f);renderConvertQueue();});row.append(name,size,progress,del);root.append(row);});}
-  function addConvertFiles(files){const type=$('convertType').value;const good=files.filter(validForConversion);const bad=files.length-good.length;if(bad)alert(bad+' fail tidak sepadan dengan format konversi yang dipilih dan telah diabaikan.');good.forEach(f=>{if(!state.convertFiles.some(x=>x.name===f.name&&x.size===f.size&&x.lastModified===f.lastModified))state.convertFiles.push(f);});renderConvertQueue();}
-  setupDrop('convertDrop','convertInput',addConvertFiles);
-  $('convertType').addEventListener('change',()=>{state.convertFiles=[];state.convertResults=[];state.convertStatus.clear();state.convertFileProgress.clear();$('convertOutputs').innerHTML='';$('downloadAllConvert').disabled=true;renderConvertQueue();$('convertInput').accept=({ 'pdf-docx':'.pdf','pdf-xlsx':'.pdf','pdf-jpg':'.pdf','docx-pdf':'.docx','xlsx-pdf':'.xlsx,.xls','image-pdf':'image/jpeg,image/png,image/webp' })[$('convertType').value];});
-  $('clearConvert').addEventListener('click',()=>{state.convertFiles=[];state.convertResults=[];state.convertStatus.clear();state.convertFileProgress.clear();$('convertOutputs').innerHTML='';$('downloadAllConvert').disabled=true;renderConvertQueue();});
-  async function pdfTextPages(file){const pdfjs=await makePdfJs();const doc=await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;const pages=[];for(let i=1;i<=doc.numPages;i++){const page=await doc.getPage(i);const content=await page.getTextContent();const items=content.items.filter(x=>x.str&&x.str.trim()).map(x=>({str:x.str,x:x.transform[4],y:x.transform[5],w:x.width||0}));const lines=[];items.sort((a,b)=>Math.abs(b.y-a.y)>2?b.y-a.y:a.x-b.x).forEach(it=>{let line=lines.find(l=>Math.abs(l.y-it.y)<3);if(!line){line={y:it.y,items:[]};lines.push(line);}line.items.push(it);});lines.sort((a,b)=>b.y-a.y);pages.push(lines.map(l=>l.items.sort((a,b)=>a.x-b.x)));}doc.destroy();return pages;}
-  async function convertPdfDocx(file){const pages=await pdfTextPages(file);const {Document,Packer,Paragraph,TextRun}=await importCached('docx','https://esm.sh/docx@8.5.0');const children=[];pages.forEach((lines,pi)=>{if(pi)children.push(new Paragraph({children:[new TextRun({text:' ',break:1})]}));lines.forEach(line=>{const text=line.map(x=>x.str).join(' ').replace(/\s+/g,' ').trim();if(text)children.push(new Paragraph({children:[new TextRun(text)]}));});});const doc=new Document({sections:[{properties:{},children}]});return Packer.toBlob(doc);}
-  async function convertPdfXlsx(file){const pages=await pdfTextPages(file);const rows=[];pages.forEach((lines,pi)=>{if(pi)rows.push(['']);lines.forEach(line=>{const cells=[];let current='',lastEnd=null;line.forEach(it=>{if(lastEnd!==null&&it.x-lastEnd>28){cells.push(current.trim());current='';}current+=(current?' ':'')+it.str;lastEnd=it.x+it.w;});cells.push(current.trim());if(cells.some(Boolean))rows.push(cells);});});const XLSX=await importCached('xlsx','https://esm.sh/xlsx@0.18.5');const ws=XLSX.utils.aoa_to_sheet(rows);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'PDF Extract');const arr=XLSX.write(wb,{bookType:'xlsx',type:'array'});return new Blob([arr],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});}
-  async function convertPdfJpg(file,baseName){const pdfjs=await makePdfJs();const doc=await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;const out=[];for(let i=1;i<=doc.numPages;i++){setProgress('convert',20+(60*i/doc.numPages),'Merender halaman '+i+' daripada '+doc.numPages+'...');const page=await doc.getPage(i);const viewport=page.getViewport({scale:1.65});const canvas=document.createElement('canvas');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);await page.render({canvasContext:canvas.getContext('2d',{alpha:false}),viewport}).promise;const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',.9));out.push({name:baseName+'-page-'+i+'.jpg',blob});canvas.width=1;canvas.height=1;}doc.destroy();return out;}
-  async function loadHtml2Pdf(){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js');if(!window.html2pdf)throw new Error('Library HTML-to-PDF tidak tersedia.');return window.html2pdf;}
-  async function convertDocxPdf(file){const mammoth=await importCached('mammoth','https://esm.sh/mammoth@1.8.0');const html2pdf=await loadHtml2Pdf();const result=await mammoth.convertToHtml({arrayBuffer:await file.arrayBuffer()});const div=document.createElement('div');div.style.cssText='width:760px;padding:38px;background:#fff;color:#111;font:12pt/1.5 Arial,sans-serif;';div.innerHTML=result.value||'<p>Dokumen kosong</p>';document.body.append(div);try{return await html2pdf().set({margin:12,filename:'converted.pdf',image:{type:'jpeg',quality:.95},html2canvas:{scale:1.5,useCORS:true,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).from(div).outputPdf('blob');}finally{div.remove();}}
-  async function convertXlsxPdf(file){const XLSX=await importCached('xlsx','https://esm.sh/xlsx@0.18.5');const html2pdf=await loadHtml2Pdf();const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});const div=document.createElement('div');div.style.cssText='width:760px;padding:25px;background:#fff;color:#111;font:10pt Arial,sans-serif;';wb.SheetNames.forEach(name=>{const h=document.createElement('h2');h.textContent=name;h.style.cssText='font-size:16px;margin:0 0 12px';div.append(h);const table=document.createElement('table');table.style.cssText='border-collapse:collapse;width:100%;margin-bottom:24px;font-size:10px';const rows=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,defval:''});rows.forEach(row=>{const tr=document.createElement('tr');row.forEach(cell=>{const td=document.createElement('td');td.textContent=String(cell);td.style.cssText='border:1px solid #aaa;padding:5px;vertical-align:top;';tr.append(td);});table.append(tr);});div.append(table);});document.body.append(div);try{return await html2pdf().set({margin:10,image:{type:'jpeg',quality:.94},html2canvas:{scale:1.35,backgroundColor:'#fff'},jsPDF:{unit:'mm',format:'a4',orientation:'landscape'}}).from(div).outputPdf('blob');}finally{div.remove();}}
-  async function convertImagePdf(file){const {jsPDF}=await importCached('jspdf','https://esm.sh/jspdf@2.5.2');const img=await createImageBitmap(file);const doc=new jsPDF({orientation:'portrait',unit:'pt',format:'a4'});const pageW=doc.internal.pageSize.getWidth(),pageH=doc.internal.pageSize.getHeight(),margin=24;const ratio=Math.min((pageW-margin*2)/img.width,(pageH-margin*2)/img.height);const w=img.width*ratio,h=img.height*ratio;const canvas=document.createElement('canvas');canvas.width=img.width;canvas.height=img.height;canvas.getContext('2d').drawImage(img,0,0);const data=canvas.toDataURL('image/jpeg',.94);doc.addImage(data,'JPEG',(pageW-w)/2,(pageH-h)/2,w,h);img.close();return doc.output('blob');}
-  $('convertBtn').addEventListener('click',async()=>{if(!state.convertFiles.length)return;const type=$('convertType').value;$('convertBtn').disabled=true;$('convertOutputs').innerHTML='';state.convertResults=[];let done=0;try{for(const file of state.convertFiles){state.convertStatus.set(file,'Memproses...');state.convertFileProgress.set(file,15);renderConvertQueue();setProgress('convert',100*done/state.convertFiles.length,'Memproses '+file.name+'...');let results=[],base=safeName(file.name.replace(/\.[^.]+$/,''));if(type==='pdf-docx'){const blob=await convertPdfDocx(file);results=[{name:base+'.docx',blob}];}else if(type==='pdf-xlsx'){const blob=await convertPdfXlsx(file);results=[{name:base+'.xlsx',blob}];}else if(type==='pdf-jpg'){results=await convertPdfJpg(file,base);}else if(type==='docx-pdf'){const blob=await convertDocxPdf(file);results=[{name:base+'.pdf',blob}];}else if(type==='xlsx-pdf'){const blob=await convertXlsxPdf(file);results=[{name:base+'.pdf',blob}];}else if(type==='image-pdf'){const blob=await convertImagePdf(file);results=[{name:base+'.pdf',blob}];}results.forEach(r=>{state.convertResults.push(r);});state.convertStatus.set(file,'Selesai');state.convertFileProgress.set(file,100);renderConvertQueue();done++;setProgress('convert',100*done/state.convertFiles.length,'Selesai '+done+' daripada '+state.convertFiles.length+' fail.');}
-      const root=$('convertOutputs');state.convertResults.forEach(r=>addOutputRow(root,r.name,r.blob,r.name));$('downloadAllConvert').disabled=!state.convertResults.length;
-    }catch(err){alert('Konversi gagal: '+err.message);}finally{$('convertBtn').disabled=false;setTimeout(()=>hideProgress('convert'),2000);}});
-  $('downloadAllConvert').addEventListener('click',async()=>{if(!state.convertResults.length)return;const JSZip=await makeZip();const zip=new JSZip();state.convertResults.forEach(r=>zip.file(r.name,r.blob));const blob=await zip.generateAsync({type:'blob'});downloadBlob(blob,'masta-xul-converted-files.zip');});
+  function setMenuOpen(requested, restoreFocus = false) {
+    const open = compactNav.matches && requested;
+    sidebar.classList.toggle('open', open);
+    document.documentElement.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    sidebar.inert = compactNav.matches && !open;
+    main.inert = open;
+    if (open) {
+      sidebar.setAttribute('role', 'dialog');
+      sidebar.setAttribute('aria-modal', 'true');
+      $('closeMenuBtn').focus();
+    } else {
+      sidebar.removeAttribute('role');
+      sidebar.removeAttribute('aria-modal');
+      if (restoreFocus && compactNav.matches) menuBtn.focus();
+    }
+  }
 
-  // MP4 to MP3 using FFmpeg.wasm.
-  function setVideoFile(file){if(!file)return;if(file.type!=='video/mp4'&&!file.name.toLowerCase().endsWith('.mp4'))return alert('Sila pilih video MP4.');if(state.videoUrl)URL.revokeObjectURL(state.videoUrl);state.videoFile=file;state.videoUrl=URL.createObjectURL(file);$('videoPreview').src=state.videoUrl;$('videoPreview').style.display='block';$('videoMeta').innerHTML='';const box=document.createElement('div');box.className='file-meta';const info=document.createElement('div');const b=document.createElement('strong');b.textContent=file.name;const s=document.createElement('small');s.textContent=fmtBytes(file.size)+' · Durasi sedang dibaca...';info.append(b,s);box.append(info);$('videoMeta').append(box);$('videoPreview').onloadedmetadata=()=>{s.textContent=fmtBytes(file.size)+' · '+Math.floor($('videoPreview').duration/60)+' min '+Math.floor($('videoPreview').duration%60)+' sec';};$('mp3ConvertBtn').disabled=false;$('mp3Result').classList.remove('show');}
-  setupDrop('videoDrop','videoInput',files=>setVideoFile(files.find(f=>f.type==='video/mp4'||f.name.toLowerCase().endsWith('.mp4'))));
-  $('mp3ConvertBtn').addEventListener('click',async()=>{const file=state.videoFile;if(!file)return;$('mp3ConvertBtn').disabled=true;$('mp3Result').classList.remove('show');try{setProgress('mp3',3,'Memuatkan FFmpeg WebAssembly...');const [{FFmpeg},{toBlobURL}]=await Promise.all([importCached('ffmpeg','https://esm.sh/@ffmpeg/ffmpeg@0.12.10'),importCached('ffmpegutil','https://esm.sh/@ffmpeg/util@0.12.2')]);const ffmpeg=new FFmpeg();ffmpeg.on('progress',({progress})=>setProgress('mp3',Math.max(5,Math.min(95,progress*90+5)),'Mengekstrak audio...'));ffmpeg.on('log',({message})=>{if(message&&message.toLowerCase().includes('error'))$('mp3ProgressText').textContent=message.slice(0,100);});const base='https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd';await ffmpeg.load({coreURL:await toBlobURL(base+'/ffmpeg-core.js','text/javascript'),wasmURL:await toBlobURL(base+'/ffmpeg-core.wasm','application/wasm')});setProgress('mp3',12,'Membaca video...');const inputName='source.mp4',outputName='audio.mp3';await ffmpeg.writeFile(inputName,new Uint8Array(await file.arrayBuffer()));const bitrate=$('mp3Bitrate').value;await ffmpeg.exec(['-i',inputName,'-vn','-codec:a','libmp3lame','-b:a',bitrate+'k','-ar','44100',outputName]);const data=await ffmpeg.readFile(outputName);const blob=new Blob([data.buffer],{type:'audio/mpeg'});if(state.mp3Url)URL.revokeObjectURL(state.mp3Url);state.mp3Url=URL.createObjectURL(blob);$('mp3Audio').src=state.mp3Url;$('mp3Download').href=state.mp3Url;const outName=safeName(file.name.replace(/\.mp4$/i,''))+'-'+bitrate+'kbps.mp3';$('mp3Download').download=outName;$('mp3FileName').textContent=outName;$('mp3FileSize').textContent=fmtBytes(blob.size);$('mp3Result').classList.add('show');setProgress('mp3',100,'Ekstraksi selesai.');try{await ffmpeg.deleteFile(inputName);await ffmpeg.deleteFile(outputName);ffmpeg.terminate();}catch(e){}
-    }catch(err){alert('Konversi MP3 gagal: '+err.message+'\nPastikan browser menyokong WebAssembly dan sambungan internet tersedia untuk memuatkan FFmpeg.');}finally{$('mp3ConvertBtn').disabled=false;setTimeout(()=>hideProgress('mp3'),2200);}});
+  function showSection(id) {
+    const panel = $(id);
+    if (!panel || !panel.classList.contains('tool-section')) return;
+    toolPanels.forEach(section => section.classList.toggle('active', section === panel));
+    toolButtons.forEach(button => {
+      const selected = button.dataset.target === id;
+      button.classList.toggle('active', selected);
+      button.setAttribute('aria-current', String(selected));
+    });
+    setMenuOpen(false);
+    panel.querySelector('h2').focus({preventScroll:true});
+    panel.scrollIntoView({block:'start',behavior:'auto'});
+  }
 
-  // Image compressor.
-  function renderImageEstimates(){const root=$('imageEstimates');root.innerHTML='';if(!state.imageFiles.length){root.innerHTML='<div class="empty">Estimasi saiz akan dipaparkan selepas gambar dipilih.</div>';return;}const quality=Number($('imageQuality').value)/100;const format=$('imageFormat').value;state.imageFiles.forEach(f=>{const row=document.createElement('div');row.className='list-row';const info=document.createElement('div');info.className='file-name';info.textContent=f.name;const small=document.createElement('small');small.textContent='Normal: '+fmtBytes(f.size*.82)+' · Strong: '+fmtBytes(f.size*.58)+' · Custom: '+fmtBytes(f.size*(.18+.82*quality));info.append(small);const badge=document.createElement('span');badge.className='file-size';badge.textContent=format==='auto'?'Auto':format.replace('image/','').toUpperCase();const label=document.createElement('span');label.className='file-size';label.textContent='Anggaran';row.append(info,badge,label);root.append(row);});}
-  function renderImageQueue(){const root=$('imageQueue');root.innerHTML='';if(!state.imageFiles.length){root.innerHTML='<div class="empty">Belum ada gambar dipilih.</div>';$('imageCompressBtn').disabled=true;renderImageEstimates();return;}$('imageCompressBtn').disabled=false;state.imageFiles.forEach((f,i)=>{const row=document.createElement('div');row.className='image-item';const img=document.createElement('img');img.alt='Pratonton '+f.name;img.src=URL.createObjectURL(f);const info=document.createElement('div');const b=document.createElement('strong');b.textContent=f.name;const small=document.createElement('small');small.textContent=fmtBytes(f.size);info.append(b,small);const del=document.createElement('button');del.className='mini-btn';del.textContent='Hapus';del.addEventListener('click',()=>{state.imageFiles.splice(i,1);renderImageQueue();});row.append(img,info,del);root.append(row);});renderImageEstimates();}
-  setupDrop('imageDrop','imageInput',files=>{const good=files.filter(f=>/^image\/(jpeg|png|webp)$/.test(f.type)||/\.(jpe?g|png|webp)$/i.test(f.name));if(good.length!==files.length)alert('Sebahagian fail bukan JPG, PNG atau WEBP dan diabaikan.');good.forEach(f=>{if(!state.imageFiles.some(x=>x.name===f.name&&x.size===f.size&&x.lastModified===f.lastModified))state.imageFiles.push(f);});renderImageQueue();});
-  $('imageQuality').addEventListener('input',()=>{$('qualityValue').textContent=$('imageQuality').value+'%';renderImageEstimates();});
-  $('imageFormat').addEventListener('change',renderImageEstimates);
-  $('imageMode').addEventListener('change',()=>{const m=$('imageMode').value;if(m==='normal')$('imageQuality').value=82;else if(m==='strong')$('imageQuality').value=58;$('qualityValue').textContent=$('imageQuality').value+'%';renderImageEstimates();});
-  async function imageDimensions(file){const img=await createImageBitmap(file);const d={width:img.width,height:img.height};img.close();return d;}
-  async function compressOneImage(file){const bitmap=await createImageBitmap(file);const maxW=Math.max(0,Number($('maxWidth').value)||0),maxH=Math.max(0,Number($('maxHeight').value)||0);let scale=1;if(maxW&&bitmap.width>maxW)scale=Math.min(scale,maxW/bitmap.width);if(maxH&&bitmap.height>maxH)scale=Math.min(scale,maxH/bitmap.height);const w=Math.max(1,Math.round(bitmap.width*scale)),h=Math.max(1,Math.round(bitmap.height*scale));const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');const chosen=$('imageFormat').value;let mime=chosen==='auto'?file.type:chosen;if(!['image/jpeg','image/png','image/webp'].includes(mime))mime='image/jpeg';if(mime==='image/jpeg'){ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h);}ctx.drawImage(bitmap,0,0,w,h);bitmap.close();let q=Number($('imageQuality').value)/100;const blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,q));canvas.width=1;canvas.height=1;if(!blob)throw new Error('Browser gagal memproses '+file.name);let ext=mime==='image/jpeg'?'jpg':mime==='image/png'?'png':'webp';return {blob,name:safeName(file.name.replace(/\.[^.]+$/,''))+'-compressed.'+ext,width:w,height:h,originalWidth:Math.round(w/scale),originalHeight:Math.round(h/scale)};}
-  $('imageCompressBtn').addEventListener('click',async()=>{if(!state.imageFiles.length)return;$('imageCompressBtn').disabled=true;$('imageOutputs').innerHTML='';state.imageResults=[];try{for(let i=0;i<state.imageFiles.length;i++){const f=state.imageFiles[i];setProgress('image',100*i/state.imageFiles.length,'Memproses '+f.name+'...');const result=await compressOneImage(f);result.original=f;state.imageResults.push(result);const saving=(1-result.blob.size/f.size)*100;const root=$('imageOutputs');const row=document.createElement('div');row.className='result-box show';const title=document.createElement('h3');title.textContent=result.name;const stats=document.createElement('div');stats.className='result-stats';[['Asal',fmtBytes(f.size)],['Hasil',fmtBytes(result.blob.size)],['Penjimatan',(saving>=0?saving.toFixed(1)+'%':Math.abs(saving).toFixed(1)+'% lebih besar')]].forEach(([k,v])=>{const d=document.createElement('div');d.className='stat';const sm=document.createElement('small');sm.textContent=k;const b=document.createElement('b');b.textContent=v;d.append(sm,b);stats.append(d);});const previews=document.createElement('div');previews.className='preview-grid';const before=document.createElement('div');before.className='preview-card';const bs=document.createElement('small');bs.textContent='Sebelum';const bi=document.createElement('img');bi.alt='Gambar asal';bi.src=URL.createObjectURL(f);before.append(bs,bi);const after=document.createElement('div');after.className='preview-card';const as=document.createElement('small');as.textContent='Selepas · '+result.width+' × '+result.height;const ai=document.createElement('img');ai.alt='Gambar selepas kompresi';ai.src=URL.createObjectURL(result.blob);after.append(as,ai);previews.append(before,after);const btn=document.createElement('a');btn.className='btn btn-primary';btn.textContent='Download';btn.href=URL.createObjectURL(result.blob);btn.download=result.name;btn.style.marginTop='12px';row.append(title,stats,previews,btn);root.append(row);setProgress('image',100*(i+1)/state.imageFiles.length,'Selesai '+(i+1)+' daripada '+state.imageFiles.length+' gambar.');}$('imageDownloadAll').disabled=!state.imageResults.length;}catch(err){alert('Kompresi gambar gagal: '+err.message);}finally{$('imageCompressBtn').disabled=false;setTimeout(()=>hideProgress('image'),2000);}});
-  $('imageDownloadAll').addEventListener('click',async()=>{if(!state.imageResults.length)return;const JSZip=await makeZip();const zip=new JSZip();state.imageResults.forEach(r=>zip.file(r.name,r.blob));const blob=await zip.generateAsync({type:'blob'});downloadBlob(blob,'masta-xul-compressed-images.zip');});
+  toolButtons.forEach(button => {
+    button.setAttribute('aria-controls', button.dataset.target);
+    button.setAttribute('aria-current', String(button.classList.contains('active')));
+    button.addEventListener('click', () => showSection(button.dataset.target));
+  });
+  menuBtn.addEventListener('click', () => setMenuOpen(true));
+  $('closeMenuBtn').addEventListener('click', () => setMenuOpen(false, true));
+  $('menuBackdrop').addEventListener('click', () => setMenuOpen(false, true));
+  sidebar.addEventListener('keydown', event => {
+    if (!sidebar.classList.contains('open')) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setMenuOpen(false, true);
+    } else if (event.key === 'Tab') {
+      const first = $('closeMenuBtn'), last = sidebar.querySelector('.nav button:last-child');
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+  function syncNavigation() {
+    const focusInSidebar = sidebar.contains(document.activeElement);
+    const wasOpen = sidebar.classList.contains('open');
+    setMenuOpen(false, focusInSidebar);
+    if (!compactNav.matches && wasOpen) sidebar.querySelector('.nav .active').focus();
+  }
+  if (compactNav.addEventListener) compactNav.addEventListener('change', syncNavigation);
+  else compactNav.addListener(syncNavigation);
+  syncNavigation();
+
+
+  // Browser voice previews and optional MP3 generation.
+  let ttsRequest = null;
+  const browserVoices = new WeakMap();
+  function voiceGender(name){
+    // SpeechSynthesisVoice has no gender property. Match whole tokens only.
+    const words=name.toLowerCase().split(/[^a-z]+/);
+    const label=words.find(w=>['female','woman','wanita','male','man','pria','lelaki'].includes(w));
+    if(label) return ['female','woman','wanita'].includes(label)?'female':'male';
+    if(words.some(w=>['zira','samantha','victoria','karen','susan'].includes(w))) return 'female';
+    if(words.some(w=>['david','mark','alex','daniel'].includes(w))) return 'male';
+    return '';
+  }
+  function loadVoices(){
+    const select=$('ttsVoice'), previous=select.value, gender=$('ttsGender').value;
+    const lang=$('ttsLanguage').value.toLowerCase();
+    const voices=window.speechSynthesis?.getVoices?.()||[];
+    const matching=voices.filter(v=>v.lang.toLowerCase().split(/[-_]/)[0]===lang.split('-')[0]);
+    const preferred=matching.filter(v=>voiceGender(v.name)===gender);
+    const list=preferred.length?preferred:matching.filter(v=>!voiceGender(v.name));
+    const exact=v=>v.lang.toLowerCase().replace('_','-')===lang;
+    list.sort((a,b)=>Number(exact(b))-Number(exact(a)));
+    select.replaceChildren();
+    for(const v of list){
+      const option=new Option(v.name+' ('+v.lang+')',v.name);
+      option.setAttribute('translate','no');
+      browserVoices.set(option,v);
+      select.append(option);
+    }
+    if(!list.length) select.append(new Option('Tiada suara browser tersedia',''));
+    else if(list.some(v=>v.name===previous)) select.value=previous;
+  }
+  function resetTts(){
+    ttsRequest?.abort();
+    ttsRequest=null;
+    $('ttsGenerate').disabled=false;
+    hideProgress('tts');
+    $('ttsResult').classList.remove('show');
+    $('ttsDownload').removeAttribute('href');
+    if(state.ttsUrl){
+      const player=$('ttsAudio');
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+      URL.revokeObjectURL(state.ttsUrl);
+      state.ttsUrl=null;
+    }
+  }
+  if(window.speechSynthesis) window.speechSynthesis.onvoiceschanged=loadVoices;
+  loadVoices();
+  for(const id of ['ttsLanguage','ttsGender','ttsVoice','ttsMood']){
+    $(id).addEventListener('change',()=>{
+      resetTts();
+      if(id==='ttsLanguage'||id==='ttsGender') loadVoices();
+    });
+  }
+  for(const id of ['ttsText','ttsEndpoint','ttsApiKey']) $(id).addEventListener('input',resetTts);
+  $('ttsText').addEventListener('input',updateCharCount);
+  $('ttsPreview').addEventListener('click',()=>{
+    const text=$('ttsText').value.trim();
+    if(!text) return alert('Sila masukkan narasi terlebih dahulu.');
+    if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)
+      return alert('Speech Synthesis tidak disokong oleh browser ini.');
+    const voice=browserVoices.get($('ttsVoice').selectedOptions[0]);
+    if(!voice&&speechSynthesis.getVoices().length)
+      return alert(loc('Tidak ada suara yang sesuai. Coba bahasa atau karakter suara lain.','Tiada suara yang sepadan. Cuba bahasa atau jenis suara lain.','No matching voice. Try another language or voice type.'));
+    speechSynthesis.cancel();
+    const utterance=new SpeechSynthesisUtterance(text);
+    utterance.lang=$('ttsLanguage').value;
+    if(voice) utterance.voice=voice;
+    const moods={cheerful:[1.08,1.18],calm:[.88,.94],sad:[.82,.82],poetic:[.91,1.04],professional:[1,1],dramatic:[.94,1.12]};
+    [utterance.rate,utterance.pitch]=moods[$('ttsMood').value]||moods.professional;
+    utterance.onerror=e=>{
+      if(!['canceled','interrupted'].includes(e.error))
+        alert(loc('Gagal memutar pratinjau suara.','Pratonton suara gagal dimainkan.','Voice preview failed.'));
+    };
+    speechSynthesis.speak(utterance);
+  });
+  $('ttsStop').addEventListener('click',()=>{
+    window.speechSynthesis?.cancel();
+    if(ttsRequest) resetTts();
+    else $('ttsAudio').pause();
+  });
+  $('ttsEndpoint').value=readSetting('mx_tts_endpoint')||'';
+  $('saveTtsSettings').addEventListener('click',()=>{
+    if(saveSetting('mx_tts_endpoint',$('ttsEndpoint').value.trim()))
+      alert('URL endpoint disimpan pada browser ini. API key tidak disimpan secara kekal demi keselamatan.');
+    else alert(loc('Penyimpanan diblokir. Pengaturan hanya berlaku di halaman ini.','Storan disekat. Tetapan hanya digunakan pada halaman ini.','Storage is blocked. These settings apply only on this page.'));
+  });
+
+  async function readTtsMp3(response){
+    const type=(response.headers.get('content-type')||'').split(';')[0].trim().toLowerCase();
+    const invalid=new Error(loc('Respons TTS bukan audio MP3 yang valid.','Respons TTS bukan audio MP3 yang sah.','The TTS response is not a valid MP3.'));
+    let bytes;
+    if(type==='application/json'||type.endsWith('+json')){
+      try{
+        const {audioBase64}=await response.json();
+        if(typeof audioBase64!=='string') throw invalid;
+        const binary=atob(audioBase64.replace(/^data:audio\/(?:mpeg|mp3);base64,/i,''));
+        bytes=new Uint8Array(binary.length);
+        for(let i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i);
+      }catch{ throw invalid; }
+    }else{
+      if(!['audio/mpeg','audio/mp3','audio/x-mp3','application/octet-stream'].includes(type)) throw invalid;
+      bytes=new Uint8Array(await response.arrayBuffer());
+    }
+    // Skip ID3 metadata, then require an MPEG Layer III frame, even for "audio/mpeg".
+    let i=0;
+    while(bytes[i]===73&&bytes[i+1]===68&&bytes[i+2]===51){
+      if(i+10>bytes.length) throw invalid;
+      const tag=bytes.subarray(i+6,i+10);
+      if(tag.some(b=>b>=128)) throw invalid;
+      i+=10+tag.reduce((n,b)=>n*128+b,0);
+    }
+    const frame=bytes[i+1], info=bytes[i+2];
+    if(i+4>bytes.length||bytes[i]!==255||(frame&0xe6)!==0xe2||(frame&24)===8||
+       (info&12)===12||(info&240)===240) throw invalid;
+    return new Blob([bytes],{type:'audio/mpeg'});
+  }
+  function checkTtsPlayback(url,signal){
+    const player=$('ttsAudio');
+    return new Promise((resolve,reject)=>{
+      const finish=error=>{
+        clearTimeout(timer);
+        player.removeEventListener('canplay',ready);
+        player.removeEventListener('error',failed);
+        signal.removeEventListener('abort',failed);
+        if(error) reject(error);
+        else resolve();
+      };
+      const ready=()=>finish();
+      const failed=()=>finish(new Error(loc('Audio MP3 tidak dapat diputar.','Audio MP3 tidak dapat dimainkan.','The MP3 could not be played.')));
+      const timer=setTimeout(failed,15000);
+      signal.addEventListener('abort',failed,{once:true});
+      player.addEventListener('canplay',ready,{once:true});
+      player.addEventListener('error',failed,{once:true});
+      player.preload='auto';
+      player.src=url;
+      player.load();
+    });
+  }
+  $('ttsGenerate').addEventListener('click',async()=>{
+    if(ttsRequest) return;
+    resetTts();
+    const text=$('ttsText').value.trim(), endpoint=$('ttsEndpoint').value.trim();
+    if(!text) return alert('Sila masukkan narasi.');
+    if(!endpoint) return alert('Untuk menghasilkan MP3 sebenar, masukkan endpoint TTS yang serasi pada panel Pengaturan Audio. Preview browser tidak boleh dieksport terus sebagai MP3.');
+    const controller=new AbortController();
+    ttsRequest=controller;
+    $('ttsGenerate').disabled=true;
+    try{
+      setProgress('tts',10,'Menghubungi enjin TTS...');
+      const payload={text,language:$('ttsLanguage').value,voice:$('ttsVoice').value,gender:$('ttsGender').value,emotion:$('ttsMood').value,format:'mp3'};
+      const headers={'Content-Type':'application/json'};
+      const key=$('ttsApiKey').value.trim();
+      if(key) headers.Authorization='Bearer '+key;
+      const response=await fetch(endpoint,{method:'POST',headers,body:JSON.stringify(payload),signal:controller.signal});
+      if(!response.ok) throw new Error('HTTP '+response.status);
+      const blob=await readTtsMp3(response);
+      if(controller.signal.aborted) return;
+      state.ttsUrl=URL.createObjectURL(blob);
+      await checkTtsPlayback(state.ttsUrl,controller.signal);
+      if(controller.signal.aborted) return;
+      $('ttsDownload').href=state.ttsUrl;
+      $('ttsResult').classList.add('show');
+      setProgress('tts',100,'MP3 berjaya dijana.');
+    }catch(error){
+      if(controller.signal.aborted) return;
+      resetTts();
+      const detail=error instanceof TypeError?loc('Periksa URL, jaringan, dan CORS.','Semak URL, rangkaian dan CORS.','Check the URL, network and CORS settings.'):error.message;
+      alert('Gagal menjana MP3: '+detail);
+    }finally{
+      if(ttsRequest===controller){
+        ttsRequest=null;
+        $('ttsGenerate').disabled=false;
+        hideProgress('tts',1800);
+      }
+    }
+  });
+
+  // All PDF.js tasks release their worker and page resources even on malformed input.
+  async function withPdf(file, process) {
+    const pdfjs = await makePdfJs();
+    const task = pdfjs.getDocument({data: new Uint8Array(await file.arrayBuffer())});
+    try { return await process(await task.promise); }
+    finally { await task.destroy(); }
+  }
+  async function renderJpeg(page, scale, quality) {
+    const viewport = page.getViewport({scale});
+    const canvas = document.createElement('canvas');
+    try {
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+      const context = canvas.getContext('2d', {alpha: false});
+      await page.render({canvasContext: context, viewport}).promise;
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
+      if (!blob) throw new Error(loc('Halaman gagal dirender.', 'Halaman gagal dipaparkan.', 'The page could not be rendered.'));
+      return blob;
+    } finally { page.cleanup(); canvas.width = canvas.height = 1; }
+  }
+  function pageMessage(i, total) {
+    return () => loc('Merender halaman ' + i + ' dari ' + total, 'Memaparkan halaman ' + i + ' daripada ' + total, 'Rendering page ' + i + ' of ' + total);
+  }
+  function clearPdfResult() {
+    $('pdfResult').classList.remove('show');
+    $('pdfDownload').removeAttribute('href');
+    freeUrls('pdf');
+    hideProgress('pdf');
+  }
+  let pdfBusy = false;
+  function setPdfFile(file) {
+    if (pdfBusy) return;
+    if (!file || !file.size) return alert('Sila pilih fail PDF.');
+    clearPdfResult();
+    state.pdfFile = file;
+    const box = element('div', 'file-meta'), info = element('div');
+    info.append(rawText(element('strong'), file.name), element('small', '', fmtBytes(file.size)));
+    box.append(info, element('span', 'tag', 'PDF'));
+    $('pdfFileMeta').replaceChildren(box);
+    $('pdfCompressBtn').disabled = false;
+    for (const [mode, factor] of [['Normal', .92], ['Strong', .55]]) {
+      liveText($('pdf' + mode + 'Estimate'), () => translateText('Anggaran') + ' ≈ ' + fmtBytes(file.size * factor));
+    }
+  }
+  setupDrop('pdfDrop', 'pdfInput', files => setPdfFile(files.find(f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name))));
+  const pdfModes = document.querySelectorAll('[data-mode]');
+  pdfModes.forEach(b => b.addEventListener('click', () => {
+    if (pdfBusy || state.pdfMode === b.dataset.mode) return;
+    clearPdfResult();
+    state.pdfMode = b.dataset.mode;
+    pdfModes.forEach(x => {
+      x.classList.toggle('selected', x === b);
+      x.setAttribute('aria-pressed', String(x === b));
+    });
+  }));
+  async function compressPdf(file, mode) {
+    const {PDFDocument} = await loadPdfLib();
+    if (mode === 'normal') {
+      const pdf = await PDFDocument.load(await file.arrayBuffer(), {ignoreEncryption: false});
+      setProgress('pdf', 55, 'Mengoptimumkan struktur PDF...');
+      return pdf.save({useObjectStreams: true, addDefaultPage: false, updateFieldAppearances: false});
+    }
+    return withPdf(file, async doc => {
+      const out = await PDFDocument.create();
+      for (let i = 1; i <= doc.numPages; i++) {
+        setProgress('pdf', 5 + 80 * (i / doc.numPages), pageMessage(i, doc.numPages));
+        const page = await doc.getPage(i);
+        const {width, height} = page.getViewport({scale: 1});
+        const jpg = await renderJpeg(page, 1.35, .70);
+        const image = await out.embedJpg(await jpg.arrayBuffer());
+        out.addPage([width, height]).drawImage(image, {x: 0, y: 0, width, height});
+      }
+      return out.save({useObjectStreams: true});
+    });
+  }
+  $('pdfCompressBtn').addEventListener('click', async () => {
+    if (pdfBusy || !state.pdfFile) return;
+    const {pdfFile: file, pdfMode: mode} = state;
+    const lock = busy => {
+      pdfBusy = busy;
+      $('pdfInput').disabled = $('pdfCompressBtn').disabled = busy;
+      pdfModes.forEach(b => b.disabled = busy);
+      $('pdfDrop').setAttribute('aria-disabled', String(busy));
+    };
+    lock(true);
+    clearPdfResult();
+    try {
+      setProgress('pdf', 5, 'Membaca dokumen...');
+      const bytes = await compressPdf(file, mode);
+      const out = new Blob([bytes], {type: 'application/pdf'});
+      $('pdfDownload').href = keepUrl('pdf', out);
+      $('pdfDownload').download = safeName(file.name.replace(/\.pdf$/i, '')) + '-compressed.pdf';
+      $('pdfBefore').textContent = fmtBytes(file.size);
+      $('pdfAfter').textContent = fmtBytes(out.size);
+      liveText($('pdfSaving'), () => savings(file.size, out.size));
+      $('pdfResult').classList.add('show');
+      setProgress('pdf', 100, 'Selesai.');
+    } catch (err) {
+      hideProgress('pdf');
+      alert(translateText('Kompresi PDF gagal:') + ' ' + fileProblem(err));
+    } finally {
+      lock(false);
+      hideProgress('pdf', 1800);
+    }
+  });
+
+  async function pdfTextPages(file) {
+    return withPdf(file, async doc => {
+      const pages = [];
+      for (let i = 1; i <= doc.numPages; i++) {
+        const page = await doc.getPage(i);
+        const content = await page.getTextContent();
+        const items = content.items.filter(item => item.str?.trim()).map(item => ({
+          str: item.str, x: item.transform[4], y: item.transform[5], w: item.width || 0
+        }));
+        const lines = [];
+        items.sort((a, b) => b.y - a.y);
+        for (const item of items) {
+          let line = lines[lines.length - 1];
+          if (!line || Math.abs(line.y - item.y) >= 3) {
+            line = {y: item.y, items: []};
+            lines.push(line);
+          }
+          line.items.push(item);
+        }
+        pages.push(lines.map(line => line.items.sort((a, b) => a.x - b.x)));
+        page.cleanup();
+      }
+      if (!pages.some(page => page.length)) throw new Error(loc(
+        'Tidak ada teks. Gunakan OCR untuk PDF hasil pemindaian.',
+        'Tiada teks dikesan. Gunakan OCR untuk PDF imbasan.',
+        'No text found. Scanned PDFs require OCR.'
+      ));
+      return pages;
+    });
+  }
+  async function convertPdfDocx(file) {
+    const pages = await pdfTextPages(file);
+    const {Document, Packer, Paragraph, TextRun} = await importCached('docx', 'https://esm.sh/docx@8.5.0');
+    const children = [];
+    pages.forEach((lines, page) => {
+      if (!lines.length) children.push(new Paragraph({pageBreakBefore: page > 0}));
+      lines.forEach((line, i) => {
+        const text = line.map(x => x.str).join(' ').replace(/\s+/g, ' ').trim();
+        children.push(new Paragraph({pageBreakBefore: page > 0 && i === 0, children: [new TextRun(text)]}));
+      });
+    });
+    return Packer.toBlob(new Document({sections: [{properties: {}, children}]}));
+  }
+  async function convertPdfXlsx(file) {
+    const pages = await pdfTextPages(file);
+    const rows = [];
+    pages.forEach((lines, page) => {
+      if (page) rows.push(['']);
+      lines.forEach(line => {
+        const cells = [];
+        let current = '', lastEnd = null;
+        for (const item of line) {
+          if (lastEnd !== null && item.x - lastEnd > 28) {
+            cells.push(current.trim());
+            current = '';
+          }
+          current += (current ? ' ' : '') + item.str;
+          lastEnd = item.x + item.w;
+        }
+        cells.push(current.trim());
+        rows.push(cells);
+      });
+    });
+    const XLSX = await loadSheetJS();
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), 'PDF Extract');
+    const data = XLSX.write(wb, {bookType: 'xlsx', type: 'array'});
+    return new Blob([data], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  }
+  async function convertPdfJpg(file, base, notify) {
+    return withPdf(file, async doc => {
+      const results = [];
+      for (let i = 1; i <= doc.numPages; i++) {
+        notify((i - 1) / doc.numPages, pageMessage(i, doc.numPages));
+        const jpg = await renderJpeg(await doc.getPage(i), 1.65, .9);
+        results.push({name: base + '-page-' + i + '.jpg', blob: jpg});
+      }
+      return results;
+    });
+  }
+
+  // Office exports are rendered in a separate, non-scriptable document.
+  async function loadSheetJS(){
+    return importCached('xlsx','https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.mjs');
+  }
+  async function embedCanvasJpeg(pdf,canvas){
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.95));
+    if(!blob)throw new Error(loc('Gagal merender gambar.','Gagal memaparkan imej.','Could not render the image.'));
+    return pdf.embedJpg(await blob.arrayBuffer());
+  }
+  async function renderOfficePdf(content,landscape){
+    const [{PDFDocument,PageSizes}]=await Promise.all([
+      loadPdfLib(),loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js')
+    ]);
+    const pdf=await PDFDocument.create();
+    const [pw,ph]=landscape?[...PageSizes.A4].reverse():PageSizes.A4;
+    const width=landscape?1040:720, margin=32, ratio=(pw-2*margin)/width;
+    const pageHeight=Math.floor((ph-2*margin)/ratio);
+    const frame=document.createElement('iframe');
+    frame.setAttribute('sandbox','allow-same-origin');
+    frame.setAttribute('aria-hidden','true');
+    frame.tabIndex=-1;
+    frame.style.cssText='position:fixed;top:0;left:-10000px;border:0;pointer-events:none;width:'+width+'px;height:'+pageHeight+'px';
+    document.body.append(frame);
+    try{
+      const doc=frame.contentDocument;
+      // Match html2canvas's standards-mode clone so text and tables have identical heights.
+      doc.open();
+      doc.write('<!doctype html><html><head></head><body></body></html>');
+      doc.close();
+      const style=doc.createElement('style');
+      style.textContent='html,body{margin:0;background:white;color:#111;overflow:hidden}main{display:flow-root;font:16px/1.45 Arial,sans-serif;overflow-wrap:anywhere}img{max-width:100%;max-height:'+(pageHeight-48)+'px;object-fit:contain}table{border-collapse:collapse;width:100%;table-layout:fixed;margin-bottom:20px;font-size:14px}th,td{border:1px solid #aaa;padding:5px;vertical-align:top;white-space:pre-wrap}td p,th p{margin:0}h2{font-size:19px}pre{white-space:pre-wrap}main>:last-child{margin-bottom:0}';
+      doc.head.append(style);
+      const root=doc.createElement('main');
+      root.append(content);
+      doc.body.append(root);
+      await Promise.all(Array.from(root.querySelectorAll('img'),img=>img.decode().catch(()=>img.remove())));
+      if(!root.textContent.trim()&&!root.querySelector('img'))throw new Error(loc('Dokumen tidak memiliki konten yang terlihat.','Tiada kandungan yang boleh dipaparkan dalam dokumen.','No visible document content.'));
+      // Use the frame's origin regardless of the app's scroll position. Keep rows and paragraphs intact when possible.
+      const blocks=Array.from(root.querySelectorAll('p,h1,h2,h3,h4,h5,h6,img,tr,li'),el=>el.getBoundingClientRect());
+      const total=root.scrollHeight;
+      for(let top=0;top<total;){
+        let end=Math.min(total,top+pageHeight);
+        if(end<total){
+          const split=blocks.find(r=>r.top>top+1&&r.top<end&&r.bottom>end&&r.height<pageHeight);
+          if(split)end=Math.floor(split.top);
+        }
+        const canvas=await window.html2canvas(root,{
+          backgroundColor:'#fff',logging:false,scale:2,scrollX:0,scrollY:0,
+          windowWidth:width,windowHeight:pageHeight,width,height:end-top,x:0,y:top
+        });
+        try{
+          const img=await embedCanvasJpeg(pdf,canvas);
+          const height=img.height/img.width*(pw-2*margin);
+          pdf.addPage([pw,ph]).drawImage(img,{x:margin,y:ph-margin-height,width:pw-2*margin,height});
+        }finally{canvas.width=canvas.height=1;}
+        top=end;
+      }
+      return new Blob([await pdf.save()],{type:'application/pdf'});
+    }finally{frame.remove();}
+  }
+  function wordContent(html){
+    // Parse inertly, then copy text, structural elements and embedded raster images only.
+    const template=document.createElement('template');
+    template.innerHTML=html;
+    const allowed=new Set('p h1 h2 h3 h4 h5 h6 strong b em i u s del sup sub br hr ul ol li blockquote pre code table thead tbody tfoot tr th td'.split(' '));
+    function copy(source,parent){
+      for(const node of source.childNodes){
+        if(node.nodeType===Node.TEXT_NODE){parent.append(node.textContent);continue;}
+        if(node.nodeType!==Node.ELEMENT_NODE)continue;
+        const tag=node.localName;
+        if(tag==='img'){
+          const src=node.getAttribute('src')||'';
+          if(/^data:image\/(?:png|jpe?g|gif|webp);base64,[a-z0-9+/]+=*$/i.test(src)){
+            const img=document.createElement('img');
+            img.src=src;
+            parent.append(img);
+          }
+        }else if(allowed.has(tag)){
+          const el=document.createElement(tag);
+          if(tag==='td'||tag==='th'){el.colSpan=node.colSpan;el.rowSpan=node.rowSpan;}
+          copy(node,el);
+          parent.append(el);
+        }else if(!['script','style','svg','iframe','object','embed','noscript'].includes(tag)){
+          copy(node,parent);
+        }
+      }
+    }
+    const content=document.createDocumentFragment();
+    copy(template.content,content);
+    return content;
+  }
+  async function convertDocxPdf(file){
+    await loadScript('https://cdn.jsdelivr.net/npm/mammoth@1.12.0/mammoth.browser.min.js');
+    const result=await window.mammoth.convertToHtml({arrayBuffer:await file.arrayBuffer()},{
+      externalFileAccess:false,includeEmbeddedStyleMap:false
+    });
+    return renderOfficePdf(wordContent(result.value),false);
+  }
+  async function convertXlsxPdf(file){
+    const XLSX=await loadSheetJS();
+    const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellStyles:true,cellText:true,cellHTML:false});
+    const content=document.createDocumentFragment();
+    wb.SheetNames.forEach((name,i)=>{
+      if(wb.Workbook?.Sheets?.[i]?.Hidden)return;
+      const sheet=wb.Sheets[name];
+      if(!sheet?.['!ref'])return;
+      // Work from actual populated cells. A sparse sheet can span millions of rows.
+      const rows=new Map(),columns=new Set();
+      for(const key of Object.keys(sheet)){
+        if(!/^[A-Z]+\d+$/.test(key))continue;
+        const {r,c}=XLSX.utils.decode_cell(key);
+        if(sheet['!rows']?.[r]?.hidden||sheet['!cols']?.[c]?.hidden)continue;
+        const cell=sheet[key], text=cell.w??XLSX.utils.format_cell(cell);
+        if(!text)continue;
+        if(!rows.has(r))rows.set(r,new Map());
+        rows.get(r).set(c,text);
+        columns.add(c);
+      }
+      const cols=[...columns].sort((a,b)=>a-b);
+      const rowIds=[...rows.keys()].sort((a,b)=>a-b);
+      for(let offset=0;offset<cols.length;offset+=12){
+        const group=cols.slice(offset,offset+12);
+        const heading=document.createElement('h2');
+        heading.textContent=name;
+        const table=document.createElement('table');
+        for(const r of rowIds){
+          const row=rows.get(r);
+          if(!group.some(c=>row.has(c)))continue;
+          const tr=table.insertRow();
+          for(const c of group)tr.insertCell().textContent=row.get(c)??'';
+        }
+        content.append(heading,table);
+      }
+    });
+    return renderOfficePdf(content,true);
+  }
+  async function convertImagePdf(file){
+    const {PDFDocument,PageSizes}=await loadPdfLib();
+    const pdf=await PDFDocument.create(),page=pdf.addPage(PageSizes.A4);
+    const {width,height}=page.getSize();
+    const bitmap=await createImageBitmap(file);
+    const canvas=document.createElement('canvas');
+    try{
+      canvas.width=bitmap.width;
+      canvas.height=bitmap.height;
+      const ctx=canvas.getContext('2d');
+      ctx.fillStyle='#fff';
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(bitmap,0,0);
+      const img=await embedCanvasJpeg(pdf,canvas);
+      const ratio=Math.min((width-48)/img.width,(height-48)/img.height);
+      const w=img.width*ratio,h=img.height*ratio;
+      page.drawImage(img,{x:(width-w)/2,y:(height-h)/2,width:w,height:h});
+      return new Blob([await pdf.save()],{type:'application/pdf'});
+    }finally{bitmap.close();canvas.width=canvas.height=1;}
+  }
+
+  // Both queues run one immutable list at a time and retain every successful result.
+  function createBatch(prefix, submitId, zipId, options) {
+    const input = $(prefix + 'Input'), drop = $(prefix + 'Drop');
+    const submit = $(submitId), zipButton = $(zipId);
+    const queue = $(prefix + 'Queue'), output = $(prefix + 'Outputs');
+    const controls = [input, ...options.controls.map($)];
+    const summary = element('div', 'hint batch-summary');
+    summary.setAttribute('role', 'status');
+    output.before(summary);
+    const entries = [], results = [];
+    let busy = false;
+
+    function sync() {
+      controls.forEach(el => el.disabled = busy);
+      drop.setAttribute('aria-disabled', String(busy));
+      queue.setAttribute('aria-busy', String(busy));
+      for (const entry of entries) entry.remove.disabled = busy;
+      submit.disabled = busy || !entries.length;
+      zipButton.disabled = busy || !results.length;
+    }
+    function invalidate() {
+      if (busy) return;
+      results.length = 0;
+      output.replaceChildren();
+      freeUrls(prefix + 'Outputs');
+      liveLabels.delete(summary);
+      summary.textContent = '';
+      hideProgress(prefix);
+      for (const entry of entries) {
+        entry.status.textContent = 'Menunggu';
+        entry.bar.style.width = '0%';
+        entry.row.classList.remove('failed');
+      }
+      sync();
+    }
+    function updateQueue() {
+      queue.replaceChildren();
+      freeUrls(prefix + 'Queue');
+      if (!entries.length) queue.append(element('div', 'empty', options.empty));
+      for (const entry of entries) {
+        const file = entry.file;
+        const row = entry.row = element('div', prefix === 'image' ? 'image-item' : 'list-row batch-file');
+        if (prefix === 'image') {
+          const preview = element('img');
+          preview.alt = '';
+          preview.src = keepUrl(prefix + 'Queue', file);
+          row.append(preview);
+        }
+        const info = element('div', 'file-name');
+        const name = rawText(element('strong'), file.name);
+        const detail = element('small');
+        entry.status = element('span', 'batch-status', 'Menunggu');
+        detail.append(fmtBytes(file.size) + ' · ', entry.status);
+        const meter = element('div', 'progress');
+        entry.bar = element('span');
+        meter.append(entry.bar);
+        info.append(name, detail, meter);
+        entry.remove = element('button', 'mini-btn', 'Hapus');
+        entry.remove.addEventListener('click', () => {
+          if (busy) return;
+          entries.splice(entries.indexOf(entry), 1);
+          updateQueue();
+        });
+        row.append(info, entry.remove);
+        queue.append(row);
+      }
+      invalidate();
+      options.estimates?.(entries);
+    }
+    setupDrop(drop.id, input.id, files => {
+      if (busy) return;
+      const valid = files.filter(options.accept);
+      const bad = files.length - valid.length;
+      if (bad) alert(loc(
+        bad + ' file dilewati karena format tidak cocok.',
+        bad + ' fail dilangkau kerana format tidak sepadan.',
+        bad + (bad === 1 ? ' file was' : ' files were') + ' skipped due to an unsupported format.'
+      ));
+      if (valid.length) {
+        for (const file of valid) entries.push({file});
+        updateQueue();
+      }
+    });
+    function clear() {
+      if (busy) return;
+      entries.length = 0;
+      updateQueue();
+    }
+    submit.addEventListener('click', async () => {
+      if (busy || !entries.length) return;
+      invalidate();
+      busy = true;
+      sync();
+      const jobs = entries.slice(), total = jobs.length;
+      const process = options.processor(), names = new Set();
+      let failed = 0;
+      try {
+        for (const [index, entry] of jobs.entries()) {
+          const {file, status, bar} = entry;
+          function notify(fraction, message) {
+            bar.style.width = (5 + 90 * fraction) + '%';
+            setProgress(prefix, 100 * (index + fraction) / total, message);
+          }
+          status.textContent = 'Memproses...';
+          notify(0, () => loc('Memproses ', 'Memproses ', 'Processing ') + file.name + '…');
+          try {
+            const files = await process(file, notify);
+            if (!files.length || files.some(item => !item.blob?.size)) {
+              throw new Error(loc('Hasil kosong.', 'Hasil kosong.', 'Empty output.'));
+            }
+            for (const item of files) {
+              item.name = uniqueName(item.name, names);
+              const url = keepUrl(prefix + 'Outputs', item.blob);
+              output.append(options.render(item, file, url));
+              results.push(item);
+            }
+            bar.style.width = '100%';
+            status.textContent = 'Selesai';
+          } catch (error) {
+            failed++;
+            entry.row.classList.add('failed');
+            bar.style.width = '0%';
+            const detail = element('span');
+            liveText(detail, () => translateText('Gagal') + ' · ' + fileProblem(error));
+            status.replaceChildren(detail);
+          }
+          setProgress(prefix, 100 * (index + 1) / total, () => loc(
+            'Diproses ' + (index + 1) + ' dari ' + total,
+            'Diproses ' + (index + 1) + ' daripada ' + total,
+            'Processed ' + (index + 1) + ' of ' + total
+          ));
+        }
+        liveText(summary, () => loc(
+          (total - failed) + ' berhasil · ' + failed + ' gagal',
+          (total - failed) + ' berjaya · ' + failed + ' gagal',
+          (total - failed) + ' succeeded · ' + failed + ' failed'
+        ));
+      } finally {
+        busy = false;
+        sync();
+        hideProgress(prefix, 2000);
+      }
+    });
+    zipButton.addEventListener('click', async () => {
+      if (busy || !results.length) return;
+      busy = true;
+      sync();
+      try {
+        setProgress(prefix, 0, () => loc('Membuat ZIP…', 'Menjana ZIP…', 'Creating ZIP…'));
+        const Zip = await makeZip();
+        const zip = new Zip();
+        for (const item of results) zip.file(item.name, item.blob);
+        const zipBlob = await zip.generateAsync({type: 'blob'}, progress => setProgress(prefix, progress.percent));
+        downloadBlob(zipBlob, options.zipName);
+      } catch (error) {
+        alert(loc('Gagal membuat ZIP. ', 'Gagal menjana ZIP. ', 'Unable to create ZIP. ') + fileProblem(error));
+      } finally {
+        busy = false;
+        sync();
+        hideProgress(prefix);
+      }
+    });
+    sync();
+    return {clear, invalidate, refresh: () => options.estimates?.(entries)};
+  }
+  const conversionTypes = {
+    'pdf-docx': {accept: '.pdf,application/pdf', ext: 'docx', convert: convertPdfDocx},
+    'pdf-xlsx': {accept: '.pdf,application/pdf', ext: 'xlsx', convert: convertPdfXlsx},
+    'pdf-jpg':  {accept: '.pdf,application/pdf', convert: convertPdfJpg},
+    'docx-pdf': {accept: '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document', ext: 'pdf', convert: convertDocxPdf},
+    'xlsx-pdf': {accept: '.xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel', ext: 'pdf', convert: convertXlsxPdf},
+    'image-pdf': {accept: '.jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp', ext: 'pdf', convert: convertImagePdf}
+  };
+  const currentConversion = () => conversionTypes[$('convertType').value];
+  function matchesFile(file, accept) {
+    return accept.split(',').some(rule => rule.startsWith('.') ? file.name.toLowerCase().endsWith(rule) : file.type.toLowerCase() === rule);
+  }
+  const conversionBatch = createBatch('convert', 'convertBtn', 'downloadAllConvert', {
+    controls: ['convertType', 'clearConvert'],
+    empty: 'Belum ada fail dipilih.',
+    zipName: 'masta-xul-converted-files.zip',
+    accept: file => matchesFile(file, currentConversion().accept),
+    processor() {
+      const {convert, ext} = currentConversion();
+      return async (file, notify) => {
+        const base = safeName(file.name.replace(/\.[^.]+$/, ''));
+        if (convert === convertPdfJpg) return convert(file, base, notify);
+        return [{name: base + '.' + ext, blob: await convert(file)}];
+      };
+    },
+    render(item, file, url) {
+      const row = element('div', 'output-row'), info = element('div');
+      info.append(rawText(element('strong'), item.name), element('small', '', fmtBytes(item.blob.size)));
+      row.append(info, outputLink(item.name, url));
+      return row;
+    }
+  });
+  $('convertInput').accept = currentConversion().accept;
+  $('convertType').addEventListener('change', () => {
+    $('convertInput').accept = currentConversion().accept;
+    conversionBatch.clear();
+  });
+  $('clearConvert').addEventListener('click', conversionBatch.clear);
+
+  // MP4 to MP3. The module worker starts at a local Blob URL, then imports the pinned ESM build.
+  let videoBusy=false;
+  function clearMp3Result(){
+    $('mp3Result').classList.remove('show');
+    $('mp3Download').removeAttribute('href');
+    if(state.mp3Url){
+      const audio=$('mp3Audio');
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+      URL.revokeObjectURL(state.mp3Url);
+      state.mp3Url=null;
+    }
+    hideProgress('mp3');
+  }
+  function setVideoFile(file){
+    if(videoBusy)return;
+    if(!file || !file.size)return alert('Sila pilih video MP4.');
+    clearMp3Result();
+    const video=$('videoPreview');
+    video.pause();
+    if(state.videoUrl)URL.revokeObjectURL(state.videoUrl);
+    state.videoFile=file;
+    state.videoUrl=URL.createObjectURL(file);
+    const box=document.createElement('div'),info=document.createElement('div');
+    const name=document.createElement('strong'),meta=document.createElement('small');
+    box.className='file-meta';
+    rawText(name,file.name);
+    liveText(meta,()=>fmtBytes(file.size)+' · '+loc('Durasi sedang dibaca...','Tempoh sedang dibaca...','Reading duration...'));
+    info.append(name,meta);
+    box.append(info);
+    $('videoMeta').replaceChildren(box);
+    video.onloadedmetadata=()=>{
+      const seconds=Math.floor(video.duration);
+      liveText(meta,()=>fmtBytes(file.size)+(Number.isFinite(seconds)?' · '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'):''));
+    };
+    video.onerror=()=>liveText(meta,()=>fmtBytes(file.size)+' · '+loc('Pratinjau tidak tersedia','Pratonton tidak tersedia','Preview unavailable'));
+    video.src=state.videoUrl;
+    video.style.display='block';
+    $('mp3ConvertBtn').disabled=false;
+  }
+  setupDrop('videoDrop','videoInput',files=>setVideoFile(files.find(f=>f.type==='video/mp4'||/\.mp4$/i.test(f.name))));
+  $('mp3Bitrate').addEventListener('change',clearMp3Result);
+  $('mp3ConvertBtn').addEventListener('click',async()=>{
+    const file=state.videoFile,bitrate=$('mp3Bitrate').value;
+    if(!file||videoBusy)return;
+    videoBusy=true;
+    $('mp3ConvertBtn').disabled=$('videoInput').disabled=$('mp3Bitrate').disabled=true;
+    $('videoDrop').setAttribute('aria-disabled','true');
+    clearMp3Result();
+    let ffmpeg,workerURL,loadTimer;
+    try{
+      setProgress('mp3',3,'Memuatkan FFmpeg WebAssembly...');
+      const pkg='https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.15/dist/esm';
+      const core='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core';
+      const {FFmpeg}=await importCached('ffmpeg',pkg+'/classes.js');
+      ffmpeg=new FFmpeg();
+      ffmpeg.on('progress',({progress})=>{
+        if(Number.isFinite(progress))setProgress('mp3',Math.max(12,Math.min(95,12+83*progress)),'Mengekstrak audio...');
+      });
+      workerURL=URL.createObjectURL(new Blob(['import "'+pkg+'/worker.js";'],{type:'text/javascript'}));
+      // The library does not reject its load promise if the worker script itself fails to import.
+      await Promise.race([
+        ffmpeg.load({classWorkerURL:workerURL,coreURL:core+'.js',wasmURL:core+'.wasm'}),
+        new Promise((_,reject)=>{loadTimer=setTimeout(()=>reject(new Error(loc('Waktu muat FFmpeg habis.','Masa memuatkan FFmpeg tamat.','FFmpeg loading timed out.'))),120000);})
+      ]);
+      clearTimeout(loadTimer);
+      setProgress('mp3',12,'Membaca video...');
+      await ffmpeg.writeFile('source.mp4',new Uint8Array(await file.arrayBuffer()));
+      const code=await ffmpeg.exec(['-i','source.mp4','-map','0:a:0','-vn','-codec:a','libmp3lame','-b:a',bitrate+'k','-ar','44100','audio.mp3']);
+      if(code!==0)throw new Error(loc('Pastikan video valid dan memiliki trek audio.','Pastikan video sah dan mempunyai trek audio.','Check that the video is valid and contains an audio track.'));
+      const data=await ffmpeg.readFile('audio.mp3');
+      if(!(data instanceof Uint8Array)||!data.byteLength)throw new Error(loc('Hasil MP3 kosong.','Fail MP3 kosong.','The MP3 output is empty.'));
+      const blob=new Blob([data],{type:'audio/mpeg'});
+      const outName=safeName(file.name.replace(/\.mp4$/i,''))+'-'+bitrate+'kbps.mp3';
+      state.mp3Url=URL.createObjectURL(blob);
+      $('mp3Audio').src=$('mp3Download').href=state.mp3Url;
+      $('mp3Download').download=outName;
+      rawText($('mp3FileName'),outName);
+      $('mp3FileSize').textContent=fmtBytes(blob.size);
+      $('mp3Result').classList.add('show');
+      setProgress('mp3',100,'Ekstraksi selesai.');
+    }catch(err){
+      clearMp3Result();
+      alert('Konversi MP3 gagal: '+(err?.message||String(err)));
+    }finally{
+      clearTimeout(loadTimer);
+      ffmpeg?.terminate(); // Discard this conversion's worker and its in-memory filesystem, including partial files.
+      if(workerURL)URL.revokeObjectURL(workerURL);
+      videoBusy=false;
+      $('mp3ConvertBtn').disabled=$('videoInput').disabled=$('mp3Bitrate').disabled=false;
+      $('videoDrop').removeAttribute('aria-disabled');
+      hideProgress('mp3',2200);
+    }
+  });
+
+  // Infer the source format even if the file picker supplies an empty MIME type.
+  function sourceType(file) {
+    if (/^image\/(png|jpeg|webp)$/i.test(file.type)) return file.type.toLowerCase();
+    if (/\.png$/i.test(file.name)) return 'image/png';
+    if (/\.webp$/i.test(file.name)) return 'image/webp';
+    return 'image/jpeg';
+  }
+  function renderImageEstimates(entries) {
+    const root = $('imageEstimates');
+    root.replaceChildren();
+    if (!entries.length) {
+      root.append(element('div', 'empty', 'Estimasi saiz akan dipaparkan selepas gambar dipilih.'));
+      return;
+    }
+    for (const {file} of entries) {
+      const row = element('div', 'list-row');
+      const info = element('div', 'file-name');
+      const format = $('imageFormat').value === 'auto' ? sourceType(file) : $('imageFormat').value;
+      const quality = Number($('imageQuality').value) / 100;
+      info.append(rawText(element('strong'), file.name), liveText(element('small'), () => {
+        if (format === 'image/png') return loc('PNG tanpa kehilangan kualitas', 'PNG tanpa kehilangan kualiti', 'Lossless PNG');
+        return [['Normal', .82], ['Strong', .58], ['Custom', quality]].map(([label, q]) =>
+          translateText(label) + ' ≈ ' + fmtBytes(file.size * (.18 + .82 * q))
+        ).join(' · ');
+      }));
+      row.append(info, element('span', 'file-size', format.slice(6).toUpperCase()));
+      if (format !== 'image/png') row.append(element('span', 'file-size', 'Anggaran'));
+      root.append(row);
+    }
+  }
+  function imageProcessor() {
+    const maxW = Math.max(0, Math.floor(Number($('maxWidth').value) || 0));
+    const maxH = Math.max(0, Math.floor(Number($('maxHeight').value) || 0));
+    const quality = Number($('imageQuality').value) / 100;
+    const format = $('imageFormat').value;
+    return async file => {
+      const mime = format === 'auto' ? sourceType(file) : format;
+      const bitmap = await createImageBitmap(file);
+      const canvas = document.createElement('canvas');
+      try {
+        const scale = Math.min(1, maxW ? maxW / bitmap.width : 1, maxH ? maxH / bitmap.height : 1);
+        const width = canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+        const height = canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+        const ctx = canvas.getContext('2d');
+        if (mime === 'image/jpeg') {
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0, 0, width, height);
+        }
+        ctx.drawImage(bitmap, 0, 0, width, height);
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, mime, quality));
+        if (!blob || blob.type !== mime) throw new Error(loc(
+          'Format keluaran tidak didukung. Coba format lain.',
+          'Format output tidak disokong. Cuba format lain.',
+          'Unsupported output format. Try another format.'
+        ));
+        const ext = mime === 'image/jpeg' ? 'jpg' : mime.slice(6);
+        const name = safeName(file.name.replace(/\.[^.]+$/, '')) + '-compressed.' + ext;
+        return [{blob, name, width, height}];
+      } finally {
+        bitmap.close();
+        canvas.width = canvas.height = 1;
+      }
+    };
+  }
+  function renderCompressedImage(item, original, url) {
+    const row = element('div', 'result-box show');
+    const stats = element('div', 'result-stats');
+    for (const [key, render] of [
+      ['Asal', () => fmtBytes(original.size)], ['Hasil', () => fmtBytes(item.blob.size)],
+      ['Penjimatan', () => savings(original.size, item.blob.size)]
+    ]) {
+      const cell = element('div', 'stat');
+      cell.append(element('small', '', key), liveText(element('b'), render));
+      stats.append(cell);
+    }
+    const previews = element('div', 'preview-grid');
+    for (const before of [true, false]) {
+      const card = element('div', 'preview-card'), image = element('img');
+      image.alt = before ? 'Gambar asal' : 'Gambar selepas kompresi';
+      image.src = before ? keepUrl('imageOutputs', original) : url;
+      const label = liveText(element('small'), () => before ? translateText('Sebelum') :
+        translateText('Selepas') + ' · ' + item.width + ' × ' + item.height);
+      card.append(label, image);
+      previews.append(card);
+    }
+    row.append(rawText(element('h3'), item.name), stats, previews, outputLink(item.name, url, true));
+    return row;
+  }
+  const imageBatch = createBatch('image', 'imageCompressBtn', 'imageDownloadAll', {
+    controls: ['imageQuality', 'imageMode', 'imageFormat', 'maxWidth', 'maxHeight'],
+    accept: file => matchesFile(file, conversionTypes['image-pdf'].accept),
+    empty: 'Belum ada gambar dipilih.',
+    zipName: 'masta-xul-compressed-images.zip',
+    estimates: renderImageEstimates,
+    processor: imageProcessor,
+    render: renderCompressedImage
+  });
+  function updateImageSettings() {
+    $('qualityValue').textContent = $('imageQuality').value + '%';
+    imageBatch.invalidate();
+    imageBatch.refresh();
+  }
+  $('imageQuality').addEventListener('input', () => {
+    $('imageMode').value = 'custom';
+    updateImageSettings();
+  });
+  $('imageMode').addEventListener('change', () => {
+    const preset = {normal: 82, strong: 58}[$('imageMode').value];
+    if (preset) $('imageQuality').value = preset;
+    updateImageSettings();
+  });
+  $('imageFormat').addEventListener('change', updateImageSettings);
+  for (const id of ['maxWidth', 'maxHeight']) $(id).addEventListener('input', imageBatch.invalidate);
+
 })();
 </script>
 </body>
