@@ -101,6 +101,88 @@
         bottom: 24px;
       }
     }
+
+    /* ===== TitanX featured card ===== */
+    .titanx-feature {
+      max-width: 920px;
+      margin: 0 auto 28px;
+      padding: 0 16px;
+    }
+    .titanx-feature-card {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 0;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.88));
+      box-shadow: 0 12px 40px rgba(2, 6, 23, 0.45);
+      text-decoration: none !important;
+      color: inherit;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .titanx-feature-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(74, 222, 128, 0.55);
+      box-shadow: 0 16px 48px rgba(56, 189, 248, 0.18);
+    }
+    .titanx-feature-img {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      object-fit: cover;
+      display: block;
+      background: #0f172a;
+    }
+    .titanx-feature-body {
+      padding: 22px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+    .titanx-feature-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #4ade80;
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+    .titanx-feature-body h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      color: #f8fafc;
+    }
+    .titanx-feature-body p {
+      margin: 0;
+      color: #94a3b8;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    .titanx-feature-cta {
+      margin-top: 6px;
+      font-weight: 700;
+      color: #38bdf8;
+      font-size: 0.95rem;
+    }
+    @media (max-width: 720px) {
+      .titanx-feature-card {
+        grid-template-columns: 1fr;
+      }
+      .titanx-feature-img {
+        min-height: 180px;
+        max-height: 220px;
+      }
+    }
   </style>
 
   <script type="application/ld+json">
@@ -336,6 +418,25 @@
           <a href="https://whatsapp.com/channel/0029VaHHLhNIt5rvXDSZl03Y" target="_blank" rel="noopener" class="value-link">Join channel →</a>
         </article>
       </div>
+    </section>
+
+
+    <!-- TitanX Video Maker AI — featured -->
+    <section id="titanx-feature" class="titanx-feature reveal" aria-label="TitanX Video Maker AI">
+      <a href="https://www.mastaxul.my/titanx/" class="titanx-feature-card">
+        <img
+          class="titanx-feature-img"
+          src="https://img.mastaxul.my/produk/1798435875489-255316fa-2e0e-406b-8399-3a47c41d3a97.jpg"
+          alt="TitanX Video Maker AI"
+          loading="lazy"
+          decoding="async">
+        <div class="titanx-feature-body">
+          <span class="titanx-feature-badge">✨ Projek baharu</span>
+          <h2>TitanX Video Maker AI</h2>
+          <p>Cipta video dengan bantuan AI — pantas, mudah, dan siap untuk kandungan digital anda.</p>
+          <span class="titanx-feature-cta">Buka TitanX →</span>
+        </div>
+      </a>
     </section>
 
     <section id="about" class="section glass-card reveal">
