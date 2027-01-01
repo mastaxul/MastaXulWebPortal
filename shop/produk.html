@@ -3,354 +3,616 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Produk | Masta Xul Affiliate Shop</title>
-  <meta name="description" content="Lihat produk pilihan di Masta Xul Affiliate Shop - TikTok, Shopee & Lazada.">
+  <title>Produk | Masta Xul Store</title>
+  <meta name="description" content="Lihat produk pilihan di Masta Xul Store — TikTok, Shopee & Lazada.">
+  <meta name="theme-color" content="#090909">
 
-  <!-- Open Graph (untuk WhatsApp, Facebook, Telegram) -->
-  <meta property="og:title" content="Masta Xul Affiliate Shop">
+  <meta property="og:title" content="Masta Xul Store">
   <meta property="og:description" content="Produk viral TikTok, Shopee & Lazada dengan harga terbaik.">
   <meta property="og:image" content="https://i.ibb.co/wm5qmJX/IMG-0643.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://mastaxul.my/shop/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Masta Xul Affiliate Shop">
+  <meta property="og:site_name" content="Masta Xul Store">
 
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Masta Xul Affiliate Shop">
+  <meta name="twitter:title" content="Masta Xul Store">
   <meta name="twitter:description" content="Produk viral TikTok, Shopee & Lazada dengan harga terbaik.">
   <meta name="twitter:image" content="https://i.ibb.co/wm5qmJX/IMG-0643.png">
 
-  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" type="image/png" href="https://i.ibb.co/SwpWGqrs/IMG-0606.png">
+  <!-- common.js: API_URL, WEBSITE_URL, formatHarga, esc, escJs, altGambarProduk, padanKategori -->
   <style>
-    .product-detail { max-width: 520px; margin: 20px auto 40px; padding: 0 16px; }
-    .product-detail-card {
-      background: #fff; border: 2px solid #6B4423; border-radius: 16px;
-      overflow: hidden; box-shadow: 0 4px 16px rgba(107,68,35,0.12);
-    }
-    .product-detail-img {
-      width: 100%; max-height: 420px; object-fit: contain;
-      background: #f8f5f2; display: block;
-    }
-    .product-detail-body { padding: 20px; }
-    .product-detail-badge {
-      display: inline-block; background: #D32F2F; color: #fff;
-      font-size: 0.75rem; font-weight: 700; padding: 4px 10px;
-      border-radius: 6px; margin-bottom: 12px;
-    }
-    .product-detail-name {
-      font-size: 1.35rem; font-weight: 700; color: #111;
-      margin-bottom: 10px; line-height: 1.35;
-    }
-    .product-detail-price {
-      font-size: 1.6rem; font-weight: 700; color: #D32F2F; margin-bottom: 6px;
-    }
-    .product-detail-sold {
-      font-size: 0.9rem; color: #6B4423; margin-bottom: 14px;
-    }
-    .product-detail-desc {
-      font-size: 0.95rem; color: #333; line-height: 1.6; margin-bottom: 18px;
-      white-space: pre-line; background: #faf7f4; padding: 12px 14px; border-radius: 10px;
-    }
-    .product-detail-buttons {
-      display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;
-    }
-    .product-detail-buttons a {
-      display: block; text-align: center; padding: 14px; border-radius: 10px;
-      font-weight: 600; font-size: 1rem; text-decoration: none; color: #fff;
-    }
-    .btn-tiktok { background: #111; }
-    .btn-shopee { background: #D32F2F; }
-    .btn-lazada { background: #6B4423; }
-    .share-detail {
-      display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;
-    }
-    .share-detail button {
-      width: 100%; padding: 13px; border: none; border-radius: 10px;
-      font-weight: 600; font-size: 0.95rem; cursor: pointer; color: #fff;
-    }
-    .btn-kongsi-wa { background: #2E7D32; }
-    .btn-kongsi-telegram { background: #0088cc; }
-    .btn-kongsi-lain { background: #6B4423; }
-    .btn-salin { background: #111; }
-    .back-btn {
-      display: block; text-align: center; color: #6B4423;
-      text-decoration: none; font-weight: 600; margin-top: 8px;
-    }
-    .loading-detail, .error-detail {
-      text-align: center; padding: 60px 20px; color: #6B4423;
-    }
+:root {
+  --bg:#090909;
+  --panel:#151515;
+  --panel2:#1d1b17;
+  --gold:#d5ad61;
+  --gold-light:#f1d69b;
+  --text:#f5f1e9;
+  --muted:#a29c91;
+  --line:#332d22;
+  --shopee:#c62828;
+  --lazada:#6B4423;
+  --wa:#2E7D32;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  min-height:100vh;line-height:1.5;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
 
-    .related-section { max-width: 1100px; margin: 10px auto 60px; padding: 0 16px; }
-    .related-section h3 { margin-bottom: 16px; color: #111; font-size: 1.2rem; }
-    .related-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px;
-    }
-    .related-card {
-      background: #fff; border: 2px solid #6B4423; border-radius: 12px;
-      overflow: hidden; cursor: pointer; transition: transform 0.2s;
-    }
-    .related-card:hover { transform: translateY(-3px); }
-    .related-card img {
-      width: 100%; height: 130px; object-fit: contain;
-      display: block; background: #f8f5f2;
-    }
-    .related-card .info { padding: 10px; }
-    .related-card .nama {
-      font-size: 0.85rem; font-weight: 600; color: #111; margin-bottom: 4px;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    }
-    .related-card .harga { font-size: 0.95rem; font-weight: 700; color: #D32F2F; }
+#topProgress{
+  position:fixed;top:0;left:0;height:3px;width:0;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  z-index:100;pointer-events:none;
+  transition:width .25s ease,opacity .3s ease;
+  box-shadow:0 0 8px rgba(213,173,97,.5);
+}
+#topProgress.done{opacity:0}
+
+header{
+  position:sticky;top:0;z-index:40;
+  background:rgba(9,9,9,.95);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(14px);
+}
+.nav{
+  width:min(1120px,92%);margin:auto;
+  min-height:64px;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:10px 0;
+}
+.brand{font-size:16px;font-weight:800;letter-spacing:1.2px}
+.brand span{color:var(--gold)}
+.nav a{font-size:12px;color:#c9c3b8;padding:8px 10px}
+.nav a:hover{color:var(--gold)}
+.btn{
+  border:1px solid var(--gold);border-radius:8px;
+  padding:10px 14px;background:var(--gold);color:#17120a;
+  font-weight:700;font-size:13px;display:inline-flex;align-items:center;
+  justify-content:center;min-height:42px;gap:8px;
+}
+.btn-outline{background:#33291b;color:var(--gold)}
+
+.chips{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+  padding:16px 4% 8px;max-width:1100px;margin:0 auto;
+}
+.chips button{
+  background:var(--panel);color:var(--text);
+  border:1px solid var(--line);padding:8px 14px;border-radius:20px;
+  font-weight:600;font-size:12px;
+}
+.chips button:hover,.chips button.active{
+  border-color:var(--gold);color:var(--gold-light);
+}
+.chips button.active{background:#2a2112}
+
+.search-wrap{max-width:420px;margin:0 auto 18px;padding:0 4%}
+.search-wrap input{
+  width:100%;padding:12px 16px;border-radius:10px;
+  border:1px solid var(--line);background:var(--panel);color:var(--text);outline:none;
+}
+.search-wrap input:focus{border-color:var(--gold)}
+
+.product-detail{max-width:520px;margin:12px auto 40px;padding:0 16px}
+.product-detail-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.35);
+  animation:cardIn .35s ease both;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.product-detail-img-wrap{
+  aspect-ratio:1/1;width:100%;
+  background:var(--panel2);display:grid;place-items:center;overflow:hidden;
+}
+.product-detail-img{
+  width:100%;height:100%;object-fit:contain;object-position:center;display:block;
+}
+.product-detail-body{padding:20px}
+.product-detail-badge{
+  display:inline-block;font-size:10px;font-weight:700;letter-spacing:.03em;
+  color:var(--gold);border:1px solid #514124;padding:4px 10px;border-radius:20px;
+  text-transform:uppercase;margin-bottom:12px;
+}
+.product-detail-name{
+  font:500 1.35rem Georgia,serif;color:var(--text);
+  margin-bottom:10px;line-height:1.35;
+}
+.product-detail-price{
+  font-size:1.6rem;font-weight:700;color:var(--gold-light);margin-bottom:6px;
+}
+.product-detail-sold{font-size:.9rem;color:var(--muted);margin-bottom:14px}
+.product-detail-desc{
+  font-size:.95rem;color:#c9c3b8;line-height:1.6;margin-bottom:18px;
+  white-space:pre-line;background:var(--panel2);padding:12px 14px;border-radius:10px;
+  border:1px solid var(--line);
+}
+.product-detail-buttons{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.product-detail-buttons a{
+  display:block;text-align:center;padding:14px;border-radius:10px;
+  font-weight:600;font-size:1rem;text-decoration:none;color:#fff;
+}
+.btn-tiktok{background:#111;border:1px solid #444}
+.btn-shopee{background:var(--shopee)}
+.btn-lazada{background:var(--lazada)}
+
+.share-detail{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.share-detail button{
+  width:100%;padding:13px;border:none;border-radius:10px;
+  font-weight:600;font-size:.95rem;color:#fff;transition:transform .12s,background .15s;
+}
+.share-detail button:active{transform:scale(.98)}
+.btn-kongsi-wa{background:var(--wa)}
+.btn-kongsi-telegram{background:#0088cc}
+.btn-kongsi-lain{background:#4a3a28}
+.btn-salin{background:#111;border:1px solid #444}
+.btn-salin.copied,.btn-kongsi-lain.copied{background:var(--wa)!important}
+
+.back-btn{
+  display:block;text-align:center;color:var(--gold);
+  font-weight:600;margin-top:8px;padding:10px;
+}
+.loading-detail,.error-detail{
+  text-align:center;padding:60px 20px;color:var(--muted);
+}
+
+/* skeleton detail */
+.skel-detail{
+  max-width:520px;margin:12px auto;padding:0 16px;
+}
+.skel-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+}
+.skel-img,.skel-line{
+  background:linear-gradient(90deg,var(--panel2) 25%,#2a241c 50%,var(--panel2) 75%);
+  background-size:200% 100%;animation:shimmer 1.2s ease-in-out infinite;
+}
+.skel-img{aspect-ratio:1/1;width:100%}
+.skel-body{padding:20px;display:flex;flex-direction:column;gap:12px}
+.skel-line{height:12px;border-radius:6px}
+.skel-line.w40{width:40%}.skel-line.w70{width:70%}.skel-line.w90{width:90%}.skel-line.h20{height:20px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+.related-section{max-width:1100px;margin:10px auto 60px;padding:0 16px}
+.related-section h3{
+  margin-bottom:16px;color:var(--gold-light);
+  font:500 1.2rem Georgia,serif;
+}
+.related-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;
+}
+.related-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  overflow:hidden;cursor:pointer;transition:transform .2s,border-color .2s;
+  animation:cardIn .35s ease both;
+}
+.related-card:hover{transform:translateY(-3px);border-color:#806334}
+.related-card .img-wrap{aspect-ratio:1/1;background:var(--panel2);overflow:hidden}
+.related-card img{
+  width:100%;height:100%;object-fit:contain;object-position:center;display:block;
+}
+.related-card .info{padding:10px}
+.related-card .nama{
+  font-size:.85rem;font-weight:600;color:var(--text);margin-bottom:4px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.related-card .harga{font-size:.95rem;font-weight:700;color:var(--gold-light)}
+
+footer{
+  padding:28px 4% 40px;text-align:center;color:var(--muted);font-size:12px;
+  border-top:1px solid var(--line);
+}
+footer strong{color:var(--gold)}
+
+#toastHost{
+  position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;
+  transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;
+  width:min(360px,92%);pointer-events:none;
+}
+.toast{
+  pointer-events:auto;padding:12px 16px;border-radius:10px;
+  background:#1d1b17;border:1px solid #514124;color:var(--text);
+  font-size:13px;line-height:1.45;box-shadow:0 8px 28px rgba(0,0,0,.45);
+  animation:toastIn .25s ease both;display:flex;gap:10px;align-items:flex-start;
+}
+.toast.success{border-color:#2E7D32}
+.toast.error{border-color:#c62828}
+.toast.info{border-color:var(--gold)}
+.toast.out{animation:toastOut .25s ease both}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(8px)}}
+
+@media(max-width:520px){
+  .product-detail-name{font-size:1.2rem}
+  .product-detail-price{font-size:1.4rem}
+}
   </style>
 </head>
 <body>
 
+<div id="topProgress" aria-hidden="true"></div>
+<div id="toastHost" aria-live="polite"></div>
+
 <header>
-  <div class="header-top">
-    <img src="https://i.ibb.co/SwpWGqrs/IMG-0606.png" class="logo" alt="Logo">
+  <div class="nav">
+    <div class="brand">MASTA <span>XUL</span> STORE</div>
+    <div>
+      <a href="/shop/">← Shop</a>
+      <a href="/ebook">eBook</a>
+      <a href="/">Utama</a>
+    </div>
   </div>
-  <h1>Masta Xul Affiliate Shop</h1>
-  <p>Butiran Produk</p>
 </header>
 
-<div class="menu">
-  <button class="active" onclick="pergiShop('Semua')">Semua</button>
-  <button onclick="pergiShop('Viral')">Viral</button>
-  <button onclick="pergiShop('Kesihatan')">Kesihatan</button>
-  <button onclick="pergiShop('Gadget')">Gadget</button>
-  <button onclick="pergiShop('Rumah')">Rumah</button>
-  <button onclick="pergiShop('Kecantikan')">Kecantikan</button>
-  <button onclick="pergiShop('Pertanian')">Pertanian</button>
-  <button onclick="pergiShop('Dapur')">Dapur</button>
-  <button onclick="pergiShop('Lelaki')">Lelaki</button>
-  <button onclick="pergiShop('Wanita')">Wanita</button>
-  <button onclick="pergiShop('Pakaian')">Pakaian</button>
-  <button onclick="pergiShop('Sukan')">Sukan</button>
-  <button onclick="pergiShop('Perhiasan')">Perhiasan</button>
-  <button onclick="pergiShop('Elektrik')">Elektrik</button>
-  <button onclick="pergiShop('Tumbuhan')">Tumbuhan</button>
-</div>
+<nav class="chips" aria-label="Kategori" id="catChips">
+  <button type="button" data-kat="Semua">Semua</button>
+  <button type="button" data-kat="Viral">Viral</button>
+  <button type="button" data-kat="Kesihatan">Kesihatan</button>
+  <button type="button" data-kat="Gadget">Gadget</button>
+  <button type="button" data-kat="Rumah">Rumah</button>
+  <button type="button" data-kat="Kecantikan">Kecantikan</button>
+  <button type="button" data-kat="Pertanian">Pertanian</button>
+  <button type="button" data-kat="Dapur">Dapur</button>
+  <button type="button" data-kat="Lelaki">Lelaki</button>
+  <button type="button" data-kat="Wanita">Wanita</button>
+  <button type="button" data-kat="Pakaian">Pakaian</button>
+  <button type="button" data-kat="Sukan">Sukan</button>
+  <button type="button" data-kat="Perhiasan">Perhiasan</button>
+  <button type="button" data-kat="Elektrik">Elektrik</button>
+  <button type="button" data-kat="Tumbuhan">Tumbuhan</button>
+</nav>
 
-<div class="search-box">
-  <input type="text" id="search" placeholder="Cari produk atau ID..." onkeydown="if(event.key==='Enter') cariKeShop()">
+<div class="search-wrap">
+  <input type="search" id="search" placeholder="Cari produk atau ID… (Enter)" aria-label="Cari produk" autocomplete="off">
 </div>
 
 <div class="product-detail" id="productDetail">
-  <div class="loading-detail">Memuatkan produk...</div>
+  <div class="skel-detail">
+    <div class="skel-card">
+      <div class="skel-img"></div>
+      <div class="skel-body">
+        <div class="skel-line w40"></div>
+        <div class="skel-line h20 w90"></div>
+        <div class="skel-line w70"></div>
+        <div class="skel-line w40"></div>
+        <div class="skel-line w90"></div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="related-section" id="relatedSection" style="display:none;">
-  <h3>Produk Berkaitan</h3>
+<div class="related-section" id="relatedSection" style="display:none">
+  <h3>Produk berkaitan</h3>
   <div class="related-grid" id="relatedGrid"></div>
 </div>
 
-<footer>© 2026 Masta Xul Affiliate Shop</footer>
+<footer>
+  <p><strong>Masta Xul Universe Ventures</strong></p>
+  <p>© 2026–2027 Masta Xul Store</p>
+</footer>
 
-<script src="../menu.js"></script>
 <script src="common.js"></script>
 <script>
-  // Nota: API_URL, WEBSITE_URL, formatHarga(), esc(), escJs() datang dari common.js
+(function () {
+  "use strict";
+
+  var topBar = document.getElementById("topProgress");
+  function progressStart() {
+    topBar.classList.remove("done");
+    topBar.style.opacity = "1";
+    topBar.style.width = "18%";
+    requestAnimationFrame(function () { topBar.style.width = "62%"; });
+  }
+  function progressEnd() {
+    topBar.style.width = "100%";
+    setTimeout(function () {
+      topBar.classList.add("done");
+      setTimeout(function () { topBar.style.width = "0"; }, 280);
+    }, 180);
+  }
+
+  var toastHost = document.getElementById("toastHost");
+  function toast(msg, type) {
+    type = type || "info";
+    var icons = { success: "✓", error: "!", info: "i" };
+    var el = document.createElement("div");
+    el.className = "toast " + type;
+    el.innerHTML = "<span>" + (icons[type] || "i") + "</span><span>" + String(msg) + "</span>";
+    toastHost.appendChild(el);
+    setTimeout(function () {
+      el.classList.add("out");
+      setTimeout(function () { el.remove(); }, 260);
+    }, 2800);
+  }
 
   function getQueryId() {
     return new URLSearchParams(window.location.search).get("id");
   }
 
   function pergiShop(kategori) {
-    if (kategori === "Semua") window.location.href = "/shop/";
-    else window.location.href = "/shop/?kategori=" + encodeURIComponent(kategori);
+    if (kategori === "Semua") location.href = "/shop/";
+    else location.href = "/shop/?kategori=" + encodeURIComponent(kategori);
   }
 
   function cariKeShop() {
-    const q = document.getElementById("search").value.trim();
-    if (q) window.location.href = "/shop/?q=" + encodeURIComponent(q);
-    else window.location.href = "/shop/";
+    var q = document.getElementById("search").value.trim();
+    if (q) location.href = "/shop/?q=" + encodeURIComponent(q);
+    else location.href = "/shop/";
   }
 
-  function kongsiProduk(nama, harga, platform) {
-    const id = getQueryId();
-    const linkProduk = WEBSITE_URL + "produk.html?id=" + encodeURIComponent(id);
-    const teks = `🔥 ${nama}\nHarga: RM ${harga}\n\nLihat produk:\n${linkProduk}`;
-    const encoded = encodeURIComponent(teks);
+  document.getElementById("catChips").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-kat]");
+    if (!btn) return;
+    pergiShop(btn.getAttribute("data-kat") || "Semua");
+  });
+  document.getElementById("search").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") cariKeShop();
+  });
+
+  window.kongsiProduk = function (nama, harga, platform, btnEl) {
+    var id = getQueryId();
+    var linkProduk = WEBSITE_URL + "produk.html?id=" + encodeURIComponent(id);
+    var teks = "🔥 " + nama + "\nHarga: RM " + harga + "\n\nLihat produk:\n" + linkProduk;
+    var encoded = encodeURIComponent(teks);
 
     if (platform === "whatsapp") {
-      window.open(`https://wa.me/?text=${encoded}`, "_blank");
-    } else if (platform === "telegram") {
-      window.open(`https://t.me/share/url?url=${encodeURIComponent(linkProduk)}&text=${encoded}`, "_blank");
-    } else if (platform === "salin") {
-      navigator.clipboard.writeText(linkProduk).then(() => {
-        alert("Pautan produk telah disalin!");
-      }).catch(() => {
-        prompt("Salin pautan ini:", linkProduk);
-      });
-    } else {
-      if (navigator.share) {
-        navigator.share({ title: nama, text: teks, url: linkProduk }).catch(() => {});
-      } else {
-        navigator.clipboard.writeText(teks);
-        alert("Teks telah disalin!");
-      }
+      window.open("https://wa.me/?text=" + encoded, "_blank");
+      toast("Membuka WhatsApp…", "info");
+      return;
     }
-  }
-
-  async function muatProdukDetail(cuba = 1) {
-    const container = document.getElementById("productDetail");
-    const id = getQueryId();
-
-    if (!id) {
-      container.innerHTML = `<div class="error-detail">ID produk tidak dijumpai.<br><a href="/shop/" class="back-btn">← Kembali ke Shop</a></div>`;
+    if (platform === "telegram") {
+      window.open(
+        "https://t.me/share/url?url=" + encodeURIComponent(linkProduk) + "&text=" + encoded,
+        "_blank"
+      );
+      toast("Membuka Telegram…", "info");
       return;
     }
 
+    function markCopied() {
+      if (btnEl) {
+        btnEl.classList.add("copied");
+        var old = btnEl.textContent;
+        btnEl.textContent = "Disalin ✓";
+        setTimeout(function () {
+          btnEl.classList.remove("copied");
+          btnEl.textContent = old;
+        }, 1600);
+      }
+      toast("Pautan produk disalin ✓", "success");
+    }
+
+    var payload = platform === "salin" ? linkProduk : teks;
+
+    if (platform === "other" && navigator.share) {
+      navigator.share({ title: nama, text: teks, url: linkProduk })
+        .then(function () { toast("Berkongsi…", "success"); })
+        .catch(function () {
+          if (navigator.clipboard) navigator.clipboard.writeText(payload).then(markCopied);
+          else toast("Gagal kongsi", "error");
+        });
+      return;
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(payload).then(markCopied).catch(function () {
+        toast("Gagal salin", "error");
+      });
+    } else {
+      toast("Salin manual: " + linkProduk, "info");
+    }
+  };
+
+  async function muatProdukDetail(cuba) {
+    cuba = cuba || 1;
+    var container = document.getElementById("productDetail");
+    var id = getQueryId();
+
+    if (!id) {
+      container.innerHTML =
+        '<div class="error-detail">ID produk tidak dijumpai.<br><a href="/shop/" class="back-btn">← Kembali ke Shop</a></div>';
+      return;
+    }
+
+    progressStart();
     try {
-      const res = await fetch(API_URL + "?t=" + Date.now());
-      if (!res.ok) throw new Error("Network response not ok");
-      const data = await res.json();
-      const produk = data.find(p => String(p.id) === String(id));
+      var res = await fetch(API_URL + "?t=" + Date.now());
+      if (!res.ok) throw new Error("network");
+      var data = await res.json();
+      var produk = data.find(function (p) { return String(p.id) === String(id); });
 
       if (!produk) {
-        // Produk baru mungkin belum sync sepenuhnya di semua lokasi Cloudflare —
-        // cuba beberapa kali dengan jeda sebelum give up
         if (cuba < 4) {
-          container.innerHTML = `<div class="loading-detail">Memuatkan produk...</div>`;
-          setTimeout(() => muatProdukDetail(cuba + 1), 2000);
+          progressEnd();
+          setTimeout(function () { muatProdukDetail(cuba + 1); }, 2000);
           return;
         }
-        container.innerHTML = `<div class="error-detail">Produk tidak dijumpai.<br><a href="/shop/" class="back-btn">← Kembali ke Shop</a></div>`;
+        progressEnd();
+        container.innerHTML =
+          '<div class="error-detail">Produk tidak dijumpai.<br><a href="/shop/" class="back-btn">← Kembali ke Shop</a></div>';
+        toast("Produk tidak dijumpai", "error");
         return;
       }
 
-      document.title = `${(produk.nama || "").toString()} | Masta Xul Affiliate Shop`;
+      document.title = String(produk.nama || "Produk") + " | Masta Xul Store";
 
-      const badge = produk.badge ? `<span class="product-detail-badge">${esc(produk.badge)}</span>` : "";
-      const terjual = produk.terjual ? `<div class="product-detail-sold">${esc(produk.terjual)} terjual</div>` : "";
-      const harga = formatHarga(produk.harga);
-      const teksDeskripsi = (produk.deskripsi || "").toString().trim();
-      const deskripsi = teksDeskripsi
-        ? `<div class="product-detail-desc">${esc(teksDeskripsi)}</div>`
+      // Dynamic OG for crawlers that execute JS (limited) + schema
+      try {
+        var ogTitle = document.querySelector('meta[property="og:title"]');
+        var ogDesc = document.querySelector('meta[property="og:description"]');
+        var ogUrl = document.querySelector('meta[property="og:url"]');
+        if (ogTitle) ogTitle.setAttribute("content", produk.nama || "Masta Xul Store");
+        if (ogDesc) ogDesc.setAttribute("content", (produk.deskripsi || produk.nama || "").toString().slice(0, 160));
+        if (ogUrl) ogUrl.setAttribute("content", "https://mastaxul.my/shop/produk.html?id=" + encodeURIComponent(produk.id));
+      } catch (e) {}
+
+      var badge = produk.badge
+        ? '<span class="product-detail-badge">' + esc(produk.badge) + "</span>"
+        : "";
+      var terjual = produk.terjual
+        ? '<div class="product-detail-sold">' + esc(produk.terjual) + " terjual</div>"
+        : "";
+      var harga = formatHarga(produk.harga);
+      var teksDeskripsi = (produk.deskripsi || "").toString().trim();
+      var deskripsi = teksDeskripsi
+        ? '<div class="product-detail-desc">' + esc(teksDeskripsi) + "</div>"
         : "";
 
-      const adaGambar = (produk.gambar || "").toString().trim() !== "";
-      const gambar = esc(adaGambar
-        ? `/shop/img?id=${encodeURIComponent(produk.id)}`
-        : "https://via.placeholder.com/500x400/f5f5f5/6B4423?text=Tiada+Gambar");
+      var adaGambar = (produk.gambar || "").toString().trim() !== "";
+      var gambar = esc(
+        adaGambar
+          ? "/shop/img?id=" + encodeURIComponent(produk.id)
+          : "https://via.placeholder.com/600x600/1d1b17/d5ad61?text=Tiada+Gambar"
+      );
 
-      // Schema.org Product — bagitahu Google terus: gambar, harga, nama produk ini
-      // milik "Masta Xul Affiliate Shop", di laman ini. Tolong carian Google Images
-      // dan Google Shopping kaitkan gambar dengan website betul-betul.
-      const skripLama = document.getElementById("schemaProduk");
+      var skripLama = document.getElementById("schemaProduk");
       if (skripLama) skripLama.remove();
-      const dataSchema = {
+      var dataSchema = {
         "@context": "https://schema.org/",
         "@type": "Product",
-        "name": produk.nama || "",
-        "description": teksDeskripsi || (produk.nama || ""),
-        "brand": { "@type": "Brand", "name": "Masta Xul Affiliate Shop" },
-        "offers": {
+        name: produk.nama || "",
+        description: teksDeskripsi || (produk.nama || ""),
+        brand: { "@type": "Brand", name: "Masta Xul Store" },
+        offers: {
           "@type": "Offer",
-          "url": `https://mastaxul.my/shop/produk.html?id=${encodeURIComponent(produk.id)}`,
-          "priceCurrency": "MYR",
-          "price": formatHarga(produk.harga),
-          "availability": "https://schema.org/InStock"
+          url: "https://mastaxul.my/shop/produk.html?id=" + encodeURIComponent(produk.id),
+          priceCurrency: "MYR",
+          price: formatHarga(produk.harga),
+          availability: "https://schema.org/InStock"
         }
       };
       if (adaGambar) {
-        dataSchema.image = `https://mastaxul.my/shop/img?id=${encodeURIComponent(produk.id)}`;
+        dataSchema.image = "https://mastaxul.my/shop/img?id=" + encodeURIComponent(produk.id);
       }
-      const skripSchema = document.createElement("script");
+      var skripSchema = document.createElement("script");
       skripSchema.type = "application/ld+json";
       skripSchema.id = "schemaProduk";
       skripSchema.textContent = JSON.stringify(dataSchema);
       document.head.appendChild(skripSchema);
 
-      let buttons = "";
-      if (produk.tiktok) buttons += `<a href="${esc(produk.tiktok)}" class="btn-tiktok" target="_blank" rel="noopener">Beli di TikTok</a>`;
-      if (produk.shopee) buttons += `<a href="${esc(produk.shopee)}" class="btn-shopee" target="_blank" rel="noopener">Beli di Shopee</a>`;
-      if (produk.lazada) buttons += `<a href="${esc(produk.lazada)}" class="btn-lazada" target="_blank" rel="noopener">Beli di Lazada</a>`;
-      // Dua lapis escape: escJs elak JS string pecah, esc elak HTML attribute pecah
-      const namaOnclick = esc(escJs(produk.nama || ""));
-      const hargaOnclick = esc(escJs(harga));
+      var buttons = "";
+      if (produk.tiktok) {
+        buttons +=
+          '<a href="' + esc(produk.tiktok) + '" class="btn-tiktok" target="_blank" rel="noopener">Beli di TikTok</a>';
+      }
+      if (produk.shopee) {
+        buttons +=
+          '<a href="' + esc(produk.shopee) + '" class="btn-shopee" target="_blank" rel="noopener">Beli di Shopee</a>';
+      }
+      if (produk.lazada) {
+        buttons +=
+          '<a href="' + esc(produk.lazada) + '" class="btn-lazada" target="_blank" rel="noopener">Beli di Lazada</a>';
+      }
 
-      container.innerHTML = `
-        <div class="product-detail-card">
-          <img src="${gambar}" alt="${esc(altGambarProduk(produk))}" class="product-detail-img"
-               onerror="this.src='https://via.placeholder.com/500x400/f5f5f5/6B4423?text=Tiada+Gambar'">
-          <div class="product-detail-body">
-            ${badge}
-            <h2 class="product-detail-name">${esc(produk.nama)}</h2>
-            <div class="product-detail-price">RM ${harga}</div>
-            ${terjual}
-            ${deskripsi}
-            <div class="product-detail-buttons">
-              ${buttons || "<p>Tiada pautan pembelian.</p>"}
-            </div>
-            <div class="share-detail">
-              <button class="btn-kongsi-wa" onclick="kongsiProduk('${namaOnclick}', '${hargaOnclick}', 'whatsapp')">Kongsi Ke WhatsApp</button>
-              <button class="btn-kongsi-telegram" onclick="kongsiProduk('${namaOnclick}', '${hargaOnclick}', 'telegram')">Kongsi Ke Telegram</button>
-              <button class="btn-salin" onclick="kongsiProduk('${namaOnclick}', '${hargaOnclick}', 'salin')">Salin Pautan</button>
-              <button class="btn-kongsi-lain" onclick="kongsiProduk('${namaOnclick}', '${hargaOnclick}', 'other')">Kongsi Ke Lain-lain</button>
-            </div>
-            <a href="/shop/" class="back-btn">← Kembali ke Shop</a>
-          </div>
-        </div>
-      `;
+      var namaOn = esc(escJs(produk.nama || ""));
+      var hargaOn = esc(escJs(harga));
 
+      container.innerHTML =
+        '<div class="product-detail-card">' +
+          '<div class="product-detail-img-wrap">' +
+            '<img src="' + gambar + '" alt="' + esc(altGambarProduk(produk)) + '" class="product-detail-img" ' +
+            'onerror="this.src=\'https://via.placeholder.com/600x600/1d1b17/d5ad61?text=Tiada+Gambar\'">' +
+          "</div>" +
+          '<div class="product-detail-body">' +
+            badge +
+            '<h1 class="product-detail-name">' + esc(produk.nama) + "</h1>" +
+            '<div class="product-detail-price">RM ' + harga + "</div>" +
+            terjual +
+            deskripsi +
+            '<div class="product-detail-buttons">' +
+              (buttons || "<p style=\"color:var(--muted)\">Tiada pautan pembelian.</p>") +
+            "</div>" +
+            '<div class="share-detail">' +
+              '<button type="button" class="btn-kongsi-wa" onclick="kongsiProduk(\'' + namaOn + '\',\'' + hargaOn + '\',\'whatsapp\',this)">Kongsi ke WhatsApp</button>' +
+              '<button type="button" class="btn-kongsi-telegram" onclick="kongsiProduk(\'' + namaOn + '\',\'' + hargaOn + '\',\'telegram\',this)">Kongsi ke Telegram</button>' +
+              '<button type="button" class="btn-salin" onclick="kongsiProduk(\'' + namaOn + '\',\'' + hargaOn + '\',\'salin\',this)">Salin pautan</button>' +
+              '<button type="button" class="btn-kongsi-lain" onclick="kongsiProduk(\'' + namaOn + '\',\'' + hargaOn + '\',\'other\',this)">Kongsi lain-lain</button>' +
+            "</div>" +
+            '<a href="/shop/" class="back-btn">← Kembali ke Shop</a>' +
+          "</div>" +
+        "</div>";
+
+      progressEnd();
       paparBerkaitan(data, produk);
-
     } catch (err) {
       console.error(err);
+      progressEnd();
       if (cuba < 3) {
-        setTimeout(() => muatProdukDetail(cuba + 1), 1500);
+        toast("Cuba semula (" + cuba + "/3)…", "info");
+        setTimeout(function () { muatProdukDetail(cuba + 1); }, 1500);
         return;
       }
-      container.innerHTML = `<div class="error-detail">Gagal memuatkan produk.<br><a href="/shop/" class="back-btn">← Kembali ke Shop</a></div>`;
+      container.innerHTML =
+        '<div class="error-detail">Gagal memuatkan produk.<br><a href="/shop/" class="back-btn">← Kembali ke Shop</a></div>';
+      toast("Gagal memuatkan produk", "error");
     }
   }
 
   function paparBerkaitan(semua, semasa) {
-    const section = document.getElementById("relatedSection");
-    const grid = document.getElementById("relatedGrid");
+    var section = document.getElementById("relatedSection");
+    var grid = document.getElementById("relatedGrid");
 
-    const kategoriSemasa = (semasa.kategori || "").toString().toLowerCase().split(",").map(k => k.trim()).filter(Boolean);
-    const badgeSemasa = (semasa.badge || "").toString().toLowerCase().trim();
+    var kategoriSemasa = (semasa.kategori || "")
+      .toString()
+      .toLowerCase()
+      .split(",")
+      .map(function (k) { return k.trim(); })
+      .filter(Boolean);
+    var badgeSemasa = (semasa.badge || "").toString().toLowerCase().trim();
 
-    let berkaitan = semua.filter(p => {
+    var berkaitan = semua.filter(function (p) {
       if (String(p.id) === String(semasa.id)) return false;
       if (!p.nama) return false;
-
-      const kat = (p.kategori || "").toString().toLowerCase().split(",").map(k => k.trim());
-      const samaKategori = kategoriSemasa.some(k => kat.includes(k));
-      const samaBadge = badgeSemasa && (p.badge || "").toString().toLowerCase().trim() === badgeSemasa;
-
+      var kat = (p.kategori || "").toString().toLowerCase().split(",").map(function (k) { return k.trim(); });
+      var samaKategori = kategoriSemasa.some(function (k) { return kat.indexOf(k) !== -1; });
+      var samaBadge =
+        badgeSemasa && (p.badge || "").toString().toLowerCase().trim() === badgeSemasa;
       return samaKategori || samaBadge;
     });
 
     berkaitan = berkaitan.slice(0, 6);
-
-    if (berkaitan.length === 0) {
+    if (!berkaitan.length) {
       section.style.display = "none";
       return;
     }
 
     section.style.display = "block";
-    grid.innerHTML = berkaitan.map(p => {
-      const gambar = esc((p.gambar || "").toString().trim()
-        ? `/shop/img?id=${encodeURIComponent(p.id)}`
-        : "https://via.placeholder.com/200x130/f5f5f5/6B4423?text=No+Img");
-      const idLink = encodeURIComponent(p.id || "");
-      return `
-        <div class="related-card" onclick="window.location.href='produk.html?id=${idLink}'">
-          <img src="${gambar}" alt="${esc(altGambarProduk(p))}" onerror="this.src='https://via.placeholder.com/200x130/f5f5f5/6B4423?text=No+Img'">
-          <div class="info">
-            <div class="nama">${esc(p.nama)}</div>
-            <div class="harga">RM ${formatHarga(p.harga)}</div>
-          </div>
-        </div>
-      `;
-    }).join("");
+    grid.innerHTML = berkaitan
+      .map(function (p, idx) {
+        var gambar = esc(
+          (p.gambar || "").toString().trim()
+            ? "/shop/img?id=" + encodeURIComponent(p.id)
+            : "https://via.placeholder.com/300x300/1d1b17/d5ad61?text=No+Img"
+        );
+        var idLink = encodeURIComponent(p.id || "");
+        var delay = Math.min(idx, 6) * 40;
+        return (
+          '<div class="related-card" style="animation-delay:' + delay + 'ms" onclick="location.href=\'produk.html?id=' + idLink + '\'">' +
+            '<div class="img-wrap"><img src="' + gambar + '" alt="' + esc(altGambarProduk(p)) + '" loading="lazy" ' +
+            'onerror="this.src=\'https://via.placeholder.com/300x300/1d1b17/d5ad61?text=No+Img\'"></div>' +
+            '<div class="info">' +
+              '<div class="nama">' + esc(p.nama) + "</div>" +
+              '<div class="harga">RM ' + formatHarga(p.harga) + "</div>" +
+            "</div>" +
+          "</div>"
+        );
+      })
+      .join("");
   }
 
-  document.addEventListener("DOMContentLoaded", muatProdukDetail);
+  document.addEventListener("DOMContentLoaded", function () {
+    muatProdukDetail();
+  });
+})();
 </script>
 </body>
 </html>
